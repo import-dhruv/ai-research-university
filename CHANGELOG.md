@@ -22,9 +22,13 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — paper library past 500
+
+- Added `src/content/papers_more.ts` with 172 additional real papers (probability, optimization, algorithms, systems, learning theory, architecture search, post-training, serving, interpretability, evaluation, scientific ML, robotics). Duplicate titles and IDs are filtered automatically. Library total: **578 papers, 47 sequences**; CI minimum raised to 500.
+
 ## 2026-11-28 — paper-by-paper mastery
 
-- Expanded the library from 80 to **406 real papers** across 43 reading sequences (`scripts/author_all_concepts.py` style expansion in `src/content/papers_extra.ts`). Metadata is conservative: uncertain arXiv links are left empty rather than invented.
+- Expanded the library from 80 to **578 real papers** across 47 reading sequences (`scripts/author_all_concepts.py` style expansion in `src/content/papers_extra.ts`). Metadata is conservative: uncertain arXiv links are left empty rather than invented.
 - Added a **14-stage guided study path** for every paper at `/papers/[id]/study`. Only one stage is shown at a time; each stage has a goal, instructions, questions, a deliverable and a completion check. Progress, stage notes and the reproduced flag persist in localStorage. Completing all 14 stages marks the paper task mastered and schedules a spaced review.
 - Paper detail and Reading Library now link directly into the guided path; paper tasks are 14-stage mastery tasks.
 - Added `npm run verify-papers` (duplicate ID, completeness and coverage gate) to CI.

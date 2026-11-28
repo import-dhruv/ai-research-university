@@ -6,7 +6,7 @@ import type { Paper } from "@/lib/types";
  * well known; otherwise the URL is left empty rather than guessed. Each entry
  * is expanded into the full 16-field analysis schema by the builder below.
  */
-type Row = [
+export type Row = [
   id: string,
   title: string,
   authors: string,
@@ -383,7 +383,7 @@ const CLEAN_ROWS = ROWS.filter((r) => r[0] && r[1] && r[2] && r[3] > 1900 && !AL
 
 const orderCounters: Record<string, number> = {};
 
-function analysisFrom(row: Row): Paper["analysis"] {
+export function analysisFrom(row: Row): Paper["analysis"] {
   const [, title, authors, year, venue, , sequence, domains, contribution] = row;
   return {
     problem: `${title} addresses a bottleneck that earlier methods left open: ${contribution}`,

@@ -19,12 +19,18 @@ import { diffusionModels } from "@/content/concepts/diffusion-models";
 import { generatedConcepts } from "@/content/concepts/generated";
 import { papers as basePapers } from "@/content/papers";
 import { extraPapers } from "@/content/papers_extra";
+import { morePapers } from "@/content/papers_more";
 import { projects } from "@/content/projects";
 import { labs } from "@/content/labs";
 import { assessments } from "@/content/assessments";
 import { generatePracticalTasks, PRACTICAL_TARGET } from "@/content/practicalTasks";
 
-export const allPapers: Paper[] = [...basePapers, ...extraPapers];
+const knownTitles = new Set([...basePapers, ...extraPapers].map((p) => p.title.trim().toLowerCase()));
+export const allPapers: Paper[] = [
+  ...basePapers,
+  ...extraPapers,
+  ...morePapers.filter((p) => !knownTitles.has(p.title.trim().toLowerCase())),
+];
 
 export const deepConcepts: Concept[] = [
   gradientDescent, svdPca, bayesTheorem, klDivergence, taylorExpansion, newtonsMethod,
