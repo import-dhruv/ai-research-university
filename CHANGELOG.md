@@ -22,6 +22,12 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — practical task scale-up
+
+- Added `src/content/practicalTasks.ts`: deterministic generator producing exactly **10,000** practical research-engineering tasks. Each of the 898 concept nodes gets an 11-step locked chain (implementation, debugging, controlled experiment, ablation, systems benchmark, paper reproduction, visualization, failure-mode hunt, optimization, error analysis, novel-variant study), with domain-specific real datasets, tools, metrics, baselines and failure modes; the remainder are research capstones.
+- Total task count: 11,355. All task IDs unique and all prerequisites resolve (verified by `npm run verify-tasks`).
+- `/tasks` now has a full-library view with scope/domain/kind/text filters and pagination; CI gates enforce the 10,000-task minimum.
+
 ## Known gaps (measured, not hidden)
 - Most taxonomy nodes remain `outlined`; see `/audit` for the current count.
 - The persistence layer is browser-local; no multi-user sync or authentication yet.

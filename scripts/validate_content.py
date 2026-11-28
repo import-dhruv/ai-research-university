@@ -84,7 +84,7 @@ def main() -> int:
     m = load_manifest()
     if m:
         for key, minimum in [("papers", 50), ("projects", 300), ("labs", 12), ("assessments", 10),
-                             ("tasks", 500), ("deepConcepts", 12), ("domains", 12)]:
+                             ("tasks", 10000), ("practicalTasks", 10000), ("deepConcepts", 12), ("domains", 12)]:
             if m.get(key, 0) < minimum:
                 errors.append(f"{key}: found {m.get(key, 0)}, expected at least {minimum}")
 

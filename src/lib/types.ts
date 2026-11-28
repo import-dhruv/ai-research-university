@@ -170,7 +170,11 @@ export interface Domain {
   color: string;
 }
 
-export type TaskKind = "lesson" | "reading" | "exercise" | "implementation" | "experiment" | "project" | "assessment" | "paper" | "research";
+export type TaskKind =
+  | "lesson" | "reading" | "exercise" | "implementation" | "experiment"
+  | "project" | "assessment" | "paper" | "research"
+  | "debugging" | "ablation" | "benchmark" | "reproduction" | "visualization"
+  | "optimization" | "error_analysis" | "deployment";
 
 export interface Task {
   id: string;

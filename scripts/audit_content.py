@@ -59,10 +59,11 @@ def main() -> int:
     check("papers", n_papers, args.min_papers)
     check("labs", n_labs, 12)
     check("assessments", n_assess, 10)
-    check("tasks", n_tasks, 500)
+    check("total tasks", n_tasks, 10000)
+    check("practical tasks", m.get("practicalTasks", 0), 10000)
 
     print(f"INFO  taxonomy: {m.get('concepts', 0)} concepts ({m.get('outlinedConcepts', 0)} outlined), "
-          f"{m.get('domains', 0)} domains, {m.get('tasks', 0)} generated tasks")
+          f"{m.get('domains', 0)} domains, {m.get('practicalTasks', 0)} practical tasks")
 
     print("\nCoverage audit " + ("passed" if ok else "FAILED"))
     return 0 if ok else 1

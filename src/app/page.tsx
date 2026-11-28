@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock3, Target } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { concepts, domains, projects, papers, tasks, labs, deepConcepts } from "@/content";
+import { concepts, domains, projects, papers, tasks, practicalTasks, labs, deepConcepts } from "@/content";
 import { Bar, PageHeader, Stat } from "@/components/ui";
 import { buildPlan, domainProgress, retentionDue, isUnlocked, stateLabel } from "@/lib/planner";
 import { DomainIcon } from "@/components/Shell";
@@ -39,7 +39,7 @@ export default function Dashboard() {
         <Stat label="Concept nodes" value={concepts.length} hint={`${deepConcepts.length} with full 39-section pages`} />
         <Stat label="Projects" value={projects.length} hint="levels 1–5, real deliverables" />
         <Stat label="Papers analyzed" value={papers.length} hint="structured reading sequences" />
-        <Stat label="Tasks mastered" value={done} hint={`of ${tasks.length} total`} />
+        <Stat label="Tasks mastered" value={done} hint={`of ${tasks.length.toLocaleString()} · ${practicalTasks.length.toLocaleString()} practical`} />
       </div>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">

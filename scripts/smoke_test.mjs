@@ -49,6 +49,28 @@ await new Promise((r) => setTimeout(r, 250));
 const assessText = await page.evaluate(() => document.body.innerText);
 check("assessment solution reveals", revealed && assessText.includes("Solution"), "");
 
+// Practical task library (10,000 tasks, filterable and paginated)
+await page.goto(`${base}/tasks`, { waitUntil: "networkidle0" });
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.includes("Full library"))?.click();
+});
+await new Promise((r) => setTimeout(r, 300));
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.trim() === "practical")?.click();
+});
+await new Promise((r) => setTimeout(r, 400));
+const taskText = await page.evaluate(() => document.body.innerText);
+check("10,000 practical tasks browsable", /10,000/.test(taskText) && /page 1 \/ 400/.test(taskText), taskText.match(/[\d,]+ · \d+ min today/)?.[0] ?? "");
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.includes("Next →"))?.click();
+});
+await new Promise((r) => setTimeout(r, 300));
+const page2 = await page.evaluate(() => document.body.innerText);
+check("task library pagination works", page2.includes("page 2 / 400"), "");
+
 // Research workspace CRUD
 await page.goto(`${base}/workspace?tab=ideas`, { waitUntil: "networkidle0" });
 await page.evaluate(() => {

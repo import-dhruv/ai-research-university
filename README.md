@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Scope honesty.** This repository contains a functioning platform, a full hierarchical curriculum taxonomy across 12 academic domains (expanded to 18 addressable domain nodes and 898 concept nodes), 16 fully authored 39-section concept pages, 345 projects, 80 curated papers, 16 hands-on labs, 16 assessments, 1,355 generated tasks, a dependency-aware task sequencer, spaced repetition, a research workspace, a knowledge graph and a live coverage audit. Taxonomy nodes without authored content are labelled `outlined` and counted by the audit. They are **not** presented as finished learning pages. Continuous expansion happens through the content pipeline described below.
+> **Scope honesty.** This repository contains a functioning platform, a full hierarchical curriculum taxonomy across 12 academic domains (expanded to 18 addressable domain nodes and 898 concept nodes), 16 fully authored 39-section concept pages, 345 projects, 80 curated papers, 16 hands-on labs, 16 assessments, **11,355 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware task sequencer, spaced repetition, a research workspace, a knowledge graph and a live coverage audit. Taxonomy nodes without authored content are labelled `outlined` and counted by the audit. They are **not** presented as finished learning pages. Continuous expansion happens through the content pipeline described below.
 
 ## Run it
 
@@ -13,6 +13,7 @@ npm run build      # production build
 npm run typecheck
 python3 scripts/validate_content.py
 python3 scripts/verify_code_examples.py
+npm run verify-tasks
 python3 scripts/audit_content.py
 ```
 
@@ -25,6 +26,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Hierarchical curriculum (domain → field → subfield → module → topic), 898 nodes | implemented | `/university`, `/domain/[slug]` |
 | 39-section concept learning pages with KaTeX, code and exercises | 16 deep pages authored | `/concept/[id]` |
 | Granular concept stubs for the rest of the taxonomy | generated, explicitly outlined | same routes |
+| 10,000 practical tasks: 11-step chains (implement → debug → experiment → ablation → benchmark → reproduce → visualize → failure → optimize → error analysis → novel variant) + capstones | implemented, filtered and paginated | `/tasks` → Full library → practical |
 | Dependency graph with locked tasks | implemented | `/tasks`, `/graph` |
 | Daily / weekly / monthly planner honouring time budget | implemented | `/tasks`, `/` |
 | Eight learning states, separate mastery tracking | implemented | everywhere |

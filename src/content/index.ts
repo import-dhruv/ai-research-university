@@ -20,6 +20,7 @@ import { papers } from "@/content/papers";
 import { projects } from "@/content/projects";
 import { labs } from "@/content/labs";
 import { assessments } from "@/content/assessments";
+import { generatePracticalTasks, PRACTICAL_TARGET } from "@/content/practicalTasks";
 
 export const deepConcepts: Concept[] = [
   gradientDescent, svdPca, bayesTheorem, klDivergence, taylorExpansion, newtonsMethod,
@@ -135,7 +136,7 @@ const lessonIds = new Set(concepts.map((c) => `lesson-${c.id}`));
 const domainGateway: Record<string, string | undefined> = {};
 for (const c of concepts) if (c.status === "deep" && !domainGateway[c.domainId]) domainGateway[c.domainId] = `lesson-${c.id}`;
 
-export const tasks: Task[] = [
+const coreTasks: Task[] = [
   ...concepts.map((c): Task => ({
     id: `lesson-${c.id}`,
     title: `Learn: ${c.title}`,
@@ -225,6 +226,11 @@ export const tasks: Task[] = [
   })),
 ];
 
+export const practicalTasks: Task[] = generatePracticalTasks(concepts);
+export const tasks: Task[] = [...coreTasks, ...practicalTasks];
+if (practicalTasks.length !== PRACTICAL_TARGET) {
+  throw new Error(`Practical task generator produced ${practicalTasks.length}, expected ${PRACTICAL_TARGET}`);
+}
 const taskIdSet = new Set(tasks.map((t) => t.id));
 
 export const taskById: Record<string, Task> = Object.fromEntries(tasks.map((t) => [t.id, t]));
