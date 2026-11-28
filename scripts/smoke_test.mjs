@@ -1,7 +1,7 @@
 // End-to-end smoke test: real browser, real interactions, real persistence.
 import puppeteer from "puppeteer-core";
 
-const base = "http://localhost:3100";
+const base = process.env.SMOKE_BASE ?? "http://localhost:3100";
 const browser = await puppeteer.launch({
   executablePath: "/usr/bin/google-chrome",
   headless: true,
