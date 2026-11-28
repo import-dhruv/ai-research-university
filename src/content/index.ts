@@ -17,11 +17,14 @@ import { ppo } from "@/content/concepts/ppo";
 import { convolution } from "@/content/concepts/convolution";
 import { diffusionModels } from "@/content/concepts/diffusion-models";
 import { generatedConcepts } from "@/content/concepts/generated";
-import { papers } from "@/content/papers";
+import { papers as basePapers } from "@/content/papers";
+import { extraPapers } from "@/content/papers_extra";
 import { projects } from "@/content/projects";
 import { labs } from "@/content/labs";
 import { assessments } from "@/content/assessments";
 import { generatePracticalTasks, PRACTICAL_TARGET } from "@/content/practicalTasks";
+
+export const allPapers: Paper[] = [...basePapers, ...extraPapers];
 
 export const deepConcepts: Concept[] = [
   gradientDescent, svdPca, bayesTheorem, klDivergence, taylorExpansion, newtonsMethod,
@@ -209,22 +212,22 @@ const coreTasks: Task[] = [
     relatedConcepts: l.conceptId ? [l.conceptId] : [],
     href: `/labs/${l.id}`,
   })),
-  ...papers.map((p): Task => ({
+  ...allPapers.map((p): Task => ({
     id: `paper-${p.id}`,
-    title: `Read & critique: ${p.title}`,
+    title: `Master paper in 14 stages: ${p.title}`,
     domainId: p.domains[0] ?? "machine-learning",
     kind: "paper",
     difficulty: p.category === "foundational" ? "intermediate" : "advanced",
-    estMinutes: 70,
+    estMinutes: 480,
     prerequisites: [],
-    instructions: `Read the paper, then complete the structured analysis: problem, motivation, contribution, mathematical formulation, experiments and limitations. Identify one follow-up experiment you would run.`,
-    outcomes: ["Critically evaluate the paper", "Explain its assumptions and limits"],
-    resources: [`/papers/${p.id}`, p.url].filter(Boolean),
-    deliverable: "Structured paper analysis in the Research Workspace",
-    completionCriteria: ["All 16 analysis fields filled", "One concrete reproposal or follow-up experiment"],
-    validation: "Self-review against the paper analysis rubric",
+    instructions: `Work through the 14-stage guided study path: problem, prior work, first pass, notation, formulation, method, architecture, experiments, results, limitations, critique, reproduction plan, reproduce-and-ablate, teach-and-extend. Open one stage at a time and produce its deliverable before continuing.`,
+    outcomes: ["Reconstruct the paper's mathematics independently", "Critically evaluate assumptions and evidence", "Reproduce and ablate the central result"],
+    resources: [`/papers/${p.id}/study`, `/papers/${p.id}`, p.url].filter(Boolean),
+    deliverable: "All 14 stage deliverables, a reproduction repository and a one-page research proposal",
+    completionCriteria: ["14/14 stages complete", "Reproduction with at least 3 seeds and one ablation", "Discrepancies documented", "Original falsifiable question written"],
+    validation: "Stage completion checks plus the paper analysis rubric",
     relatedConcepts: [],
-    href: `/papers/${p.id}`,
+    href: `/papers/${p.id}/study`,
   })),
 ];
 
@@ -236,8 +239,9 @@ if (practicalTasks.length !== PRACTICAL_TARGET) {
 const taskIdSet = new Set(tasks.map((t) => t.id));
 
 export const taskById: Record<string, Task> = Object.fromEntries(tasks.map((t) => [t.id, t]));
-export { papers, projects, labs, assessments, domains, domainById, countTopics };
-export const paperById: Record<string, Paper> = Object.fromEntries(papers.map((p) => [p.id, p]));
+export const papers: Paper[] = allPapers;
+export { projects, labs, assessments, domains, domainById, countTopics };
+export const paperById: Record<string, Paper> = Object.fromEntries(allPapers.map((p) => [p.id, p]));
 export const projectById: Record<string, Project> = Object.fromEntries(projects.map((p) => [p.id, p]));
 export const labById: Record<string, Lab> = Object.fromEntries(labs.map((l) => [l.id, l]));
 export const assessmentByConcept: Record<string, Assessment> = Object.fromEntries(assessments.map((a) => [a.conceptId, a]));
@@ -246,7 +250,7 @@ export interface SearchItem { id: string; kind: string; title: string; descripti
 export const searchIndex: SearchItem[] = [
   ...concepts.map((c) => ({ id: c.id, kind: "Concept", title: c.title, description: c.summary, href: conceptHref(c), keywords: [c.domainId, c.field, c.subfield, c.module, c.topic, ...(c.tags ?? [])].join(" ") })),
   ...projects.map((p) => ({ id: p.id, kind: "Project", title: p.title, description: p.problem, href: `/projects/${p.id}`, keywords: [p.domainId, ...p.objectives].join(" ") })),
-  ...papers.map((p) => ({ id: p.id, kind: "Paper", title: p.title, description: `${p.authors} · ${p.year} · ${p.venue}`, href: `/papers/${p.id}`, keywords: [p.sequence, ...p.domains, p.analysis.contribution].join(" ") })),
+  ...allPapers.map((p) => ({ id: p.id, kind: "Paper", title: p.title, description: `${p.authors} · ${p.year} · ${p.venue}`, href: `/papers/${p.id}`, keywords: [p.sequence, ...p.domains, p.analysis.contribution].join(" ") })),
   ...labs.map((l) => ({ id: l.id, kind: "Lab", title: l.title, description: l.objective, href: `/labs/${l.id}`, keywords: [l.domainId, ...l.instructions].join(" ") })),
   ...domains.map((d) => ({ id: d.id, kind: "Domain", title: d.title, description: d.description, href: `/domain/${d.id}`, keywords: [d.title, ...walkTopics(d).map((t) => t.title)].join(" ") })),
 ];

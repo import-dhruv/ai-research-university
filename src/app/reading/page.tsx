@@ -39,11 +39,15 @@ export default function ReadingPage() {
           </div>
           <div className="space-y-2">
             {list.map((p) => (
-              <Link key={p.id} href={`/papers/${p.id}`} className="card-hover flex items-start gap-3 p-4">
+              <div key={p.id} className="card-hover flex items-start gap-3 p-4">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-panel2 font-mono text-[11px] text-accent">{p.readingOrder}</span>
-                <div className="min-w-0 flex-1"><div className="text-[13px] text-slate-100">{p.title}</div><div className="mt-1 text-[11px] text-muted">{p.authors} · {p.year} · {p.venue}</div></div>
-                <span className="chip shrink-0">{hydrated && state.taskStates[`paper-${p.id}`] === "mastered" ? "read" : p.category}</span>
-              </Link>
+                <div className="min-w-0 flex-1">
+                  <Link href={`/papers/${p.id}`} className="text-[13px] text-slate-100 hover:text-accent">{p.title}</Link>
+                  <div className="mt-1 text-[11px] text-muted">{p.authors} · {p.year} · {p.venue}</div>
+                  <div className="mt-1 font-mono text-[10px] text-slate-500">{hydrated ? `${state.paperProgress[p.id]?.completed?.length ?? 0}/14 stages` : "14 stages"}</div>
+                </div>
+                <Link href={`/papers/${p.id}/study`} className="btn shrink-0 px-2 py-1 text-[10px]">Study →</Link>
+              </div>
             ))}
           </div>
         </div>

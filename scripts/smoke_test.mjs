@@ -71,6 +71,19 @@ await new Promise((r) => setTimeout(r, 300));
 const page2 = await page.evaluate(() => document.body.innerText);
 check("task library pagination works", page2.includes("page 2 / 400"), "");
 
+// One-paper-at-a-time guided study
+await page.goto(`${base}/papers/transformer2017/study`, { waitUntil: "networkidle0" });
+const stage1 = await page.evaluate(() => document.body.innerText);
+check("paper study stage 1 renders", stage1.includes("1. Problem & motivation") && stage1.includes("Stage 1 of 14"), "");
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.includes("Mark complete & continue"))?.click();
+});
+await new Promise((r) => setTimeout(r, 350));
+const stage2 = await page.evaluate(() => document.body.innerText);
+const paperProg = await page.evaluate(() => JSON.parse(localStorage.getItem("airu.state.v1") ?? "{}").paperProgress?.["transformer2017"]?.completed?.length ?? 0);
+check("paper study advances one stage and persists", stage2.includes("2. Prior work & positioning") && paperProg === 1, `completed=${paperProg}`);
+
 // Research workspace CRUD
 await page.goto(`${base}/workspace?tab=ideas`, { waitUntil: "networkidle0" });
 await page.evaluate(() => {

@@ -11,7 +11,8 @@
     "validate": "python3 scripts/validate_content.py",
     "verify-code": "python3 scripts/verify_code_examples.py",
     "smoke": "node scripts/smoke_test.mjs",
-    "verify-tasks": "esbuild scripts/task_integrity_check.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-task-check.cjs --alias:@=./src && node /tmp/airu-task-check.cjs"
+    "verify-tasks": "esbuild scripts/task_integrity_check.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-task-check.cjs --alias:@=./src && node /tmp/airu-task-check.cjs",
+    "verify-papers": "esbuild scripts/paper_check.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-paper-check.cjs --alias:@=./src && node /tmp/airu-paper-check.cjs"
   },
   "dependencies": {
     "katex": "0.16.11",

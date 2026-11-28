@@ -22,6 +22,7 @@ export default function PaperPage({ params }: { params: { id: string } }) {
       <PageHeader eyebrow={`${p.sequence} · #${p.readingOrder} · ${p.category}`} title={p.title}
         description={`${p.authors} · ${p.year} · ${p.venue}`}
         aside={<div className="flex flex-wrap items-center justify-end gap-2">
+          <Link href={`/papers/${p.id}/study`} className="btn-primary">Study this paper, one stage at a time →</Link>
           {p.url && <a className="btn" href={p.url} target="_blank" rel="noreferrer">Original paper <ExternalLink size={13} /></a>}
           {p.codeUrl && <a className="btn" href={p.codeUrl} target="_blank" rel="noreferrer">Code <Github size={13} /></a>}
           <StateMenu taskId={`paper-${p.id}`} />

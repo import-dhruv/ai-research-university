@@ -244,7 +244,7 @@ export interface Paper {
   authors: string;
   year: number;
   venue: string;
-  category: "foundational" | "seminal" | "historical" | "modern" | "survey" | "negative" | "controversial" | "emerging";
+  category: "foundational" | "seminal" | "historical" | "modern" | "important" | "survey" | "negative" | "controversial" | "emerging";
   domains: string[];
   url: string;
   codeUrl?: string;

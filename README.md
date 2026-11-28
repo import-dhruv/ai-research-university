@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Current state.** All **898 concept nodes now have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`, each with a real mathematical formulation, derivation, proof intuition, worked example, runnable code, complexity, failure analysis, exercises and verified paper citations. The platform also contains 345 projects, 80 curated papers, 16 labs, 16 assessments, **12,237 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition, a research workspace, a knowledge graph and a live coverage audit. No concept is left as an empty outline; the audit confirms 0 outlined nodes and still reports the separate gaps (e.g. per-concept assessments beyond the 16 assessed flagships).
+> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **406 real papers** in 43 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 345 projects, 16 labs, 16 assessments, **12,563 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
 
 ## Run it
 
@@ -15,6 +15,7 @@ python3 scripts/author_all_concepts.py   # regenerate pipeline-authored pages (i
 python3 scripts/validate_content.py      # all 898 pages, 39 sections each
 python3 scripts/verify_code_examples.py  # all 898 from-scratch examples executed
 npm run verify-tasks
+npm run verify-papers
 python3 scripts/audit_content.py
 ```
 
@@ -33,7 +34,8 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Eight learning states, separate mastery tracking | implemented | everywhere |
 | Assessments with derivations, rubrics, spaced repetition | implemented | `/assessments` |
 | Project library (345) with metrics and rubrics | implemented | `/projects` |
-| Paper library with 16-field structured analyses and reading sequences | implemented | `/papers`, `/reading` |
+| 406-paper library, 43 reading sequences, 16-field analyses | implemented | `/papers`, `/reading` |
+| 14-stage one-paper-at-a-time mastery path with persisted progress | implemented | `/papers/[id]/study` |
 | Research notebook (Markdown + LaTeX), experiment tracker, idea DB, paper workspace, portfolio | implemented, persisted | `/workspace` |
 | Interactive visualizers (descent, attention, backprop, Q-learning, distributions, GPU memory) | implemented | `/labs`, embedded in concepts |
 | Coverage audit with missing implementation/assessment detection | implemented, live | `/audit`, `scripts/audit_content.py` |

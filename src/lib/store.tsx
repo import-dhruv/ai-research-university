@@ -70,6 +70,14 @@ export interface PortfolioItem {
   updated: string;
 }
 
+export interface PaperProgress {
+  completed: string[];
+  stage: number;
+  notes: Record<string, string>;
+  reproduced: boolean;
+  updated: string;
+}
+
 export interface ReviewCard {
   conceptId: string;
   due: string;
@@ -92,6 +100,7 @@ export interface UserState {
   evidence: Record<string, string>;
   assessmentScores: Record<string, { score: number; total: number; date: string }[]>;
   reviews: ReviewCard[];
+  paperProgress: Record<string, PaperProgress>;
   notes: Note[];
   experiments: Experiment[];
   paperNotes: PaperNote[];
@@ -111,6 +120,7 @@ const initialState: UserState = {
   evidence: {},
   assessmentScores: {},
   reviews: [],
+  paperProgress: {},
   notes: [],
   experiments: [],
   paperNotes: [],
@@ -139,6 +149,7 @@ type StoreValue = {
   setTaskState: (id: string, s: LearningState) => void;
   setAssessmentScore: (conceptId: string, score: number, total: number) => void;
   scheduleReview: (conceptId: string, quality: 0 | 1 | 2 | 3) => void;
+  updatePaperProgress: (paperId: string, patch: Partial<PaperProgress>) => void;
   reset: () => void;
 };
 
@@ -186,13 +197,20 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const updatePaperProgress = useCallback((paperId: string, patch: Partial<PaperProgress>) => {
+    setState((prev) => {
+      const old = prev.paperProgress[paperId] ?? { completed: [], stage: 0, notes: {}, reproduced: false, updated: new Date().toISOString() };
+      return { ...prev, paperProgress: { ...prev.paperProgress, [paperId]: { ...old, ...patch, updated: new Date().toISOString() } } };
+    });
+  }, []);
+
   const reset = useCallback(() => {
     if (typeof window !== "undefined") window.localStorage.removeItem(KEY);
     setState(initialState);
   }, []);
 
-  const value = useMemo(() => ({ state, hydrated, setState, setTaskState, setAssessmentScore, scheduleReview, reset }),
-    [state, hydrated, setTaskState, setAssessmentScore, scheduleReview, reset]);
+  const value = useMemo(() => ({ state, hydrated, setState, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, reset }),
+    [state, hydrated, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, reset]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
