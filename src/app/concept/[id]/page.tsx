@@ -32,7 +32,7 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
           <span className="chip">{c.difficulty}</span><span className="chip">{c.estMinutes} min</span>
         </div>} />
 
-      <div className="mb-6"><Bar value={(filled / 39) * 100} color={c.status === "deep" ? "#58e1c4" : "#f0b46b"} /></div>
+      <div className="mb-6"><Bar value={(filled / 39) * 100} color={c.status === "deep" ? "#ffffff" : "#b8b8b8"} /></div>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_270px]">
         <div className="min-w-0 space-y-8">

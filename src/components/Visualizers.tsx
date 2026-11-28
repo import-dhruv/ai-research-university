@@ -41,9 +41,10 @@ function Heat({ canvas, f, domain, trajectory }: {
     let i = 0;
     for (const v of vals) {
       const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo + 1e-9)));
-      img.data[i++] = Math.round(12 + 18 * t);
-      img.data[i++] = Math.round(20 + 105 * (1 - t));
-      img.data[i++] = Math.round(34 + 105 * (1 - t));
+      const g = Math.round(12 + 110 * (1 - t));
+      img.data[i++] = g;
+      img.data[i++] = g;
+      img.data[i++] = g;
       img.data[i++] = 255;
     }
     ctx.putImageData(img, 0, 0);
@@ -53,7 +54,7 @@ function Heat({ canvas, f, domain, trajectory }: {
     const [ox, oy] = toPx(0, 0);
     ctx.beginPath(); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.stroke();
     if (trajectory.length > 1) {
-      ctx.strokeStyle = "#ffd479"; ctx.lineWidth = 1.8; ctx.beginPath();
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 1.8; ctx.beginPath();
       trajectory.forEach(([x, y], k) => { const [px, py] = toPx(x, y); k ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
       ctx.stroke();
       ctx.fillStyle = "#fff";
@@ -134,7 +135,7 @@ function AttentionViz() {
           <div className="py-2 pr-2 text-right font-mono text-[11px] text-slate-300">{tokens[i]}</div>
           {row.map((v, j) => <button key={j} onClick={() => setSel([i, j])}
             className="m-0.5 h-9 rounded text-[10px] font-mono transition-transform hover:scale-105"
-            style={{ background: `rgba(88,225,196,${0.06 + v * 0.85})`, color: v > 0.45 ? "#04120f" : "#9fb0c6", outline: sel[0] === i && sel[1] === j ? "1px solid #fff" : undefined }}>
+            style={{ background: `rgba(255,255,255,${0.06 + v * 0.85})`, color: v > 0.45 ? "#000000" : "#a3a3a3", outline: sel[0] === i && sel[1] === j ? "1px solid #fff" : undefined }}>
             {v.toFixed(2)}
           </button>)}
         </React.Fragment>)}
@@ -181,7 +182,7 @@ function QViz() {
       {Q.flatMap((row, y) => row.map((vals, x) => {
         const best = vals.indexOf(Math.max(...vals));
         const done = x === size - 1 && y === size - 1;
-        return <div key={`${x}-${y}`} className="flex h-14 w-14 flex-col items-center justify-center rounded border border-line bg-panel2 text-[11px] font-mono" style={{ background: done ? "rgba(88,225,196,.25)" : undefined }}>
+        return <div key={`${x}-${y}`} className="flex h-14 w-14 flex-col items-center justify-center rounded border border-line bg-panel2 text-[11px] font-mono" style={{ background: done ? "rgba(255,255,255,.25)" : undefined }}>
           <span className="text-base text-accent">{done ? "★" : arrows[best]}</span><span className="text-[9px] text-muted">{vals[best].toFixed(2)}</span>
         </div>;
       }))}
@@ -206,12 +207,12 @@ function DistViz() {
       <label className="flex items-center gap-2">σ <input type="range" min="0.3" max="2" step="0.05" value={sigma} onChange={(e) => setSigma(+e.target.value)} className="w-24" /><span className="font-mono text-slate-300">{sigma.toFixed(2)}</span></label>
       <span className="font-mono">D_KL(p‖q) = <span className="text-accent">{kl.toFixed(4)}</span> nats</span>
     </div>
-    <svg viewBox="0 0 460 210" className="w-full rounded-lg border border-line bg-[#080b11]">
-      <line x1="20" y1="190" x2="450" y2="190" stroke="#263144" />
-      <path d={path(q)} fill="none" stroke="#7aa2ff" strokeWidth="2" />
-      <path d={path(p)} fill="none" stroke="#58e1c4" strokeWidth="2" />
+    <svg viewBox="0 0 460 210" className="w-full rounded-lg border border-line bg-[#050505]">
+      <line x1="20" y1="190" x2="450" y2="190" stroke="#2a2a2a" />
+      <path d={path(q)} fill="none" stroke="#a3a3a3" strokeWidth="2" />
+      <path d={path(p)} fill="none" stroke="#ffffff" strokeWidth="2" />
     </svg>
-    <div className="mt-2 flex gap-4 text-[10px] text-muted"><span className="text-[#7aa2ff]">— q = N(0,1)</span><span className="text-accent">— p = N(μ,σ²)</span></div>
+    <div className="mt-2 flex gap-4 text-[10px] text-muted"><span className="text-[#a3a3a3]">— q = N(0,1)</span><span className="text-accent">— p = N(μ,σ²)</span></div>
   </VizFrame>;
 }
 
@@ -226,14 +227,14 @@ function BackpropViz() {
       <label>a <input type="range" min="-3" max="3" step="0.1" value={a} onChange={(e) => setA(+e.target.value)} className="w-24" /><span className="font-mono text-slate-300">{a.toFixed(1)}</span></label>
       <label>b <input type="range" min="-3" max="3" step="0.1" value={b} onChange={(e) => setB(+e.target.value)} className="w-24" /><span className="font-mono text-slate-300">{b.toFixed(1)}</span></label>
     </div>
-    <svg viewBox="0 0 460 230" className="w-full rounded-lg border border-line bg-[#080b11] font-mono text-[10px]">
+    <svg viewBox="0 0 460 230" className="w-full rounded-lg border border-line bg-[#050505] font-mono text-[10px]">
       {[[40, 60, "a", a.toFixed(2)], [40, 160, "b", b.toFixed(2)], [190, 60, "a·b", ab.toFixed(2)], [190, 160, "sin(a)", s.toFixed(2)], [350, 110, "y", y.toFixed(2)]].map(([x, yy, label, val]) => (
-        <g key={String(label)}><rect x={Number(x)} y={Number(yy) - 20} width="72" height="40" rx="7" fill="#121823" stroke="#263144" /><text x={Number(x) + 36} y={Number(yy) - 4} textAnchor="middle" fill="#8794a8">{label}</text><text x={Number(x) + 36} y={Number(yy) + 12} textAnchor="middle" fill="#e2e8f0">{val}</text></g>
+        <g key={String(label)}><rect x={Number(x)} y={Number(yy) - 20} width="72" height="40" rx="7" fill="#18181b" stroke="#2a2a2a" /><text x={Number(x) + 36} y={Number(yy) - 4} textAnchor="middle" fill="#a1a1aa">{label}</text><text x={Number(x) + 36} y={Number(yy) + 12} textAnchor="middle" fill="#f4f4f5">{val}</text></g>
       ))}
-      {[[112, 60, 190, 60], [112, 160, 190, 160], [262, 60, 350, 110], [262, 160, 350, 110], [112, 60, 190, 160]].map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#3b4a63" markerEnd="url(#ar)" />)}
-      <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#3b4a63" /></marker></defs>
-      <text x="30" y="215" fill="#58e1c4">∂y/∂a = b + cos(a) = {(b + Math.cos(a)).toFixed(3)}</text>
-      <text x="250" y="215" fill="#7aa2ff">∂y/∂b = a = {a.toFixed(3)}</text>
+      {[[112, 60, 190, 60], [112, 160, 190, 160], [262, 60, 350, 110], [262, 160, 350, 110], [112, 60, 190, 160]].map(([x1, y1, x2, y2], i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#3f3f46" markerEnd="url(#ar)" />)}
+      <defs><marker id="ar" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#3f3f46" /></marker></defs>
+      <text x="30" y="215" fill="#ffffff">∂y/∂a = b + cos(a) = {(b + Math.cos(a)).toFixed(3)}</text>
+      <text x="250" y="215" fill="#a3a3a3">∂y/∂b = a = {a.toFixed(3)}</text>
     </svg>
   </VizFrame>;
 }

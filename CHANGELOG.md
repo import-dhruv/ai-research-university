@@ -22,6 +22,11 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — monochrome theme
+
+- Converted the entire interface to black and white: all shadcn tokens are now achromatic (black background, white foreground, grey hierarchy). Replaced teal/blue/amber/rose accents in badges, progress bars, domain colours, the knowledge graph and every interactive visualizer with whites and greys.
+- Kept contrast hierarchy so status, mastery and domain identity remain readable without hue.
+
 ## 2026-11-28 — shadcn UI revamp
 
 - Added a real shadcn/ui-style component layer: Button, Card, Badge, Input, Textarea, Separator, Progress, DropdownMenu, Tooltip and Dialog built on Radix primitives with CVA variants and a shared `cn` helper.
