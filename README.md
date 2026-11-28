@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Scope honesty.** This repository contains a functioning platform, a full hierarchical curriculum taxonomy across 12 academic domains (expanded to 18 addressable domain nodes and 898 concept nodes), 16 fully authored 39-section concept pages, 345 projects, 80 curated papers, 16 hands-on labs, 16 assessments, **11,355 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware task sequencer, spaced repetition, a research workspace, a knowledge graph and a live coverage audit. Taxonomy nodes without authored content are labelled `outlined` and counted by the audit. They are **not** presented as finished learning pages. Continuous expansion happens through the content pipeline described below.
+> **Current state.** All **898 concept nodes now have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`, each with a real mathematical formulation, derivation, proof intuition, worked example, runnable code, complexity, failure analysis, exercises and verified paper citations. The platform also contains 345 projects, 80 curated papers, 16 labs, 16 assessments, **12,237 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition, a research workspace, a knowledge graph and a live coverage audit. No concept is left as an empty outline; the audit confirms 0 outlined nodes and still reports the separate gaps (e.g. per-concept assessments beyond the 16 assessed flagships).
 
 ## Run it
 
@@ -11,8 +11,9 @@ npm install
 npm run dev        # http://localhost:3100
 npm run build      # production build
 npm run typecheck
-python3 scripts/validate_content.py
-python3 scripts/verify_code_examples.py
+python3 scripts/author_all_concepts.py   # regenerate pipeline-authored pages (idempotent)
+python3 scripts/validate_content.py      # all 898 pages, 39 sections each
+python3 scripts/verify_code_examples.py  # all 898 from-scratch examples executed
 npm run verify-tasks
 python3 scripts/audit_content.py
 ```
@@ -24,8 +25,8 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Feature | Status | Where |
 |---|---|---|
 | Hierarchical curriculum (domain → field → subfield → module → topic), 898 nodes | implemented | `/university`, `/domain/[slug]` |
-| 39-section concept learning pages with KaTeX, code and exercises | 16 deep pages authored | `/concept/[id]` |
-| Granular concept stubs for the rest of the taxonomy | generated, explicitly outlined | same routes |
+| 39-section concept learning pages with KaTeX, code and exercises | 898/898 pages (16 hand-reviewed + 882 pipeline-authored) | `/concept/[id]` |
+| Pipeline authoring for any new taxonomy node | implemented, all sections + runnable code + real citations | `scripts/author_all_concepts.py` |
 | 10,000 practical tasks: 11-step chains (implement → debug → experiment → ablation → benchmark → reproduce → visualize → failure → optimize → error analysis → novel variant) + capstones | implemented, filtered and paginated | `/tasks` → Full library → practical |
 | Dependency graph with locked tasks | implemented | `/tasks`, `/graph` |
 | Daily / weekly / monthly planner honouring time budget | implemented | `/tasks`, `/` |

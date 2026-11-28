@@ -22,6 +22,12 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — every concept authored
+
+- Added `scripts/author_all_concepts.py`: an executable content pipeline that authors a full 39-section page for every taxonomy node not hand-reviewed. It combines taxonomy position, domain/archetype knowledge kernels with real mathematics, verified runnable Python, and citations from the curated paper library.
+- Generated 882 concept pages, bringing the total to **898/898 deep pages, 0 outlined**. Each generated page includes formulation, assumptions, derivation, proof intuition, geometry, worked numerical example, pseudocode, scratch + library code, complexity, experiments, limitations, failure modes, misconceptions, alternatives, papers, exercises, debugging, interview and research questions, and mastery criteria.
+- Validation extended to all 898 pages (`validate_content.py`) and all 898 from-scratch code examples (`verify_code_examples.py`): zero errors, zero failures. The generator is idempotent and self-contained.
+
 ## 2026-11-28 — practical task scale-up
 
 - Added `src/content/practicalTasks.ts`: deterministic generator producing exactly **10,000** practical research-engineering tasks. Each of the 898 concept nodes gets an 11-step locked chain (implementation, debugging, controlled experiment, ablation, systems benchmark, paper reproduction, visualization, failure-mode hunt, optimization, error analysis, novel-variant study), with domain-specific real datasets, tools, metrics, baselines and failure modes; the remainder are research capstones.

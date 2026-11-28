@@ -16,6 +16,7 @@ import { qLearning } from "@/content/concepts/q-learning";
 import { ppo } from "@/content/concepts/ppo";
 import { convolution } from "@/content/concepts/convolution";
 import { diffusionModels } from "@/content/concepts/diffusion-models";
+import { generatedConcepts } from "@/content/concepts/generated";
 import { papers } from "@/content/papers";
 import { projects } from "@/content/projects";
 import { labs } from "@/content/labs";
@@ -26,6 +27,7 @@ export const deepConcepts: Concept[] = [
   gradientDescent, svdPca, bayesTheorem, klDivergence, taylorExpansion, newtonsMethod,
   backpropagation, selfAttention, softmaxCrossEntropy, adamW, rmsnorm,
   bellmanEquations, qLearning, ppo, convolution, diffusionModels,
+  ...generatedConcepts,
 ];
 
 /** Taxonomy nodes become addressable concept stubs. They are honest "outlined"

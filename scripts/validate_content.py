@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONCEPTS = ROOT / "src/content/concepts"
+GENERATED = ROOT / "src/content/concepts/generated"
 
 SECTIONS = [
     "overview", "why_exists", "historical_background", "fundamental_problem", "first_principles",
@@ -76,7 +77,8 @@ def load_manifest() -> dict:
 
 
 def main() -> int:
-    concept_files = sorted(CONCEPTS.glob("*.ts"))
+    concept_files = sorted(p for p in CONCEPTS.glob("*.ts") if p.name != "index.ts") + sorted(
+        p for p in GENERATED.glob("*.ts") if p.name != "index.ts")
     if len(concept_files) < 10:
         errors.append(f"only {len(concept_files)} concept files found")
     for p in concept_files:
