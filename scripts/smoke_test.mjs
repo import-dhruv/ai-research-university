@@ -71,6 +71,18 @@ await new Promise((r) => setTimeout(r, 300));
 const page2 = await page.evaluate(() => document.body.innerText);
 check("task library pagination works", page2.includes("page 2 / 400"), "");
 
+// Knowledge graph: readable two-level navigation
+await page.goto(`${base}/graph`, { waitUntil: "networkidle0" });
+const graphTop = await page.evaluate(() => document.body.innerText);
+check("graph starts at domain overview", /18 domains/i.test(graphTop) && graphTop.includes("cross-domain prerequisite links"), "");
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.includes("Generative AI"))?.click();
+});
+await new Promise((r) => setTimeout(r, 400));
+const graphDomain = await page.evaluate(() => document.body.innerText);
+check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
+
 // One-paper-at-a-time guided study
 await page.goto(`${base}/papers/transformer2017/study`, { waitUntil: "networkidle0" });
 const stage1 = await page.evaluate(() => document.body.innerText);

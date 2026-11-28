@@ -22,6 +22,11 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — knowledge graph fixed
+
+- Rebuilt `/graph` as a two-level, readable graph: a domain overview with 18 labelled nodes and aggregated cross-domain prerequisite links, then a per-domain concept view with grouped radial layout, hover titles, search-to-jump, edge-type filters and zoom.
+- Labels no longer overlap: large domains show labels only on hover/selection; small views show them inline. Stale copy about "taxonomy stubs" removed — all 898 concepts are authored.
+
 ## 2026-11-28 — paper library past 1,800
 
 - Added `src/content/papers_500.ts` with 1,248 additional real papers, books and technical reports across 22 new reading sequences. Library total: **1,826 papers, 69 sequences**. Duplicate titles and entries with placeholder author metadata are filtered automatically; CI minimum raised to 1,000.
