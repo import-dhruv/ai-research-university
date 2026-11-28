@@ -128,7 +128,7 @@ export default function GraphPage() {
 
       <div className="grid gap-5 lg:grid-cols-[1fr_290px]">
         <div className="card overflow-hidden">
-          <svg viewBox="0 0 800 600" className="w-full bg-[#050505]">
+          <svg viewBox="0 0 800 600" className="w-full bg-white">
             <g transform={`translate(400 300) scale(${zoom}) translate(-400 -300)`}>
               {!domain ? <>
                 {domainEdges.map((e, i) => {
@@ -145,8 +145,8 @@ export default function GraphPage() {
                   return <g key={d.id} className="cursor-pointer" onClick={() => { setDomain(d.id); setSelected(null); }}
                     onMouseEnter={() => setHovered(d.id)} onMouseLeave={() => setHovered(null)}>
                     <circle cx={p.x} cy={p.y} r={hovered === d.id ? 13 : 9} fill={d.color} opacity=".9" stroke={hovered === d.id ? "#fff" : undefined} strokeWidth="2" />
-                    <text x={p.x + (right ? 15 : -15)} y={p.y + 4} textAnchor={right ? "start" : "end"} fill="#d4d4d8" fontSize="11" fontFamily="monospace">{d.short}</text>
-                    <text x={p.x + (right ? 15 : -15)} y={p.y + 17} textAnchor={right ? "start" : "end"} fill="#71717a" fontSize="9" fontFamily="monospace">{n}</text>
+                    <text x={p.x + (right ? 15 : -15)} y={p.y + 4} textAnchor={right ? "start" : "end"} fill="#222222" fontSize="11" fontFamily="monospace">{d.short}</text>
+                    <text x={p.x + (right ? 15 : -15)} y={p.y + 17} textAnchor={right ? "start" : "end"} fill="#666666" fontSize="9" fontFamily="monospace">{n}</text>
                   </g>;
                 })}
               </> : <>

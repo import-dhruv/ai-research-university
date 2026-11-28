@@ -6,29 +6,29 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 97%;
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 97%;
-    --popover: 0 0% 9%;
-    --popover-foreground: 0 0% 97%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 0%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 0 0% 11%;
-    --muted-foreground: 0 0% 66%;
-    --accent: 0 0% 100%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 0% 72%;
-    --destructive-foreground: 0 0% 5%;
-    --border: 0 0% 20%;
-    --input: 0 0% 22%;
-    --ring: 0 0% 100%;
-    --panel-2: 0 0% 10%;
-    --accent-2: 0 0% 84%;
-    --warning: 0 0% 80%;
-    --warning-foreground: 0 0% 6%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 0%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 0% 25%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 87%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 0%;
+    --panel-2: 0 0% 96%;
+    --accent-2: 0 0% 18%;
+    --warning: 0 0% 30%;
+    --warning-foreground: 0 0% 100%;
     --radius: 0.55rem;
   }
 
@@ -39,10 +39,22 @@
   ::selection { background: hsl(var(--primary) / .28); }
 }
 
+input[type="range"] { accent-color: #000000; }
+
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-track { background: hsl(var(--background)); }
 ::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 6px; }
-::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / .45); }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground) / .55); }
+
+
+/* Contrast overrides: dark-theme slate utilities on a white canvas. */
+.text-slate-100 { color: #111111 !important; }
+.text-slate-200 { color: #1c1c1c !important; }
+.text-slate-300 { color: #2b2b2b !important; }
+.text-slate-400 { color: #444444 !important; }
+.text-slate-500 { color: #555555 !important; }
+.text-slate-600 { color: #666666 !important; }
+.text-slate-700 { color: #777777 !important; }
 
 /* Legacy utility classes used across content pages, restyled to shadcn tokens. */
 .text-muted { color: hsl(var(--muted-foreground)) !important; }
@@ -64,8 +76,8 @@
   .prose-tech ol { @apply my-3 list-decimal space-y-1.5 pl-6; }
   .prose-tech strong { @apply font-semibold text-foreground; }
   .prose-tech code { @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[13px] text-primary; }
-  .prose-tech pre { @apply my-5 overflow-x-auto rounded-lg border border-border bg-[#080b11] p-4 font-mono text-[13px] leading-6; }
-  .prose-tech pre code { @apply bg-transparent p-0 text-slate-300; }
+  .prose-tech pre { @apply my-5 overflow-x-auto rounded-lg border border-border bg-[#f5f5f5] p-4 font-mono text-[13px] leading-6; }
+  .prose-tech pre code { @apply bg-transparent p-0 text-[#222222]; }
   .prose-tech table { @apply my-5 w-full border-collapse text-sm; }
   .prose-tech th { @apply border-b border-border px-3 py-2 text-left text-xs uppercase tracking-wider text-muted-foreground; }
   .prose-tech td { @apply border-b border-border/60 px-3 py-2 align-top; }

@@ -27,7 +27,7 @@ export default function UniversityPage() {
               </div>
               <span className="font-mono text-[11px] text-muted">{countTopics(d)} topics</span>
             </div>
-            <h2 className="mt-4 text-[15px] font-semibold text-slate-100 group-hover:text-white">{d.title}</h2>
+            <h2 className="mt-4 text-[15px] font-semibold text-slate-100 group-hover:text-black">{d.title}</h2>
             <p className="mt-2 text-xs leading-5 text-muted">{d.description}</p>
             <div className="mt-4 flex items-center gap-3 font-mono text-[10px] text-slate-500">
               <span>{d.fields.length} fields</span><span>·</span><span>{concepts.filter((c) => c.domainId === d.id).length} concepts</span><span>→</span>
