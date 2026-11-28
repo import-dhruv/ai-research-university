@@ -41,7 +41,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Interactive visualizers (descent, attention, backprop, Q-learning, distributions, GPU memory) | implemented | `/labs`, embedded in concepts |
 | Coverage audit with missing implementation/assessment detection | implemented, live | `/audit`, `scripts/audit_content.py` |
 | Global search | implemented | `/search` |
-| Mobile responsive layout | implemented | global shell |
+| Mobile responsive layout, shadcn design tokens and themed primitives | implemented | global shell, `components/ui/shadcn.tsx` |
 
 ## Architecture
 

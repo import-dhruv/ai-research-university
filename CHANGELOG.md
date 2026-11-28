@@ -22,6 +22,12 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — shadcn UI revamp
+
+- Added a real shadcn/ui-style component layer: Button, Card, Badge, Input, Textarea, Separator, Progress, DropdownMenu, Tooltip and Dialog built on Radix primitives with CVA variants and a shared `cn` helper.
+- Switched typography to Geist Sans/Mono (shadcn defaults) and replaced the old palette with shadcn design tokens in CSS variables. Legacy class names now map to the new tokens, so every page inherits the refresh.
+- Refactored the global shell, stat cards, breadcrumbs and learning-state selector to use the new primitives. Kept the dark research aesthetic with a green primary and blue secondary.
+
 ## 2026-11-28 — research heroes
 
 - Added `src/content/biographies.ts` with 30 real researchers: Turing, Shannon, McCulloch & Pitts, Rosenblatt, Hinton, Bengio, LeCun, Schmidhuber, Fei-Fei Li, Ng, Sutton, Barto, Silver, Schulman, Vaswani, Shazeer, Koller, Pearl, Russell, Norvig, Goodfellow, Olah, Song, Lee, Murati, Hassabis and others.
