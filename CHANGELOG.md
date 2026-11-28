@@ -22,6 +22,10 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — paper library past 1,800
+
+- Added `src/content/papers_500.ts` with 1,248 additional real papers, books and technical reports across 22 new reading sequences. Library total: **1,826 papers, 69 sequences**. Duplicate titles and entries with placeholder author metadata are filtered automatically; CI minimum raised to 1,000.
+
 ## 2026-11-28 — paper library past 500
 
 - Added `src/content/papers_more.ts` with 172 additional real papers (probability, optimization, algorithms, systems, learning theory, architecture search, post-training, serving, interpretability, evaluation, scientific ML, robotics). Duplicate titles and IDs are filtered automatically. Library total: **578 papers, 47 sequences**; CI minimum raised to 500.

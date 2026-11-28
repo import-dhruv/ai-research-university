@@ -20,17 +20,22 @@ import { generatedConcepts } from "@/content/concepts/generated";
 import { papers as basePapers } from "@/content/papers";
 import { extraPapers } from "@/content/papers_extra";
 import { morePapers } from "@/content/papers_more";
+import { papers500 } from "@/content/papers_500";
 import { projects } from "@/content/projects";
 import { labs } from "@/content/labs";
 import { assessments } from "@/content/assessments";
 import { generatePracticalTasks, PRACTICAL_TARGET } from "@/content/practicalTasks";
 
-const knownTitles = new Set([...basePapers, ...extraPapers].map((p) => p.title.trim().toLowerCase()));
-export const allPapers: Paper[] = [
-  ...basePapers,
-  ...extraPapers,
-  ...morePapers.filter((p) => !knownTitles.has(p.title.trim().toLowerCase())),
-];
+const normalizeTitle = (t: string) => t.trim().toLowerCase().replace(/\(proper\)/g, "");
+const seenPaperTitles = new Set<string>();
+const suspiciousAuthor = (a: string) => /^[A-Z]\.\s*et al\.|^Various$|^UM$|国家|^[A-Z]\.\s+et al\./.test(a) || /et al\.,\s*\d{4}$/.test(a);
+export const allPapers: Paper[] = [...basePapers, ...extraPapers, ...morePapers, ...papers500].filter((p) => {
+  if (suspiciousAuthor(p.authors)) return false;
+  const key = normalizeTitle(p.title);
+  if (seenPaperTitles.has(key)) return false;
+  seenPaperTitles.add(key);
+  return true;
+});
 
 export const deepConcepts: Concept[] = [
   gradientDescent, svdPca, bayesTheorem, klDivergence, taylorExpansion, newtonsMethod,
