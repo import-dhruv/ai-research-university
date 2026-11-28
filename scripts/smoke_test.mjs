@@ -5,7 +5,7 @@ const base = process.env.SMOKE_BASE ?? "http://localhost:3100";
 const browser = await puppeteer.launch({
   executablePath: "/usr/bin/google-chrome",
   headless: true,
-  args: ["--no-sandbox", "--disable-gpu"],
+  args: ["--no-sandbox", "--disable-gpu", "--ignore-certificate-errors"],
 });
 const page = await browser.newPage();
 const errors = [];
