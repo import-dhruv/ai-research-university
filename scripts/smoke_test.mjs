@@ -1,0 +1,92 @@
+// End-to-end smoke test: real browser, real interactions, real persistence.
+import puppeteer from "puppeteer-core";
+
+const base = "http://localhost:3100";
+const browser = await puppeteer.launch({
+  executablePath: "/usr/bin/google-chrome",
+  headless: true,
+  args: ["--no-sandbox", "--disable-gpu"],
+});
+const page = await browser.newPage();
+const errors = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+
+const results = [];
+function check(name, ok, detail = "") {
+  results.push({ name, ok, detail });
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? " — " + detail : ""}`);
+}
+
+// Dashboard hydration and planner
+await page.goto(base, { waitUntil: "networkidle0" });
+await page.waitForFunction(() => document.body.innerText.includes("min ·") && !document.body.innerText.includes("0 min · 0 tasks"), { timeout: 10000 }).catch(() => {});
+const dash = await page.evaluate(() => document.body.innerText);
+check("dashboard planner produces tasks", /[1-9]\d* min · [1-9]\d* tasks/.test(dash), dash.match(/\d+ min · \d+ tasks/)?.[0] ?? "none");
+
+// Task state change + persistence
+await page.goto(`${base}/concept/gradient-descent`, { waitUntil: "networkidle0" });
+await page.waitForSelector('button');
+const before = await page.evaluate(() => document.body.innerText.match(/Current state: (\w+)/)?.[1]);
+const advance = await page.$$("button");
+for (const b of advance) {
+  const t = await b.evaluate((el) => el.textContent ?? "");
+  if (t.includes("Mark")) { await b.click(); break; }
+}
+await new Promise((r) => setTimeout(r, 300));
+const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("airu.state.v1") ?? "{}").taskStates?.["lesson-gradient-descent"]);
+check("task state persists to localStorage", !!stored, `before=${before} stored=${stored}`);
+
+// Assessments interaction
+await page.goto(`${base}/assessments?concept=gradient-descent`, { waitUntil: "networkidle0" });
+const revealButtons = await page.$$("button");
+let revealed = false;
+for (const b of revealButtons) {
+  const t = await b.evaluate((el) => el.textContent ?? "");
+  if (t.includes("reveal rubric")) { await b.click(); revealed = true; break; }
+}
+await new Promise((r) => setTimeout(r, 250));
+const assessText = await page.evaluate(() => document.body.innerText);
+check("assessment solution reveals", revealed && assessText.includes("Solution"), "");
+
+// Research workspace CRUD
+await page.goto(`${base}/workspace?tab=ideas`, { waitUntil: "networkidle0" });
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.includes("New idea"))?.click();
+});
+await new Promise((r) => setTimeout(r, 300));
+const ideas = await page.evaluate(() => JSON.parse(localStorage.getItem("airu.state.v1") ?? "{}").ideas?.length ?? 0);
+check("research idea created and persisted", ideas >= 1, `ideas=${ideas}`);
+
+// Visualizer interaction
+await page.goto(`${base}/labs`, { waitUntil: "networkidle0" });
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.includes("interactive visualizers"))?.click();
+});
+await new Promise((r) => setTimeout(r, 300));
+const vizText = await page.evaluate(() => document.body.innerText);
+check("interactive visualizers render", vizText.includes("Gradient descent on a loss surface") && vizText.includes("Scaled dot-product attention"), "");
+
+// Search
+await page.goto(`${base}/search?q=attention`, { waitUntil: "networkidle0" });
+const searchText = await page.evaluate(() => document.body.innerText);
+check("global search returns results", /results/.test(searchText) && searchText.includes("Self-attention"), "");
+
+// Mobile nav
+await page.setViewport({ width: 390, height: 844 });
+await page.goto(base, { waitUntil: "networkidle0" });
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.getAttribute("aria-label") === "Open menu")?.click();
+});
+await new Promise((r) => setTimeout(r, 250));
+const mobile = await page.evaluate(() => document.body.innerText);
+check("mobile navigation opens", mobile.includes("Coverage Audit"), "");
+
+check("no client-side runtime errors", errors.length === 0, errors.slice(0, 3).join(" | "));
+await browser.close();
+const failed = results.filter((r) => !r.ok).length;
+console.log(`\n${results.length - failed}/${results.length} checks passed`);
+process.exit(failed ? 1 : 0);

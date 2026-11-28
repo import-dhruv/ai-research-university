@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to the platform and its content are recorded here. Fast-moving fields (LLM inference, post-training, interpretability) are reviewed quarterly; older material is reviewed annually or when a primary source is superseded.
+
+## 2026-11-28 — initial build
+
+### Platform
+- Next.js 14 App Router + TypeScript + Tailwind; KaTeX rendering for all content Markdown.
+- Full navigation shell with 24 destinations, responsive mobile drawer, global search.
+- Local-first persisted state: eight learning states, evidence URLs, assessment history, spaced repetition, notebook, experiment tracker, paper workspace, idea database, portfolio.
+- Dependency-aware planner with daily/weekly/monthly views and configurable time budget.
+- Knowledge graph and live coverage audit.
+- Six interactive visualizers tied to the underlying mathematics.
+
+### Content
+- 18 addressable domain nodes derived from a compact taxonomy spec; 898 granular concept nodes, 1,355 generated tasks.
+- 16 authored 39-section concept pages (gradient descent, SVD/PCA, Bayes, KL/cross entropy, Taylor, Newton, backprop, self-attention, softmax cross-entropy, AdamW, RMSNorm, Bellman equations, Q-learning, PPO, convolution, diffusion models).
+- Curated paper library with structured 16-field analyses and reading sequences.
+- 300+ projects across levels 1–5 with datasets, metrics, failure modes and rubrics.
+- 16 hands-on labs and assessments for all deep concepts.
+
+### Validation
+- `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
+
+## Known gaps (measured, not hidden)
+- Most taxonomy nodes remain `outlined`; see `/audit` for the current count.
+- The persistence layer is browser-local; no multi-user sync or authentication yet.
+- Some concepts link to paper IDs that are pending source verification; these are labelled as such on the concept page rather than shown as fake links.

@@ -1,0 +1,105 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo } from "react";
+import { ArrowRight, BookOpen, CheckCircle2, Clock3, Target } from "lucide-react";
+import { useStore } from "@/lib/store";
+import { concepts, domains, projects, papers, tasks, labs, deepConcepts } from "@/content";
+import { Bar, PageHeader, Stat } from "@/components/ui";
+import { buildPlan, domainProgress, retentionDue, isUnlocked, stateLabel } from "@/lib/planner";
+import { DomainIcon } from "@/components/Shell";
+
+const PROMPTS = [
+  "What assumption would have to be false for your current model of this concept to break?",
+  "Can you reconstruct the result from simpler principles without looking at the derivation?",
+  "What experiment would falsify the claim you just accepted?",
+  "Where does the computational cost actually go — in memory traffic or in arithmetic?",
+  "What is the simplest baseline that could plausibly work, and why might it fail?",
+  "Which part of this result is theorem, which is heuristic, and which is empirical observation?",
+  "What changes if you remove the smoothness / independence / stationarity assumption?",
+  "What would you measure to distinguish two competing explanations?",
+];
+
+export default function Dashboard() {
+  const { state, hydrated } = useStore();
+  const plan = useMemo(() => (hydrated ? buildPlan(tasks, state, { days: 7 }) : []), [state, hydrated]);
+  const progress = useMemo(() => (hydrated ? domainProgress(tasks, state) : {}), [state, hydrated]);
+  const due = useMemo(() => (hydrated ? retentionDue(state) : []), [state, hydrated]);
+  const done = hydrated ? Object.values(state.taskStates).filter((s) => s === "mastered").length : 0;
+  const prompt = PROMPTS[new Date().getDate() % PROMPTS.length];
+  const today = plan[0];
+
+  return (
+    <div>
+      <PageHeader eyebrow="Research operating system" title="Good day. What will you derive today?"
+        description="A sequenced path from first principles to independent research. Progress is stored locally in this browser; no account is required to begin."
+        aside={<Link href="/tasks" className="btn-primary">Open my tasks <ArrowRight size={15} /></Link>} />
+
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Stat label="Concept nodes" value={concepts.length} hint={`${deepConcepts.length} with full 39-section pages`} />
+        <Stat label="Projects" value={projects.length} hint="levels 1–5, real deliverables" />
+        <Stat label="Papers analyzed" value={papers.length} hint="structured reading sequences" />
+        <Stat label="Tasks mastered" value={done} hint={`of ${tasks.length} total`} />
+      </div>
+
+      <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
+        <section className="card p-5">
+          <div className="flex items-center justify-between">
+            <div><div className="label">Today&apos;s session</div><h2 className="mt-1 text-lg font-semibold text-slate-100">{today?.minutes ?? 0} min · {today?.tasks.length ?? 0} tasks</h2></div>
+            <Clock3 size={18} className="text-muted" />
+          </div>
+          <p className="mt-2 text-xs text-muted">Generated from your prerequisites and available time ({state.prefs.dailyMinutes} min/day). Change this in Progress & Analytics.</p>
+          <div className="mt-4 space-y-2">
+            {today?.tasks.length ? today.tasks.slice(0, 5).map((t) => (
+              <Link key={t.id} href={t.href ?? "/tasks"} className="flex items-start gap-3 rounded-lg border border-line bg-panel2/60 p-3 hover:border-slate-600">
+                <span className="mt-0.5 rounded bg-accent/10 px-1.5 py-0.5 font-mono text-[10px] text-accent">{t.kind}</span>
+                <span className="min-w-0 flex-1"><span className="block truncate text-[13px] text-slate-200">{t.title}</span><span className="text-[11px] text-muted">{t.estMinutes} min · {t.difficulty}</span></span>
+                <ArrowRight size={14} className="mt-1 text-muted" />
+              </Link>
+            )) : <div className="rounded-lg border border-dashed border-line p-6 text-center text-xs text-muted">Set your study time in Progress & Analytics to generate a plan.</div>}
+          </div>
+          <Link href="/tasks" className="mt-4 inline-flex items-center gap-1.5 text-xs text-accent2 hover:text-accent">View full sequenced plan <ArrowRight size={13} /></Link>
+        </section>
+
+        <section className="card p-5">
+          <div className="label">First-principles prompt</div>
+          <div className="mt-3 rounded-lg border border-accent/20 bg-accent/5 p-4 text-sm leading-6 text-slate-200">{prompt}</div>
+          <p className="mt-3 text-xs text-muted">Write your answer in the Research Workspace → Research Notebook. A prompt you cannot answer is a weakness to schedule, not a page to re-read.</p>
+          <Link href="/workspace?tab=notebook" className="mt-3 inline-flex items-center gap-1.5 text-xs text-accent2">Open notebook <ArrowRight size={13} /></Link>
+        </section>
+      </div>
+
+      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+        <section className="card p-5">
+          <div className="mb-4 flex items-center gap-2"><Target size={16} className="text-accent" /><h2 className="text-sm font-semibold text-slate-100">Domain progress</h2></div>
+          <div className="space-y-3">
+            {domains.slice(0, 8).map((d) => {
+              const p = progress[d.id];
+              const pct = p?.total ? Math.round((p.mastered / p.total) * 100) : 0;
+              return (
+                <Link key={d.id} href={`/domain/${d.id}`} className="block">
+                  <div className="mb-1 flex items-center justify-between text-[11px]"><span className="text-slate-300">{d.short}</span><span className="font-mono text-muted">{p?.mastered ?? 0}/{p?.total ?? 0}</span></div>
+                  <Bar value={pct} color={d.color} />
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+        <section className="card p-5">
+          <div className="mb-4 flex items-center gap-2"><BookOpen size={16} className="text-accent2" /><h2 className="text-sm font-semibold text-slate-100">Continue from where you stopped</h2></div>
+          <div className="space-y-2">
+            {deepConcepts.slice(0, 5).map((c) => (
+              <Link key={c.id} href={`/concept/${c.id}`} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2.5 hover:border-slate-600">
+                <div className="min-w-0"><div className="truncate text-[13px] text-slate-200">{c.title}</div><div className="font-mono text-[10px] text-muted">{c.field} · {c.estMinutes} min</div></div>
+                <span className="chip">{stateLabel(state.taskStates[`lesson-${c.id}`])}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-4 border-t border-line pt-3 text-[11px] text-muted">
+            <CheckCircle2 size={12} className="mr-1 inline" /> Spaced repetition due: <span className="font-mono text-slate-300">{due.length}</span> · Labs available: <span className="font-mono text-slate-300">{labs.length}</span>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
