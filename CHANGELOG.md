@@ -22,6 +22,12 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-28 — research heroes
+
+- Added `src/content/biographies.ts` with 30 real researchers: Turing, Shannon, McCulloch & Pitts, Rosenblatt, Hinton, Bengio, LeCun, Schmidhuber, Fei-Fei Li, Ng, Sutton, Barto, Silver, Schulman, Vaswani, Shazeer, Koller, Pearl, Russell, Norvig, Goodfellow, Olah, Song, Lee, Murati, Hassabis and others.
+- Each page gives the story, concrete contributions, the obstacle they faced, the lesson you can steal, and a "when you feel lost" note. Linked papers open the 14-stage study path. 30 reading tasks and global search entries generated automatically.
+- Dashboard now shows a daily researcher when motivation drops. Entries with unverifiable biographies were removed rather than invented.
+
 ## 2026-11-28 — knowledge graph fixed
 
 - Rebuilt `/graph` as a two-level, readable graph: a domain overview with 18 labelled nodes and aggregated cross-domain prerequisite links, then a per-domain concept view with grouped radial layout, hover titles, search-to-jump, edge-type filters and zoom.

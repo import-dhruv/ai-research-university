@@ -72,7 +72,9 @@ export function buildPlan(
           .sort((a, b) => {
             const sa = state.taskStates[a.id] === "currently_learning" ? -1 : 0;
             const sb = state.taskStates[b.id] === "currently_learning" ? -1 : 0;
-            return sa - sb || DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty] || a.estMinutes - b.estMinutes;
+            const ranks: Record<string, number> = { lesson: 0, implementation: 1, exercise: 2, debugging: 2, visualization: 3, experiment: 3, ablation: 4, benchmark: 5, reproduction: 5, optimization: 6, error_analysis: 6, project: 7, assessment: 8, paper: 9, reading: 10, research: 11 };
+            const kindRank = (k: Task["kind"]) => ranks[k] ?? 12;
+            return sa - sb || kindRank(a.kind) - kindRank(b.kind) || DIFFICULTY_RANK[a.difficulty] - DIFFICULTY_RANK[b.difficulty] || a.estMinutes - b.estMinutes;
           });
         const next = candidates.find((t) => budget - minutes > 0);
         if (!next) break;

@@ -38,6 +38,7 @@ const NAV: { group: string; items: { label: string; href: string; icon: React.El
     { label: "Coverage Audit", href: "/audit", icon: TriangleAlert },
   ]},
   { group: "PERSONAL", items: [
+    { label: "Research Heroes", href: "/biographies", icon: Sparkles },
     { label: "My Tasks", href: "/tasks", icon: CheckSquare2 },
     { label: "Assessments", href: "/assessments", icon: ClipboardCheck },
     { label: "Progress & Analytics", href: "/progress", icon: TrendingDown },

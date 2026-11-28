@@ -24,6 +24,7 @@ import { papers500 } from "@/content/papers_500";
 import { projects } from "@/content/projects";
 import { labs } from "@/content/labs";
 import { assessments } from "@/content/assessments";
+import { biographies, biographyTasks } from "@/content/biographies";
 import { generatePracticalTasks, PRACTICAL_TARGET } from "@/content/practicalTasks";
 
 const normalizeTitle = (t: string) => t.trim().toLowerCase().replace(/\(proper\)/g, "");
@@ -243,7 +244,7 @@ const coreTasks: Task[] = [
 ];
 
 export const practicalTasks: Task[] = generatePracticalTasks(concepts);
-export const tasks: Task[] = [...coreTasks, ...practicalTasks];
+export const tasks: Task[] = [...coreTasks, ...practicalTasks, ...biographyTasks];
 if (practicalTasks.length !== PRACTICAL_TARGET) {
   throw new Error(`Practical task generator produced ${practicalTasks.length}, expected ${PRACTICAL_TARGET}`);
 }
@@ -251,6 +252,8 @@ const taskIdSet = new Set(tasks.map((t) => t.id));
 
 export const taskById: Record<string, Task> = Object.fromEntries(tasks.map((t) => [t.id, t]));
 export const papers: Paper[] = allPapers;
+export const biographyById: Record<string, (typeof biographies)[number]> = Object.fromEntries(biographies.map((b) => [b.id, b]));
+export { biographies, biographyTasks };
 export { projects, labs, assessments, domains, domainById, countTopics };
 export const paperById: Record<string, Paper> = Object.fromEntries(allPapers.map((p) => [p.id, p]));
 export const projectById: Record<string, Project> = Object.fromEntries(projects.map((p) => [p.id, p]));
@@ -261,6 +264,7 @@ export interface SearchItem { id: string; kind: string; title: string; descripti
 export const searchIndex: SearchItem[] = [
   ...concepts.map((c) => ({ id: c.id, kind: "Concept", title: c.title, description: c.summary, href: conceptHref(c), keywords: [c.domainId, c.field, c.subfield, c.module, c.topic, ...(c.tags ?? [])].join(" ") })),
   ...projects.map((p) => ({ id: p.id, kind: "Project", title: p.title, description: p.problem, href: `/projects/${p.id}`, keywords: [p.domainId, ...p.objectives].join(" ") })),
+  ...biographies.map((b) => ({ id: b.id, kind: "Biography", title: b.name, description: b.headline, href: `/biographies/${b.id}`, keywords: b.domains.join(" ") + " " + b.focus + " " + b.lesson })),
   ...allPapers.map((p) => ({ id: p.id, kind: "Paper", title: p.title, description: `${p.authors} · ${p.year} · ${p.venue}`, href: `/papers/${p.id}`, keywords: [p.sequence, ...p.domains, p.analysis.contribution].join(" ") })),
   ...labs.map((l) => ({ id: l.id, kind: "Lab", title: l.title, description: l.objective, href: `/labs/${l.id}`, keywords: [l.domainId, ...l.instructions].join(" ") })),
   ...domains.map((d) => ({ id: d.id, kind: "Domain", title: d.title, description: d.description, href: `/domain/${d.id}`, keywords: [d.title, ...walkTopics(d).map((t) => t.title)].join(" ") })),

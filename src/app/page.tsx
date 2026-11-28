@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { ArrowRight, BookOpen, CheckCircle2, Clock3, Target } from "lucide-react";
 import { useStore } from "@/lib/store";
-import { concepts, domains, projects, papers, tasks, practicalTasks, labs, deepConcepts } from "@/content";
+import { concepts, domains, projects, papers, tasks, practicalTasks, labs, deepConcepts, biographies } from "@/content";
 import { Bar, PageHeader, Stat } from "@/components/ui";
 import { buildPlan, domainProgress, retentionDue, isUnlocked, stateLabel } from "@/lib/planner";
 import { DomainIcon } from "@/components/Shell";
@@ -66,6 +66,16 @@ export default function Dashboard() {
           <div className="mt-3 rounded-lg border border-accent/20 bg-accent/5 p-4 text-sm leading-6 text-slate-200">{prompt}</div>
           <p className="mt-3 text-xs text-muted">Write your answer in the Research Workspace → Research Notebook. A prompt you cannot answer is a weakness to schedule, not a page to re-read.</p>
           <Link href="/workspace?tab=notebook" className="mt-3 inline-flex items-center gap-1.5 text-xs text-accent2">Open notebook <ArrowRight size={13} /></Link>
+        </section>
+
+        <section className="card p-5">
+          <div className="label">When motivation drops</div>
+          {(() => { const b = biographies[new Date().getDate() % biographies.length]; return <>
+            <h2 className="mt-2 text-base font-semibold text-slate-100">{b.name}</h2>
+            <p className="mt-1 font-mono text-[10px] text-muted">{b.years} · {b.focus}</p>
+            <p className="mt-3 text-[12px] leading-6 text-slate-300">{b.motivation}</p>
+            <Link href={`/biographies/${b.id}`} className="mt-4 inline-flex items-center gap-1.5 text-xs text-accent2">Read the full story →</Link>
+          </>; })()}
         </section>
       </div>
 

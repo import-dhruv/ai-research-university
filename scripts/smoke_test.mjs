@@ -83,6 +83,14 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Research heroes / motivation reading
+await page.goto(`${base}/biographies`, { waitUntil: "networkidle0" });
+const bios = await page.evaluate(() => document.body.innerText);
+check("biographies render", /30 biographies/.test(bios) && bios.includes("Geoffrey Hinton"), "");
+await page.goto(`${base}/biographies/geoffrey-hinton`, { waitUntil: "networkidle0" });
+const bioDetail = await page.evaluate(() => document.body.innerText);
+check("biography detail shows obstacle and lesson", /the obstacle/i.test(bioDetail) && /when you feel lost/i.test(bioDetail), "");
+
 // One-paper-at-a-time guided study
 await page.goto(`${base}/papers/transformer2017/study`, { waitUntil: "networkidle0" });
 const stage1 = await page.evaluate(() => document.body.innerText);
