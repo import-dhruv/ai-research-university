@@ -83,11 +83,6 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
-// Motion Lab (Remotion patterns)
-await page.goto(`${base}/motion`, { waitUntil: "networkidle0" });
-const motionText = await page.evaluate(() => document.body.innerText);
-check("motion lab renders", /Frame-driven animation/.test(motionText) && motionText.includes("Concept Cascade"), "");
-
 // Visual Atlas: every concept and paper rendered
 await page.goto(`${base}/atlas`, { waitUntil: "networkidle0" });
 const atlasCounts = await page.evaluate(() => ({

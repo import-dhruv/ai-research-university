@@ -35,7 +35,6 @@ const NAV: { group: string; items: { label: string; href: string; icon: React.El
     { label: "Experiment Studio", href: "/experiments", icon: FlaskConical },
     { label: "Open Source", href: "/opensource", icon: GitBranch },
     { label: "Visual Atlas", href: "/atlas", icon: Grid3x3 },
-    { label: "Motion Lab", href: "/motion", icon: Sparkles },
     { label: "Projects", href: "/projects", icon: Binary },
     { label: "Research Papers", href: "/papers", icon: LibraryBig },
     { label: "Reading Library", href: "/reading", icon: BookOpen },
@@ -125,7 +124,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           </div>
           <Button asChild variant="outline" size="sm"><Link href="/tasks">Next task →</Link></Button>
         </header>
-        <main className="mx-auto max-w-[1180px] px-4 py-7 md:px-8 md:py-10">{children}</main>
+        <main key={path} className="page-enter mx-auto max-w-[1180px] px-4 py-7 md:px-8 md:py-10">{children}</main>
       </div>
     </div>
   );

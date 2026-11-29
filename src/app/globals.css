@@ -57,15 +57,97 @@ input[type="range"] { accent-color: #000000; }
 .text-slate-700 { color: #777777 !important; }
 
 
-/* Entrance motion mirrors the Remotion bezier(0.16, 1, 0.3, 1) reveal. */
+/* ---------------------------------------------------------------------------
+   Site-wide motion. All motion uses the remotion-dev/skills timing language:
+   clamp-friendly bezier(0.16, 1, 0.3, 1) reveals, spring-like pops, staggered
+   starts and independent translate/scale/rotate properties.
+   ------------------------------------------------------------------------- */
 @keyframes rise-in {
-  from { opacity: 0; translate: 0 12px; }
-  to { opacity: 1; translate: 0 0; }
+  from { opacity: 0; translate: 0 14px; }
+  to   { opacity: 1; translate: 0 0; }
 }
-h1, h2 { animation: rise-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.card { animation: rise-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slide-right {
+  from { opacity: 0; translate: -14px 0; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes pop-in {
+  0%   { opacity: 0; scale: 0.94; }
+  70%  { opacity: 1; scale: 1.015; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes draw-in {
+  from { opacity: 0; stroke-dashoffset: var(--draw-length, 600); }
+  to   { opacity: 1; stroke-dashoffset: 0; }
+}
+@keyframes soft-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+@keyframes float-y {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+
+/* Page and block entrances */
+main { animation: fade-in 0.35s ease-out both; }
+h1 { animation: rise-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+h2 { animation: rise-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both; }
+h3 { animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both; }
+.card { animation: rise-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.card:nth-of-type(2) { animation-delay: 0.06s; }
+.card:nth-of-type(3) { animation-delay: 0.12s; }
+.card:nth-of-type(4) { animation-delay: 0.18s; }
+.card:nth-of-type(5) { animation-delay: 0.24s; }
+.card:nth-of-type(n+6) { animation-delay: 0.3s; }
+
+/* Navigation enters from the left, one item after another */
+nav a { animation: slide-right 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+nav > div:nth-child(1) a:nth-child(1) { animation-delay: 0.02s; }
+nav > div:nth-child(1) a:nth-child(n) { animation-delay: 0.03s; }
+nav > div:nth-child(2) a:nth-child(n) { animation-delay: 0.06s; }
+nav > div:nth-child(3) a:nth-child(n) { animation-delay: 0.1s; }
+nav > div:nth-child(4) a:nth-child(n) { animation-delay: 0.14s; }
+nav a:hover { translate: 4px 0; }
+nav a:active { scale: 0.98; }
+
+/* Controls: tactile hover/press feedback */
+button, a.btn, .btn { animation: fade-in 0.4s ease-out both; transition: translate 0.18s cubic-bezier(0.16, 1, 0.3, 1), scale 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s, background-color 0.2s, border-color 0.2s; }
+button:hover, .btn:hover { translate: 0 -1px; }
+button:active, .btn:active { scale: 0.97; translate: 0 0; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid hsl(var(--ring)); outline-offset: 2px;
+}
+
+/* Badges, chips, tiles and list rows */
+.chip, [class*="rounded-md"][class*="border"] { animation: pop-in 0.38s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.grid > button, .grid > div { animation: rise-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.grid > :nth-child(2n) { animation-delay: 0.04s; }
+.grid > :nth-child(3n) { animation-delay: 0.08s; }
+.grid > :nth-child(4n) { animation-delay: 0.12s; }
+.grid > :nth-child(5n) { animation-delay: 0.16s; }
+.grid > button:hover, .grid > div:hover { translate: 0 -2px; }
+
+/* Inputs and menus */
+input, select, textarea { transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; }
+[data-state="open"] { animation: pop-in 0.18s cubic-bezier(0.16, 1, 0.3, 1) both; }
+[data-state="closed"] { animation: fade-in 0.12s ease-out reverse both; }
+
+/* SVG and visualizer motion */
+svg circle, svg rect, svg path { transition: opacity 0.25s, r 0.25s, fill 0.2s, stroke 0.2s; }
+svg line { stroke-dasharray: var(--draw-length, 600); animation: draw-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+canvas { animation: fade-in 0.6s ease-out both; }
+.visualizer-live { animation: float-y 5s ease-in-out infinite; }
+
+/* Progress and metrics */
+[role="progressbar"] > div, [data-progress] { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.tabular-nums, .font-mono { font-variant-numeric: tabular-nums; }
+
 @media (prefers-reduced-motion: reduce) {
-  h1, h2, .card { animation: none !important; }
+  *, *::before, *::after { animation: none !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
 }
 
 /* Legacy utility classes used across content pages, restyled to shadcn tokens. */
