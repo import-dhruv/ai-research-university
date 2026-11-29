@@ -91,7 +91,7 @@ function AssessmentInner() {
         </div>
 
         <div className="card sticky bottom-4 mt-5 flex flex-wrap items-center gap-4 border-accent/30 p-4">
-          <div className="min-w-[160px] flex-1"><div className="mb-1 flex justify-between text-[11px] text-muted"><span>Self-graded score</span><span className="font-mono text-slate-200">{score.got.toFixed(1)} / {score.total} ({pct.toFixed(0)}%)</span></div><Bar value={pct} color={pct >= (assessment.passingScore ?? 75) ? "#22d3ee" : "#34d399"} /></div>
+          <div className="min-w-[160px] flex-1"><div className="mb-1 flex justify-between text-[11px] text-muted"><span>Self-graded score</span><span className="font-mono text-slate-200">{score.got.toFixed(1)} / {score.total} ({pct.toFixed(0)}%)</span></div><Bar value={pct} color={pct >= (assessment.passingScore ?? 75) ? "#ffffff" : "#b8b8b8"} /></div>
           <button className="btn-primary" disabled={!hydrated || Object.values(grades).filter(Boolean).length !== assessment.questions.length} onClick={submit}>Submit attempt & schedule review</button>
           {submitted && <span className="text-[11px] text-accent">Recorded. Next review scheduled by spaced repetition.</span>}
         </div>

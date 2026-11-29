@@ -6,41 +6,35 @@
 
 @layer base {
   :root {
-    --background: 222 34% 6%;
-    --foreground: 210 30% 94%;
-    --card: 222 28% 9%;
-    --card-foreground: 210 30% 94%;
-    --popover: 222 28% 11%;
-    --popover-foreground: 210 30% 94%;
-    --primary: 187 92% 55%;
-    --primary-foreground: 222 40% 6%;
-    --secondary: 224 24% 15%;
-    --secondary-foreground: 210 30% 94%;
-    --muted: 223 22% 14%;
-    --muted-foreground: 215 18% 66%;
-    --accent: 187 92% 55%;
-    --accent-foreground: 222 40% 6%;
-    --destructive: 350 82% 62%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 0 0% 95%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 0 0% 0%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 0% 25%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 22% 18%;
-    --input: 220 22% 20%;
-    --ring: 187 92% 55%;
-    --panel-2: 223 24% 12%;
-    --accent-2: 265 85% 74%;
-    --warning: 38 94% 64%;
-    --warning-foreground: 222 40% 6%;
+    --border: 0 0% 87%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 0%;
+    --panel-2: 0 0% 96%;
+    --accent-2: 0 0% 18%;
+    --warning: 0 0% 30%;
+    --warning-foreground: 0 0% 100%;
     --radius: 0.55rem;
   }
 
   * { @apply border-border; }
   html { scroll-behavior: smooth; }
-  body {
-  @apply bg-background text-foreground font-sans antialiased;
-  background-image:
-    radial-gradient(ellipse 70% 50% at 80% -10%, hsl(187 92% 40% / .09), transparent 70%),
-    radial-gradient(ellipse 60% 40% at 0% 10%, hsl(265 85% 55% / .08), transparent 70%);
-  background-attachment: fixed;
-}
+  body { @apply bg-background text-foreground font-sans antialiased; }
   a { @apply text-accent2 hover:text-primary transition-colors; }
   ::selection { background: hsl(var(--primary) / .28); }
 }
@@ -160,17 +154,10 @@ canvas { animation: fade-in 0.6s ease-out both; }
 .text-muted { color: hsl(var(--muted-foreground)) !important; }
 
 @layer components {
-  .card {
-  @apply rounded-lg border border-border bg-card text-card-foreground shadow-sm;
-  background-image: linear-gradient(145deg, hsl(0 0% 100% / .025), transparent 55%);
-}
+  .card { @apply rounded-lg border border-border bg-card text-card-foreground shadow-sm; }
   .card-hover { @apply card transition-all hover:border-primary/40 hover:shadow-md; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-md border border-input bg-secondary px-3.5 py-2 text-sm font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-50; }
-  .btn-primary {
-  @apply btn border-transparent text-primary-foreground shadow;
-  background-image: linear-gradient(120deg, hsl(var(--primary)), hsl(265 85% 68%));
-}
-.btn-primary:hover { filter: brightness(1.1); }
+  .btn-primary { @apply btn border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/90; }
   .btn-danger { @apply btn border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/90; }
   .chip { @apply inline-flex items-center gap-1 rounded-md border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground; }
   .label { @apply text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground; }
@@ -183,8 +170,8 @@ canvas { animation: fade-in 0.6s ease-out both; }
   .prose-tech ol { @apply my-3 list-decimal space-y-1.5 pl-6; }
   .prose-tech strong { @apply font-semibold text-foreground; }
   .prose-tech code { @apply rounded bg-secondary px-1.5 py-0.5 font-mono text-[13px] text-primary; }
-  .prose-tech pre { @apply my-5 overflow-x-auto rounded-lg border border-border bg-[#080d18] p-4 font-mono text-[13px] leading-6; }
-  .prose-tech pre code { @apply bg-transparent p-0 text-slate-200; }
+  .prose-tech pre { @apply my-5 overflow-x-auto rounded-lg border border-border bg-[#f5f5f5] p-4 font-mono text-[13px] leading-6; }
+  .prose-tech pre code { @apply bg-transparent p-0 text-[#222222]; }
   .prose-tech table { @apply my-5 w-full border-collapse text-sm; }
   .prose-tech th { @apply border-b border-border px-3 py-2 text-left text-xs uppercase tracking-wider text-muted-foreground; }
   .prose-tech td { @apply border-b border-border/60 px-3 py-2 align-top; }
