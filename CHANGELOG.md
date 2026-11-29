@@ -22,6 +22,11 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-29 — open source section
+
+- Added `src/content/ossRepos.ts` with 132 real repositories selected for research-engineering contributions: PyTorch/JAX core, Hugging Face ecosystem, vLLM/FlashAttention/Triton kernels, DeepSpeed/Megatron, RL environments and algorithms, interpretability tooling, evaluation harnesses, vision/audio libraries and scientific ML stacks.
+- New `/opensource` section with search, area/difficulty filters, direct GitHub links, concrete contribution paths, first-week plans, license note and persisted contribution status.
+
 ## 2026-11-29 — experiment studio
 
 - Added `src/content/experiments.ts` with **6,675 designed experiments** in three separate sections: 1,800 RL (30 algorithms × 20 environments × 3 conditions), 2,550 interpretability (34 methods × 25 model targets × 3 conditions) and 2,325 evaluation studies (32 audit methods × 25 targets × 3 conditions). 1,390 include explicit cross-field links.

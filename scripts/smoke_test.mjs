@@ -83,6 +83,11 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Open source contribution section
+await page.goto(`${base}/opensource`, { waitUntil: "networkidle0" });
+const ossText = await page.evaluate(() => document.body.innerText);
+check("open source section renders", /132 repositories worth contributing to/.test(ossText) && ossText.includes("pytorch/pytorch"), "");
+
 // Experiment Studio (three separate sections)
 await page.goto(`${base}/experiments`, { waitUntil: "networkidle0" });
 const expHub = await page.evaluate(() => document.body.innerText);

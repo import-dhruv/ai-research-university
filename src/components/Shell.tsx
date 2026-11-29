@@ -33,6 +33,7 @@ const NAV: { group: string; items: { label: string; href: string; icon: React.El
   { group: "Practice & Research", items: [
     { label: "Practical Labs", href: "/labs", icon: Activity },
     { label: "Experiment Studio", href: "/experiments", icon: FlaskConical },
+    { label: "Open Source", href: "/opensource", icon: GitBranch },
     { label: "Projects", href: "/projects", icon: Binary },
     { label: "Research Papers", href: "/papers", icon: LibraryBig },
     { label: "Reading Library", href: "/reading", icon: BookOpen },

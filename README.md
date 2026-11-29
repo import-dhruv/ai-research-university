@@ -44,6 +44,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Mobile responsive layout, shadcn design tokens and themed primitives | implemented | global shell, `components/ui/shadcn.tsx` |
 | 1,022 hands-on labs with search, level filters and pagination | implemented | `/labs` |
 | 6,675 designed experiments in three separate sections (RL, interpretability, evals) with local progress | implemented | `/experiments` |
+| 132 real open-source repositories with contribution plans and status tracking | implemented | `/opensource` |
 
 ## Architecture
 

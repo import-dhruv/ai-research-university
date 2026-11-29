@@ -102,6 +102,7 @@ export interface UserState {
   reviews: ReviewCard[];
   paperProgress: Record<string, PaperProgress>;
   experimentStates: Record<string, "not_started" | "running" | "completed">;
+  ossStatus: Record<string, "interested" | "contributing" | "contributed">;
   notes: Note[];
   experiments: Experiment[];
   paperNotes: PaperNote[];
@@ -123,6 +124,7 @@ const initialState: UserState = {
   reviews: [],
   paperProgress: {},
   experimentStates: {},
+  ossStatus: {},
   notes: [],
   experiments: [],
   paperNotes: [],
@@ -153,6 +155,7 @@ type StoreValue = {
   scheduleReview: (conceptId: string, quality: 0 | 1 | 2 | 3) => void;
   updatePaperProgress: (paperId: string, patch: Partial<PaperProgress>) => void;
   setExperimentState: (id: string, state: "not_started" | "running" | "completed") => void;
+  setOssStatus: (id: string, status: "interested" | "contributing" | "contributed") => void;
   reset: () => void;
 };
 
@@ -211,13 +214,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setState((prev) => ({ ...prev, experimentStates: { ...prev.experimentStates, [id]: value } }));
   }, []);
 
+  const setOssStatus = useCallback((id: string, value: "interested" | "contributing" | "contributed") => {
+    setState((prev) => ({ ...prev, ossStatus: { ...prev.ossStatus, [id]: value } }));
+  }, []);
+
   const reset = useCallback(() => {
     if (typeof window !== "undefined") window.localStorage.removeItem(KEY);
     setState(initialState);
   }, []);
 
-  const value = useMemo(() => ({ state, hydrated, setState, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, setExperimentState, reset }),
-    [state, hydrated, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, setExperimentState, reset]);
+  const value = useMemo(() => ({ state, hydrated, setState, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, setExperimentState, setOssStatus, reset }),
+    [state, hydrated, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, setExperimentState, setOssStatus, reset]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
