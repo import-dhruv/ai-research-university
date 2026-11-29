@@ -46,6 +46,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | 6,675 designed experiments in three separate sections (RL, interpretability, evals) with local progress | implemented | `/experiments` |
 | 132 real open-source repositories with contribution plans and status tracking | implemented | `/opensource` |
 | Visual Atlas rendering all 898 concept tiles and 1,987 paper tiles | implemented | `/atlas` |
+| Motion Lab: four Remotion compositions using the remotion-dev/skills animation patterns | implemented | `/motion` |
 
 ## Architecture
 
