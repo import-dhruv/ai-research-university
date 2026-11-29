@@ -18,6 +18,7 @@ const NAV: { group: string; items: { label: string; href: string; icon: React.El
   ]},
   { group: "Curriculum", items: [
     { label: "Mathematics", href: "/domain/mathematics", icon: Sigma },
+    { label: "Derivations", href: "/derivations", icon: GitBranch },
     { label: "Computer Science", href: "/domain/computer-science", icon: Code2 },
     { label: "Machine Learning", href: "/domain/machine-learning", icon: BrainCircuit },
     { label: "Deep Learning", href: "/domain/deep-learning", icon: Layers },

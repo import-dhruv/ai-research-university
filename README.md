@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **1,987 real papers** in 69 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 853 projects, 1,022 labs, 16 assessments, **15,688 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
+> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **1,987 real papers** in 69 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 853 projects, 1,022 labs, 16 assessments, **16,212 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
 
 ## Run it
 
@@ -44,6 +44,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Mobile responsive layout, shadcn design tokens and themed primitives | implemented | global shell, `components/ui/shadcn.tsx` |
 | 1,022 hands-on labs with search, level filters and pagination | implemented | `/labs` |
 | 6,675 designed experiments in three separate sections (RL, interpretability, evals) with local progress | implemented | `/experiments` |
+| 524 derivation tasks (including 94 mathematical experiments) with guided step reveal | implemented | `/derivations` |
 | 132 real open-source repositories with contribution plans and status tracking | implemented | `/opensource` |
 | Visual Atlas rendering all 898 concept tiles and 1,987 paper tiles | implemented | `/atlas` |
 

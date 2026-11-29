@@ -83,6 +83,14 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Derivation laboratory
+await page.goto(`${base}/derivations`, { waitUntil: "networkidle0" });
+const derivationText = await page.evaluate(() => document.body.innerText);
+check("derivation library renders", /524 derivations to work through/.test(derivationText) && derivationText.includes("Experimental"), "");
+await page.goto(`${base}/derivations/der-optimization-0`, { waitUntil: "networkidle0" });
+const derivationDetail = await page.evaluate(() => document.body.innerText);
+check("derivation detail has steps and verification", /derivation steps/i.test(derivationDetail) && /numerical verification/i.test(derivationDetail), "");
+
 // Visual Atlas: every concept and paper rendered
 await page.goto(`${base}/atlas`, { waitUntil: "networkidle0" });
 const atlasCounts = await page.evaluate(() => ({

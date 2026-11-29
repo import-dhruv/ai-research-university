@@ -174,7 +174,7 @@ export type TaskKind =
   | "lesson" | "reading" | "exercise" | "implementation" | "experiment"
   | "project" | "assessment" | "paper" | "research"
   | "debugging" | "ablation" | "benchmark" | "reproduction" | "visualization"
-  | "optimization" | "error_analysis" | "deployment";
+  | "optimization" | "error_analysis" | "deployment" | "derivation";
 
 export interface Task {
   id: string;
