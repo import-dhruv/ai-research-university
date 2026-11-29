@@ -22,6 +22,11 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-29 — experiment studio
+
+- Added `src/content/experiments.ts` with **6,675 designed experiments** in three separate sections: 1,800 RL (30 algorithms × 20 environments × 3 conditions), 2,550 interpretability (34 methods × 25 model targets × 3 conditions) and 2,325 evaluation studies (32 audit methods × 25 targets × 3 conditions). 1,390 include explicit cross-field links.
+- New `/experiments` hub plus `/experiments/{rl,interpretability,evals}` sections with search, difficulty/status filters, expandable protocols, persisted progress and one-click logging into the Experiment Tracker.
+
 ## 2026-11-29 — domain paper expansion
 
 - Added `src/content/papers_domain.ts` with 161 new unique real papers in thin specialized sequences: AI for chemistry (now 48), mathematics (21), physics (15), biology (14), materials science (12), healthcare, automated ML, value-based RL, computer vision and inference systems. Library total: **1,987 papers, 70 sequences**. Reading order is recomputed globally after merging to keep sequences contiguous.

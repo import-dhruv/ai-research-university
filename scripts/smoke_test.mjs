@@ -83,6 +83,16 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Experiment Studio (three separate sections)
+await page.goto(`${base}/experiments`, { waitUntil: "networkidle0" });
+const expHub = await page.evaluate(() => document.body.innerText);
+check("experiment studio hub renders", /6,675 designed experiments/.test(expHub) && expHub.includes("Reinforcement Learning Experiments"), "");
+for (const track of ["rl", "interpretability", "evals"]) {
+  await page.goto(`${base}/experiments/${track}`, { waitUntil: "networkidle0" });
+  const t = await page.evaluate(() => document.body.innerText);
+  check(`experiment section ${track} renders`, /experiments in this section/.test(t) && t.length > 500, "");
+}
+
 // Practical laboratory scale
 await page.goto(`${base}/labs`, { waitUntil: "networkidle0" });
 const labsText = await page.evaluate(() => document.body.innerText);

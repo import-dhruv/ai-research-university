@@ -101,6 +101,7 @@ export interface UserState {
   assessmentScores: Record<string, { score: number; total: number; date: string }[]>;
   reviews: ReviewCard[];
   paperProgress: Record<string, PaperProgress>;
+  experimentStates: Record<string, "not_started" | "running" | "completed">;
   notes: Note[];
   experiments: Experiment[];
   paperNotes: PaperNote[];
@@ -121,6 +122,7 @@ const initialState: UserState = {
   assessmentScores: {},
   reviews: [],
   paperProgress: {},
+  experimentStates: {},
   notes: [],
   experiments: [],
   paperNotes: [],
@@ -150,6 +152,7 @@ type StoreValue = {
   setAssessmentScore: (conceptId: string, score: number, total: number) => void;
   scheduleReview: (conceptId: string, quality: 0 | 1 | 2 | 3) => void;
   updatePaperProgress: (paperId: string, patch: Partial<PaperProgress>) => void;
+  setExperimentState: (id: string, state: "not_started" | "running" | "completed") => void;
   reset: () => void;
 };
 
@@ -204,13 +207,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const setExperimentState = useCallback((id: string, value: "not_started" | "running" | "completed") => {
+    setState((prev) => ({ ...prev, experimentStates: { ...prev.experimentStates, [id]: value } }));
+  }, []);
+
   const reset = useCallback(() => {
     if (typeof window !== "undefined") window.localStorage.removeItem(KEY);
     setState(initialState);
   }, []);
 
-  const value = useMemo(() => ({ state, hydrated, setState, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, reset }),
-    [state, hydrated, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, reset]);
+  const value = useMemo(() => ({ state, hydrated, setState, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, setExperimentState, reset }),
+    [state, hydrated, setTaskState, setAssessmentScore, scheduleReview, updatePaperProgress, setExperimentState, reset]);
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
 }
