@@ -26,6 +26,8 @@ export default function Dashboard() {
   const progress = useMemo(() => (hydrated ? domainProgress(tasks, state) : {}), [state, hydrated]);
   const due = useMemo(() => (hydrated ? retentionDue(state) : []), [state, hydrated]);
   const done = hydrated ? Object.values(state.taskStates).filter((s) => s === "mastered").length : 0;
+  const dailyMinutes = hydrated ? state.prefs.dailyMinutes : 90;
+  const statusOf = (id: string) => hydrated ? stateLabel(state.taskStates[id]) : "Not started";
   const prompt = PROMPTS[new Date().getDate() % PROMPTS.length];
   const today = plan[0];
 
@@ -48,7 +50,7 @@ export default function Dashboard() {
             <div><div className="label">Today&apos;s session</div><h2 className="mt-1 text-lg font-semibold text-slate-100">{today?.minutes ?? 0} min · {today?.tasks.length ?? 0} tasks</h2></div>
             <Clock3 size={18} className="text-muted" />
           </div>
-          <p className="mt-2 text-xs text-muted">Generated from your prerequisites and available time ({state.prefs.dailyMinutes} min/day). Change this in Progress & Analytics.</p>
+          <p className="mt-2 text-xs text-muted">Generated from your prerequisites and available time ({dailyMinutes} min/day). Change this in Progress & Analytics.</p>
           <div className="mt-4 space-y-2">
             {today?.tasks.length ? today.tasks.slice(0, 5).map((t) => (
               <Link key={t.id} href={t.href ?? "/tasks"} className="flex items-start gap-3 rounded-lg border border-line bg-panel2/60 p-3 hover:border-slate-600">
@@ -101,7 +103,7 @@ export default function Dashboard() {
             {deepConcepts.slice(0, 5).map((c) => (
               <Link key={c.id} href={`/concept/${c.id}`} className="flex items-center justify-between gap-3 rounded-lg border border-line px-3 py-2.5 hover:border-slate-600">
                 <div className="min-w-0"><div className="truncate text-[13px] text-slate-200">{c.title}</div><div className="font-mono text-[10px] text-muted">{c.field} · {c.estMinutes} min</div></div>
-                <span className="chip">{stateLabel(state.taskStates[`lesson-${c.id}`])}</span>
+                <span className="chip">{statusOf(`lesson-${c.id}`)}</span>
               </Link>
             ))}
           </div>
