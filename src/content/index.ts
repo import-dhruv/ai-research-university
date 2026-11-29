@@ -21,6 +21,7 @@ import { papers as basePapers } from "@/content/papers";
 import { extraPapers } from "@/content/papers_extra";
 import { morePapers } from "@/content/papers_more";
 import { papers500 } from "@/content/papers_500";
+import { domainPapers } from "@/content/papers_domain";
 import { projects as baseProjects } from "@/content/projects";
 import { researchProjects } from "@/content/projects_research";
 import { labs as baseLabs } from "@/content/labs";
@@ -32,7 +33,11 @@ import { generatePracticalTasks, PRACTICAL_TARGET } from "@/content/practicalTas
 const normalizeTitle = (t: string) => t.trim().toLowerCase().replace(/\(proper\)/g, "");
 const seenPaperTitles = new Set<string>();
 const suspiciousAuthor = (a: string) => /^[A-Z]\.\s*et al\.|^Various$|^UM$|国家|^[A-Z]\.\s+et al\./.test(a) || /et al\.,\s*\d{4}$/.test(a);
-export const allPapers: Paper[] = [...basePapers, ...extraPapers, ...morePapers, ...papers500].filter((p) => {
+const mergedPapers = [...basePapers, ...extraPapers, ...morePapers, ...papers500, ...domainPapers];
+const sequenceOrder: Record<string, number> = {};
+for (const p of mergedPapers) { sequenceOrder[p.sequence] = (sequenceOrder[p.sequence] ?? 0) + 1; p.readingOrder = sequenceOrder[p.sequence]; }
+
+export const allPapers: Paper[] = mergedPapers.filter((p) => {
   if (suspiciousAuthor(p.authors)) return false;
   const key = normalizeTitle(p.title);
   if (seenPaperTitles.has(key)) return false;

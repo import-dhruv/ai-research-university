@@ -22,6 +22,10 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-29 — domain paper expansion
+
+- Added `src/content/papers_domain.ts` with 161 new unique real papers in thin specialized sequences: AI for chemistry (now 48), mathematics (21), physics (15), biology (14), materials science (12), healthcare, automated ML, value-based RL, computer vision and inference systems. Library total: **1,987 papers, 70 sequences**. Reading order is recomputed globally after merging to keep sequences contiguous.
+
 ## 2026-11-29 — thousand-lab expansion
 
 - Added `src/content/labs_more.ts`: 1,006 generated labs on top of the original 16, for **1,022 total**. Every concept gets a tied lab with domain-specific math, runnable starter code, verification checks and stretch goals; 64 flagship labs cover reproductions and systems work.

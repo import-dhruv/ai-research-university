@@ -88,6 +88,11 @@ await page.goto(`${base}/labs`, { waitUntil: "networkidle0" });
 const labsText = await page.evaluate(() => document.body.innerText);
 check("labs library exceeds 1000", /1022 hands-on labs/.test(labsText) && labsText.includes("Show interactive visualizers"), "");
 
+// Expanded reading library
+await page.goto(`${base}/reading`, { waitUntil: "networkidle0" });
+const readingText = await page.evaluate(() => document.body.innerText);
+check("reading library expanded", /AI for chemistry/.test(readingText) && /structured reading sequences/i.test(readingText), "");
+
 // Research-grade project library
 await page.goto(`${base}/projects`, { waitUntil: "networkidle0" });
 const projectsText = await page.evaluate(() => document.body.innerText);
