@@ -70,7 +70,7 @@ export default function ProgressPage() {
           <h2 className="mb-4 text-sm font-semibold text-slate-100">Weakness identification</h2>
           {weak.length ? weak.slice(0, 8).map((w) => <div key={w.domainId} className="mb-3">
             <div className="mb-1 flex justify-between text-[11px]"><span className="text-slate-300">{domains.find((d) => d.id === w.domainId)?.short ?? w.domainId}</span><span className="font-mono text-muted">{Math.round(w.ratio * 100)}% mastered · {w.inProgress} active</span></div>
-            <Bar value={w.ratio * 100} color="#b8b8b8" />
+            <Bar value={w.ratio * 100} color="#34d399" />
           </div>) : <p className="text-[12px] text-muted">Start a few tasks to generate weakness analytics.</p>}
           <Link href="/tasks" className="mt-2 inline-block text-xs text-accent2">Schedule from weaknesses →</Link>
         </section>

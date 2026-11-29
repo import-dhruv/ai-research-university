@@ -128,7 +128,7 @@ export default function GraphPage() {
 
       <div className="grid gap-5 lg:grid-cols-[1fr_290px]">
         <div className="card overflow-hidden">
-          <svg viewBox="0 0 800 600" className="w-full bg-white">
+          <svg viewBox="0 0 800 600" className="w-full bg-[#080d18]">
             <g transform={`translate(400 300) scale(${zoom}) translate(-400 -300)`}>
               {!domain ? <>
                 {domainEdges.map((e, i) => {
@@ -145,8 +145,8 @@ export default function GraphPage() {
                   return <g key={d.id} className="cursor-pointer" onClick={() => { setDomain(d.id); setSelected(null); }}
                     onMouseEnter={() => setHovered(d.id)} onMouseLeave={() => setHovered(null)}>
                     <circle cx={p.x} cy={p.y} r={hovered === d.id ? 13 : 9} fill={d.color} opacity=".9" stroke={hovered === d.id ? "#fff" : undefined} strokeWidth="2" />
-                    <text x={p.x + (right ? 15 : -15)} y={p.y + 4} textAnchor={right ? "start" : "end"} fill="#222222" fontSize="11" fontFamily="monospace">{d.short}</text>
-                    <text x={p.x + (right ? 15 : -15)} y={p.y + 17} textAnchor={right ? "start" : "end"} fill="#666666" fontSize="9" fontFamily="monospace">{n}</text>
+                    <text x={p.x + (right ? 15 : -15)} y={p.y + 4} textAnchor={right ? "start" : "end"} fill="#e2e8f0" fontSize="11" fontFamily="monospace">{d.short}</text>
+                    <text x={p.x + (right ? 15 : -15)} y={p.y + 17} textAnchor={right ? "start" : "end"} fill="#94a3b8" fontSize="9" fontFamily="monospace">{n}</text>
                   </g>;
                 })}
               </> : <>
@@ -155,7 +155,7 @@ export default function GraphPage() {
                   if (!a || !b) return null;
                   const active = selected === e.a || selected === e.b;
                   return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
-                    stroke={active ? "#ffffff" : e.type === "prerequisite" ? "#3a3a3a" : "#2a2a2a"}
+                    stroke={active ? "#22d3ee" : e.type === "prerequisite" ? "#475569" : "#3b3358"}
                     strokeWidth={active ? 1.4 : 0.6} strokeDasharray={e.type === "related" ? "3 3" : undefined}
                     opacity={active ? 0.9 : selected ? 0.12 : 0.5} />;
                 })}
@@ -167,7 +167,7 @@ export default function GraphPage() {
                   const r = isSel ? 8 : c.status === "deep" ? 5 : 3.5;
                   return <g key={n.id} className="cursor-pointer" onClick={() => setSelected(n.id)}
                     onMouseEnter={() => setHovered(n.id)} onMouseLeave={() => setHovered(null)}>
-                    <circle cx={n.x} cy={n.y} r={r} fill={isSel ? "#fff" : (domainById[domain!]?.color ?? "#ffffff")} opacity={isSel ? 1 : 0.75} />
+                    <circle cx={n.x} cy={n.y} r={r} fill={isSel ? "#fff" : (domainById[domain!]?.color ?? "#22d3ee")} opacity={isSel ? 1 : 0.75} />
                     <title>{c.title}</title>
                     {showLabel && <text x={n.x + 8} y={n.y + 3} fill={isSel ? "#fff" : "#a1a1aa"} fontSize="9" fontFamily="monospace">{c.title.length > 26 ? c.title.slice(0, 24) + "…" : c.title}</text>}
                   </g>;

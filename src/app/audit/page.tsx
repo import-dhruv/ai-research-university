@@ -29,7 +29,7 @@ export default function AuditPage() {
             ["Concepts with research references", report.coverage.conceptsWithPapers / report.totals.concepts],
             ["Concepts with interactive visual", report.coverage.conceptsWithVisual / report.totals.concepts],
             ["Deep-page section fill rate", report.coverage.deepSectionFill],
-          ].map(([label, v]) => <div key={String(label)}><div className="mb-1 flex justify-between text-[11px]"><span className="text-slate-300">{label}</span><span className="font-mono text-muted">{(Number(v) * 100).toFixed(1)}%</span></div><Bar value={Number(v) * 100} color={Number(v) > 0.6 ? "#ffffff" : Number(v) > 0.2 ? "#b8b8b8" : "#8a8a8a"} /></div>)}
+          ].map(([label, v]) => <div key={String(label)}><div className="mb-1 flex justify-between text-[11px]"><span className="text-slate-300">{label}</span><span className="font-mono text-muted">{(Number(v) * 100).toFixed(1)}%</span></div><Bar value={Number(v) * 100} color={Number(v) > 0.6 ? "#22d3ee" : Number(v) > 0.2 ? "#34d399" : "#f59e0b"} /></div>)}
         </div>
       </section>
 

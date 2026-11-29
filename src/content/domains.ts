@@ -51,7 +51,7 @@ const SPECS: DomainSpec[] = [
     short: "Foundations",
     description: "Logic, proof, sets and the language in which all other AI mathematics is written.",
     icon: "Sigma",
-    color: "#111111",
+    color: "#22d3ee",
     fields: [
       ["Logic and Proof", [
         ["Formal language", [
@@ -71,7 +71,7 @@ const SPECS: DomainSpec[] = [
     short: "Linear Algebra",
     description: "Vector spaces, linear maps, spectral theory and the decompositions that power every model.",
     icon: "Grid3x3",
-    color: "#333333",
+    color: "#8b5cf6",
     fields: [
       ["Vector spaces", [
         ["Objects", [
@@ -107,7 +107,7 @@ const SPECS: DomainSpec[] = [
     short: "Calculus",
     description: "Limits, derivatives, Taylor models and the differential equations behind continuous learning.",
     icon: "Activity",
-    color: "#555555",
+    color: "#f59e0b",
     fields: [
       ["Single-variable calculus", [
         ["Limits", [
@@ -135,7 +135,7 @@ const SPECS: DomainSpec[] = [
     short: "Probability",
     description: "Uncertainty, inference and the statistical language of learning from data.",
     icon: "Dices",
-    color: "#777777",
+    color: "#34d399",
     fields: [
       ["Probability", [
         ["Foundations", [
@@ -165,7 +165,7 @@ const SPECS: DomainSpec[] = [
     short: "Optimization",
     description: "Convexity, first- and second-order methods, duality and constrained optimization.",
     icon: "TrendingDown",
-    color: "#222222",
+    color: "#f472b6",
     fields: [
       ["Convex optimization", [
         ["Convexity", [
@@ -195,7 +195,7 @@ const SPECS: DomainSpec[] = [
     short: "Info Theory",
     description: "Entropy, divergence and coding: the mathematics of information and compression.",
     icon: "Binary",
-    color: "#666666",
+    color: "#60a5fa",
     fields: [
       ["Entropy", [
         ["Core quantities", [
@@ -221,7 +221,7 @@ const SPECS: DomainSpec[] = [
     short: "Discrete Math",
     description: "Graphs, combinatorics and algorithms: the discrete substrate of computation.",
     icon: "Network",
-    color: "#111111",
+    color: "#22d3ee",
     fields: [
       ["Combinatorics and graphs", [
         ["Counting", [
@@ -241,7 +241,7 @@ const SPECS: DomainSpec[] = [
     short: "Computer Science",
     description: "Languages, systems and engineering practice for research-grade software.",
     icon: "Code2",
-    color: "#333333",
+    color: "#8b5cf6",
     fields: [
       ["Programming", [
         ["Languages", [
@@ -281,7 +281,7 @@ const SPECS: DomainSpec[] = [
     short: "Machine Learning",
     description: "Learning theory, classical algorithms and the practice of generalization.",
     icon: "BrainCircuit",
-    color: "#555555",
+    color: "#f59e0b",
     fields: [
       ["Foundations", [
         ["Learning paradigms", [
@@ -311,7 +311,7 @@ const SPECS: DomainSpec[] = [
     short: "Deep Learning",
     description: "Neural network mechanics, architectures and training at scale.",
     icon: "Layers",
-    color: "#777777",
+    color: "#34d399",
     fields: [
       ["Training mechanics", [
         ["Core", [
@@ -341,7 +341,7 @@ const SPECS: DomainSpec[] = [
     short: "Generative AI",
     description: "Tokenization, transformers, pretraining, post-training and inference engineering.",
     icon: "Sparkles",
-    color: "#222222",
+    color: "#f472b6",
     fields: [
       ["Representation", [
         ["Tokenization", [
@@ -381,7 +381,7 @@ const SPECS: DomainSpec[] = [
     short: "Reinforcement Learning",
     description: "Decision making under uncertainty, from Bellman equations to RLHF.",
     icon: "Gamepad2",
-    color: "#666666",
+    color: "#60a5fa",
     fields: [
       ["Foundations", [
         ["MDPs", [
@@ -411,7 +411,7 @@ const SPECS: DomainSpec[] = [
     short: "Computer Vision",
     description: "Image formation, perception, 3D reconstruction and generative vision.",
     icon: "Eye",
-    color: "#111111",
+    color: "#22d3ee",
     fields: [
       ["Image understanding", [
         ["Foundations", [
@@ -437,7 +437,7 @@ const SPECS: DomainSpec[] = [
     short: "Speech & Audio",
     description: "Signals, spectrograms, speech systems and cross-modal representation.",
     icon: "AudioLines",
-    color: "#333333",
+    color: "#8b5cf6",
     fields: [
       ["Audio", [
         ["Signal processing", [
@@ -463,7 +463,7 @@ const SPECS: DomainSpec[] = [
     short: "AI Agents",
     description: "Architectures for planning, tool use, memory and reliable long-horizon autonomy.",
     icon: "Bot",
-    color: "#555555",
+    color: "#f59e0b",
     fields: [
       ["Architecture", [
         ["Core", [
@@ -489,7 +489,7 @@ const SPECS: DomainSpec[] = [
     short: "Evaluation",
     description: "Experimental design, benchmark construction and trustworthy measurement.",
     icon: "ClipboardCheck",
-    color: "#777777",
+    color: "#34d399",
     fields: [
       ["Measurement", [
         ["Design", [
@@ -515,7 +515,7 @@ const SPECS: DomainSpec[] = [
     short: "GPU Engineering",
     description: "CUDA, kernel optimization and the systems stack for training and serving.",
     icon: "Cpu",
-    color: "#222222",
+    color: "#f472b6",
     fields: [
       ["GPU programming", [
         ["Architecture", [
@@ -545,7 +545,7 @@ const SPECS: DomainSpec[] = [
     short: "Specializations",
     description: "Expandable research tracks with literature, milestones and open problems.",
     icon: "FlaskConical",
-    color: "#666666",
+    color: "#60a5fa",
     fields: [
       ["Alignment and safety", [
         ["Core", [
