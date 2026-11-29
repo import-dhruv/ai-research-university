@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **1,826 real papers** in 69 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 853 projects, 16 labs, 16 assessments, **14,521 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
+> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **1,826 real papers** in 69 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 853 projects, 1,022 labs, 16 assessments, **15,527 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
 
 ## Run it
 
@@ -42,6 +42,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Coverage audit with missing implementation/assessment detection | implemented, live | `/audit`, `scripts/audit_content.py` |
 | Global search | implemented | `/search` |
 | Mobile responsive layout, shadcn design tokens and themed primitives | implemented | global shell, `components/ui/shadcn.tsx` |
+| 1,022 hands-on labs with search, level filters and pagination | implemented | `/labs` |
 
 ## Architecture
 

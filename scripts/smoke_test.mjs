@@ -83,6 +83,11 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Practical laboratory scale
+await page.goto(`${base}/labs`, { waitUntil: "networkidle0" });
+const labsText = await page.evaluate(() => document.body.innerText);
+check("labs library exceeds 1000", /1022 hands-on labs/.test(labsText) && labsText.includes("Show interactive visualizers"), "");
+
 // Research-grade project library
 await page.goto(`${base}/projects`, { waitUntil: "networkidle0" });
 const projectsText = await page.evaluate(() => document.body.innerText);

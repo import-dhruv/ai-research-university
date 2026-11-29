@@ -23,7 +23,8 @@ import { morePapers } from "@/content/papers_more";
 import { papers500 } from "@/content/papers_500";
 import { projects as baseProjects } from "@/content/projects";
 import { researchProjects } from "@/content/projects_research";
-import { labs } from "@/content/labs";
+import { labs as baseLabs } from "@/content/labs";
+import { generateLabs } from "@/content/labs_more";
 import { assessments } from "@/content/assessments";
 import { biographies, biographyTasks } from "@/content/biographies";
 import { generatePracticalTasks, PRACTICAL_TARGET } from "@/content/practicalTasks";
@@ -143,6 +144,8 @@ function outlinedConcepts(): Concept[] {
 }
 
 export const concepts: Concept[] = [...deepConcepts, ...outlinedConcepts()];
+
+export const allLabs: Lab[] = generateLabs(concepts, baseLabs);
 export const conceptById: Record<string, Concept> = Object.fromEntries(concepts.map((c) => [c.id, c]));
 
 /** Resolve a taxonomy link to a deep concept page when one exists. */
@@ -216,7 +219,7 @@ const coreTasks: Task[] = [
     relatedConcepts: [],
     href: `/projects/${p.id}`,
   })),
-  ...labs.map((l): Task => ({
+  ...allLabs.map((l): Task => ({
     id: `lab-${l.id}`,
     title: `Lab: ${l.title}`,
     domainId: l.domainId,
@@ -263,8 +266,9 @@ export const taskById: Record<string, Task> = Object.fromEntries(tasks.map((t) =
 export const papers: Paper[] = allPapers;
 export const biographyById: Record<string, (typeof biographies)[number]> = Object.fromEntries(biographies.map((b) => [b.id, b]));
 export { biographies, biographyTasks };
-export { labs, assessments, domains, domainById, countTopics };
+export { assessments, domains, domainById, countTopics };
 export const projects: Project[] = allProjects;
+export const labs: Lab[] = allLabs;
 export const paperById: Record<string, Paper> = Object.fromEntries(allPapers.map((p) => [p.id, p]));
 export const projectById: Record<string, Project> = Object.fromEntries(projects.map((p) => [p.id, p]));
 export const labById: Record<string, Lab> = Object.fromEntries(labs.map((l) => [l.id, l]));

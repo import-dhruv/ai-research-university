@@ -57,7 +57,7 @@ def main() -> int:
     check("deep concept pages", n_deep, args.min_deep)
     check("projects", n_projects, args.min_projects)
     check("papers", n_papers, args.min_papers)
-    check("labs", n_labs, 12)
+    check("labs", n_labs, 1000)
     check("assessments", n_assess, 10)
     check("total tasks", n_tasks, 10000)
     check("practical tasks", m.get("practicalTasks", 0), 10000)
