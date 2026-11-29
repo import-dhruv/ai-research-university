@@ -83,6 +83,18 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Research-grade project library
+await page.goto(`${base}/projects`, { waitUntil: "networkidle0" });
+const projectsText = await page.evaluate(() => document.body.innerText);
+check("research project library present", /853/.test(projectsText) && projectsText.includes("Research-grade only"), "");
+await page.evaluate(() => {
+  const btns = [...document.querySelectorAll("button")];
+  btns.find((b) => b.textContent?.includes("Research-grade only"))?.click();
+});
+await new Promise((r) => setTimeout(r, 300));
+const researchText = await page.evaluate(() => document.body.innerText);
+check("research-only filter works", /508 found/.test(researchText), "");
+
 // Research heroes / motivation reading
 await page.goto(`${base}/biographies`, { waitUntil: "networkidle0" });
 const bios = await page.evaluate(() => document.body.innerText);

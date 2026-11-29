@@ -12,10 +12,12 @@ export default function ProjectsPage() {
   const [q, setQ] = useState("");
   const [domain, setDomain] = useState("all");
   const [level, setLevel] = useState(0);
+  const [researchOnly, setResearchOnly] = useState(false);
   const [limit, setLimit] = useState(36);
   const list = projects.filter((p) =>
     (domain === "all" || p.domainId === domain) &&
     (level === 0 || p.level === level) &&
+    (!researchOnly || p.id.startsWith("res-") || p.id.startsWith("repo-")) &&
     (!q || `${p.title} ${p.problem} ${p.objectives.join(" ")}`.toLowerCase().includes(q.toLowerCase())));
 
   return (
@@ -27,6 +29,7 @@ export default function ProjectsPage() {
         <input className="input max-w-[280px]" placeholder="Filter by title, dataset, objective…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="input w-auto py-2 text-[12px]" value={domain} onChange={(e) => setDomain(e.target.value)}><option value="all">All domains</option>{domains.map((d) => <option key={d.id} value={d.id}>{d.short}</option>)}</select>
         <select className="input w-auto py-2 text-[12px]" value={level} onChange={(e) => setLevel(+e.target.value)}>{LEVELS.map((l, i) => <option key={l} value={i}>{l}</option>)}</select>
+        <button className={`chip ${researchOnly ? "border-accent/50 text-accent" : ""}`} onClick={() => setResearchOnly(!researchOnly)}>Research-grade only</button>
         <span className="ml-auto self-center font-mono text-[11px] text-muted">{list.length} found</span>
       </div>
 

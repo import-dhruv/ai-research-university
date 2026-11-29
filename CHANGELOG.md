@@ -22,6 +22,11 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-29 — research project library
+
+- Added `src/content/projects_research.ts`: 508 new research-engineering projects (468 topic-driven studies across all 18 domains plus 40 flagship reproductions). Each requires a falsifiable hypothesis, from-scratch implementation, baseline under equal budget, three seeds, one ablation, and a written discrepancy report.
+- Projects page now has a "Research-grade only" filter. Library total: **853 projects**; generated tasks: **14,521**. CI minimum for projects raised to 800.
+
 ## 2026-11-28 — light white theme
 
 - Switched the entire interface to a white canvas with black text, black primary buttons and light-grey secondary surfaces. All dark-theme slate utilities, code blocks, SVG visualizers, range controls and graph colours were inverted for the light background.

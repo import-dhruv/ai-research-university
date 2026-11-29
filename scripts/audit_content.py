@@ -34,7 +34,7 @@ def manifest() -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--min-deep", type=int, default=12)
-    ap.add_argument("--min-projects", type=int, default=300)
+    ap.add_argument("--min-projects", type=int, default=800)
     ap.add_argument("--min-papers", type=int, default=1000)
     args = ap.parse_args()
 

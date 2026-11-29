@@ -21,7 +21,8 @@ import { papers as basePapers } from "@/content/papers";
 import { extraPapers } from "@/content/papers_extra";
 import { morePapers } from "@/content/papers_more";
 import { papers500 } from "@/content/papers_500";
-import { projects } from "@/content/projects";
+import { projects as baseProjects } from "@/content/projects";
+import { researchProjects } from "@/content/projects_research";
 import { labs } from "@/content/labs";
 import { assessments } from "@/content/assessments";
 import { biographies, biographyTasks } from "@/content/biographies";
@@ -35,6 +36,14 @@ export const allPapers: Paper[] = [...basePapers, ...extraPapers, ...morePapers,
   const key = normalizeTitle(p.title);
   if (seenPaperTitles.has(key)) return false;
   seenPaperTitles.add(key);
+  return true;
+});
+
+const seenProjectIds = new Set<string>();
+const seenProjectTitles = new Set<string>();
+export const allProjects: Project[] = [...baseProjects, ...researchProjects].filter((p) => {
+  if (seenProjectIds.has(p.id) || seenProjectTitles.has(p.title.trim().toLowerCase())) return false;
+  seenProjectIds.add(p.id); seenProjectTitles.add(p.title.trim().toLowerCase());
   return true;
 });
 
@@ -190,7 +199,7 @@ const coreTasks: Task[] = [
     relatedConcepts: [c.id],
     href: `/assessments?concept=${c.id}`,
   })),
-  ...projects.map((p): Task => ({
+  ...allProjects.map((p): Task => ({
     id: `project-${p.id}`,
     title: `Build project: ${p.title}`,
     domainId: p.domainId,
@@ -254,7 +263,8 @@ export const taskById: Record<string, Task> = Object.fromEntries(tasks.map((t) =
 export const papers: Paper[] = allPapers;
 export const biographyById: Record<string, (typeof biographies)[number]> = Object.fromEntries(biographies.map((b) => [b.id, b]));
 export { biographies, biographyTasks };
-export { projects, labs, assessments, domains, domainById, countTopics };
+export { labs, assessments, domains, domainById, countTopics };
+export const projects: Project[] = allProjects;
 export const paperById: Record<string, Paper> = Object.fromEntries(allPapers.map((p) => [p.id, p]));
 export const projectById: Record<string, Project> = Object.fromEntries(projects.map((p) => [p.id, p]));
 export const labById: Record<string, Lab> = Object.fromEntries(labs.map((l) => [l.id, l]));
@@ -263,7 +273,7 @@ export const assessmentByConcept: Record<string, Assessment> = Object.fromEntrie
 export interface SearchItem { id: string; kind: string; title: string; description: string; href: string; keywords: string; }
 export const searchIndex: SearchItem[] = [
   ...concepts.map((c) => ({ id: c.id, kind: "Concept", title: c.title, description: c.summary, href: conceptHref(c), keywords: [c.domainId, c.field, c.subfield, c.module, c.topic, ...(c.tags ?? [])].join(" ") })),
-  ...projects.map((p) => ({ id: p.id, kind: "Project", title: p.title, description: p.problem, href: `/projects/${p.id}`, keywords: [p.domainId, ...p.objectives].join(" ") })),
+  ...allProjects.map((p) => ({ id: p.id, kind: "Project", title: p.title, description: p.problem, href: `/projects/${p.id}`, keywords: [p.domainId, ...p.objectives].join(" ") })),
   ...biographies.map((b) => ({ id: b.id, kind: "Biography", title: b.name, description: b.headline, href: `/biographies/${b.id}`, keywords: b.domains.join(" ") + " " + b.focus + " " + b.lesson })),
   ...allPapers.map((p) => ({ id: p.id, kind: "Paper", title: p.title, description: `${p.authors} · ${p.year} · ${p.venue}`, href: `/papers/${p.id}`, keywords: [p.sequence, ...p.domains, p.analysis.contribution].join(" ") })),
   ...labs.map((l) => ({ id: l.id, kind: "Lab", title: l.title, description: l.objective, href: `/labs/${l.id}`, keywords: [l.domainId, ...l.instructions].join(" ") })),

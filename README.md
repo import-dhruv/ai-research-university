@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **1,826 real papers** in 69 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 345 projects, 16 labs, 16 assessments, **14,013 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
+> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **1,826 real papers** in 69 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 853 projects, 16 labs, 16 assessments, **14,521 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
 
 ## Run it
 
@@ -33,7 +33,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Daily / weekly / monthly planner honouring time budget | implemented | `/tasks`, `/` |
 | Eight learning states, separate mastery tracking | implemented | everywhere |
 | Assessments with derivations, rubrics, spaced repetition | implemented | `/assessments` |
-| Project library (345) with metrics and rubrics | implemented | `/projects` |
+| 853 projects (including 508 research-grade projects with baselines, ablations and reports) | implemented, research-only filter | `/projects` |
 | 1,826-paper library, 69 reading sequences, 16-field analyses | implemented | `/papers`, `/reading` |
 | 14-stage one-paper-at-a-time mastery path with persisted progress | implemented | `/papers/[id]/study` |
 | 30 research-hero biographies with obstacles, lessons and motivation notes | implemented, daily pick on dashboard | `/biographies` |
