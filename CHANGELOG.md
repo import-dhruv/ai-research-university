@@ -22,6 +22,11 @@ All notable changes to the platform and its content are recorded here. Fast-movi
 ### Validation
 - `scripts/validate_content.py` and `scripts/audit_content.py` added as publish gates.
 
+## 2026-11-29 — visual atlas
+
+- Added `/atlas`, a visual index that renders every one of the 898 concept pages and 1,987 papers as a small structural tile. Concept tiles encode 39-section coverage, difficulty, prerequisites and estimated time; paper tiles encode year, category, sequence and the 14 study stages.
+- Default view shows all 2,885 items with no skipping; filters and search narrow the view, and clicking a tile opens its detail panel with a direct link.
+
 ## 2026-11-29 — open source section
 
 - Added `src/content/ossRepos.ts` with 132 real repositories selected for research-engineering contributions: PyTorch/JAX core, Hugging Face ecosystem, vLLM/FlashAttention/Triton kernels, DeepSpeed/Megatron, RL environments and algorithms, interpretability tooling, evaluation harnesses, vision/audio libraries and scientific ML stacks.

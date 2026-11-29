@@ -83,6 +83,14 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Visual Atlas: every concept and paper rendered
+await page.goto(`${base}/atlas`, { waitUntil: "networkidle0" });
+const atlasCounts = await page.evaluate(() => ({
+  concepts: document.querySelectorAll('[data-atlas-item="concept"]').length,
+  papers: document.querySelectorAll('[data-atlas-item="paper"]').length,
+}));
+check("atlas renders every concept and paper", atlasCounts.concepts === 898 && atlasCounts.papers === 1987, JSON.stringify(atlasCounts));
+
 // Open source contribution section
 await page.goto(`${base}/opensource`, { waitUntil: "networkidle0" });
 const ossText = await page.evaluate(() => document.body.innerText);
