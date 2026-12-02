@@ -10,6 +10,7 @@
 - Added a **Core Path** (`/start`): the 19 hand-authored lessons in four ordered stages, each with the reason it is there and what the learner should be able to do afterwards. Generated templates are explicitly excluded from the path.
 - Added answer sketches to the exercises of the three new lessons, so the exercises can be checked rather than merely read.
 - Added mastery assessments for Rank–nullity, Transformer Architecture and Quantifiers.
+- Generated template pages no longer display the boilerplate mastery rubric or "push a repository" submission requirement; they say plainly that no rubric is shown and link to assessed material. Hand-authored pages are unaffected.
 - University counts now use concept nodes rather than a mismatched topic count, and pluralisation is fixed.
 - Validation now permits hand-authored pages to omit inapplicable sections (GPU memory, benchmarks) while still requiring the core teaching sections; generated pages still require all 39.
 - This is still not a complete curriculum. 879 generated templates remain, assessments cover only a minority of concepts, and no external peer review has been performed.

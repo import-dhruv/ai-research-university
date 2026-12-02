@@ -94,6 +94,11 @@ await page.goto(`${base}/quality`, { waitUntil: "networkidle0" });
 const qualityText = await page.evaluate(() => document.body.innerText);
 check("quality audit separates authorship from score", /What is hand-authored/.test(qualityText) && /generated templates/i.test(qualityText) && /not measure correctness/i.test(qualityText), "");
 
+// Generated template honesty
+await page.goto(`${base}/concept/mathematics--propositions-and-truth-values`, { waitUntil: "networkidle0" });
+const templateText = await page.evaluate(() => document.body.innerText);
+check("template page labels itself and drops the generic mastery rubric", /generated template/i.test(templateText) && /No mastery rubric is shown/i.test(templateText) && !/Push a repository containing/i.test(templateText), "");
+
 // Core path
 await page.goto(`${base}/start`, { waitUntil: "networkidle0" });
 const startText = await page.evaluate(() => document.body.innerText);

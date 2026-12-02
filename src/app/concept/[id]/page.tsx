@@ -30,7 +30,7 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
       ]} />
       <PageHeader eyebrow={`${c.field} · ${c.subfield} · ${c.module}`} title={c.title} description={<Markdown>{c.summary}</Markdown>}
         aside={<div className="flex flex-wrap items-center justify-end gap-2">
-          <span className={`chip ${c.status === "deep" ? "border-accent/40 text-accent" : "border-warn/40 text-warn"}`}>{c.status === "deep" ? `${filled} authored sections` : "outlined · content pipeline pending"}</span>
+          <span className={`chip ${quality.verdict === "hand_authored" ? "border-accent/40 text-accent" : "border-warn/40 text-warn"}`}>{quality.verdict === "hand_authored" ? `${filled} sections` : quality.verdict === "generated_template" ? `${filled} template sections` : "outlined · content pipeline pending"}</span>
           <span className="chip">{c.difficulty}</span><span className="chip">{c.estMinutes} min</span>
           <span className={`chip ${quality.verdict === "hand_authored" ? "border-accent/40 text-accent" : quality.verdict === "outlined" ? "border-danger/40 text-danger" : "border-warn/40 text-warn"}`}>
             {quality.verdict === "hand_authored" ? `hand-authored · structural ${quality.score}/100` : quality.verdict === "generated_template" ? "generated template · not reviewed" : "outlined"}
@@ -59,6 +59,15 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
               {CONCEPT_SECTIONS.map((key) => {
                 const body = c.sections[key];
                 if (!body) return null;
+                // A generated page's mastery rubric is boilerplate, often asking
+                // for a repository or GPU experiment that does not fit the topic.
+                // Do not present it as an assessment the learner must satisfy.
+                if (quality.verdict === "generated_template" && (key === "mastery_assessment" || key === "implementation_submission")) {
+                  return <section key={key} className="card border-warn/30 p-5">
+                    <h2 className="mb-3 text-base font-semibold text-slate-100">{SECTION_LABELS[key]}</h2>
+                    <p className="text-[12px] leading-6 text-muted-foreground">No mastery rubric is shown for this page. It is a generated template, and its rubric was boilerplate that did not match the topic. Use the <Link href="/start" className="text-accent2 underline">core path</Link> or a <Link href="/reference" className="text-accent2 underline">hand-authored lesson</Link> for assessed material.</p>
+                  </section>;
+                }
                 return (
                   <section key={key} id={key} className="card p-5 md:p-6">
                     <h2 className="mb-3 text-base font-semibold text-slate-100">{SECTION_LABELS[key]}</h2>

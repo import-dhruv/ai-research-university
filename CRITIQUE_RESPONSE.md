@@ -52,7 +52,7 @@ This file maps the critique to concrete changes and to what remains. It is delib
 
 | Critique | Status | Evidence |
 |---|---|---|
-| One mastery rubric for every concept | **Partially fixed** | The three new foundational lessons use proof/computation rubrics and explicitly do not require a repository or GPU experiment. Generated pages still carry the generic rubric. |
+| One mastery rubric for every concept | **Partially fixed** | The three new foundational lessons use proof/computation rubrics and do not require a repository. Generated template pages now suppress the generic rubric and submission requirement instead of presenting them as valid. |
 | Unrealistic time estimates | **Partially fixed** | Gradient Descent raised from 150 to 480 minutes; Rank–nullity set to 90. Other estimates remain approximate. |
 | No answers or checkers | **Not fixed** | Some worked examples and assertions exist; exercises generally still lack published solutions. |
 | Empty instructions | **Not fixed for generated pages** | The template warning is the current mitigation. |
