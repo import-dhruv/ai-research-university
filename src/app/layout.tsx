@@ -5,6 +5,7 @@ import "./globals.css";
 import { Shell } from "@/components/Shell";
 import { StoreProvider } from "@/lib/store";
 import { TooltipProvider } from "@/components/ui/shadcn";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "AI Research University — First-principles AI engineering",
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Shell>{children}</Shell>
           </StoreProvider>
         </TooltipProvider>
+        <Analytics />
       </body>
     </html>
   );
