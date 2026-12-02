@@ -9,8 +9,21 @@ const browser = await puppeteer.launch({
 });
 const page = await browser.newPage();
 const errors = [];
+// Vercel Analytics loads /_vercel/insights/script.js, which only exists on a
+// Vercel deployment. On a local `next start` it 404s; ignore exactly those
+// console messages so the check still catches every other 404.
+const isLocal = base.includes("localhost");
+const analytics404 = [];
+page.on("response", (r) => {
+  if (r.status() === 404 && r.url().includes("/_vercel/insights/script.js")) analytics404.push(r.url());
+});
+const RESOURCE_404 = /Failed to load resource: the server responded with a status of 404 \(Not Found\)/;
 page.on("pageerror", (e) => errors.push(`${page.url()} :: ${e.message}`));
-page.on("console", (m) => { if (m.type() === "error") errors.push(`${page.url()} :: ${m.text()}`); });
+page.on("console", (m) => {
+  if (m.type() !== "error") return;
+  if (isLocal && RESOURCE_404.test(m.text()) && analytics404.length > 0) { analytics404.pop(); return; }
+  errors.push(`${page.url()} :: ${m.text()}`);
+});
 
 const results = [];
 function check(name, ok, detail = "") {
