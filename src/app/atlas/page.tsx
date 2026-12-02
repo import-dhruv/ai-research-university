@@ -52,7 +52,7 @@ export default function AtlasPage() {
   return (
     <div>
       <PageHeader eyebrow="Visual atlas" title="Every concept and paper, visually"
-        description="One small visualization per item. All 898 concept pages and all 1,987 papers are rendered — nothing is skipped. Each tile encodes structure, not decoration: section coverage, difficulty, prerequisites or reading-sequence position." />
+        description="One small visualization per item. All 900 concept pages and all 1,987 papers are rendered — nothing is skipped. Each tile encodes structure, not decoration: section coverage, difficulty, prerequisites or reading-sequence position." />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Concepts visualized" value={concepts.length} hint="39-section coverage each" />
         <Stat label="Papers visualized" value={papers.length} hint="14-stage study paths each" />

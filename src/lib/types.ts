@@ -147,6 +147,8 @@ export interface Concept {
   prerequisites: string[];
   related: string[];
   sections: Partial<Record<SectionKey, string>>;
+  /** If set, this node duplicates another concept and should link to it. */
+  canonicalId?: string;
   visual?: string;
   papers?: string[];
   tags?: string[];

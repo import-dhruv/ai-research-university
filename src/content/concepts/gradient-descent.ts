@@ -9,7 +9,7 @@ export const gradientDescent: Concept = {
   module: "Unconstrained continuous optimization",
   topic: "Iterative descent methods",
   difficulty: "foundational",
-  estMinutes: 150,
+  estMinutes: 480,
   status: "deep",
   summary:
     "Gradient descent turns the local geometry of a differentiable loss surface into an iterative algorithm: move opposite the steepest local direction, with a step size justified by a first-order Taylor model.",
@@ -41,9 +41,9 @@ Earlier approaches:
 
 Gradient descent uses **analytic derivatives** obtained by backpropagation or automatic differentiation: one forward and one backward pass gives all $d$ partial derivatives at roughly the cost of one forward pass. That is the reason deep learning became practical.`,
 
-    historical_background: `The method is usually credited to **Cauchy (1847)**, who proposed it for solving systems of equations and explicitly used the phrase "la méthode de la descente la plus rapide". **Courant, Friedrichs and Lewy (1928)** used steepest descent for numerical solutions of partial differential equations. **Robbins and Monro (1951)** introduced stochastic approximation, the statistical ancestor of stochastic gradient descent. In machine learning, **Widrow and Hoff (1960)** used gradient-based adaptation in the ADALINE perceptron; **Rumelhart, Hinton and Williams (1986)** combined backpropagation with gradient descent and made multilayer training practical. **Bottou (1991)** and subsequent work established the stochastic optimization theory used for large-scale learning. Bottou, Curtis and Nocedal (2018) give the modern viewpoint: optimization methods for learning differ from classical numerical optimization because the objective is an expectation and accuracy is limited by statistical error.`,
+    historical_background: `The method is usually credited to **Cauchy (1847)**, who proposed it for solving systems of equations and explicitly used the phrase "la méthode de la descente la plus rapide". **Robbins and Monro (1951)** introduced stochastic approximation, the statistical ancestor of stochastic gradient descent. In machine learning, **Widrow and Hoff (1960)** used gradient-based adaptation in the ADALINE perceptron; **Rumelhart, Hinton and Williams (1986)** combined backpropagation with gradient descent and made multilayer training practical. **Bottou (1991)** and subsequent work established the stochastic optimization theory used for large-scale learning. Bottou, Curtis and Nocedal (2018) give the modern viewpoint: optimization methods for learning differ from classical numerical optimization because the objective is an expectation and accuracy is limited by statistical error.`,
 
-    fundamental_problem: `Given access to $f$ and (approximately) $\\nabla f$, find $\\theta^\\*\\in\\arg\\min_\\theta f(\\theta)$ without solving a global system of equations, using a number of gradient evaluations that is affordable when $d$ is enormous.
+    fundamental_problem: `Given access to $f$ and (approximately) $\\nabla f$, find $\\theta^{\\star}\\in\\arg\\min_\\theta f(\\theta)$ without solving a global system of equations, using a number of gradient evaluations that is affordable when $d$ is enormous.
 
 Three obstacles make this non-trivial:
 1. **Locality**: the gradient describes only an infinitesimal neighborhood; a finite step can overshoot or diverge.
@@ -68,7 +68,7 @@ f(\\theta-\\eta\\nabla f(\\theta))\\le f(\\theta)-\\eta\\bigl(1-\\tfrac{L\\eta}{
 $$
 so any $0<\\eta<2/L$ strictly decreases $f$ whenever the gradient is nonzero. This single inequality is the rigorous core of the method.`,
 
-    prerequisites: `You need: (a) partial derivatives and the gradient as the vector of partials; (b) directional derivatives and the inner-product identity above; (c) Taylor expansion with remainder, to justify the local linear model; (d) Cauchy–Schwarz; (e) convexity and the notion of $L$-smoothness for convergence statements; (f) basic numerical linear algebra to understand why forming normals equations is expensive. See the linked concepts for each.`,
+    prerequisites: `You need: (a) partial derivatives and the gradient as the vector of partials; (b) directional derivatives and the inner-product identity above; (c) Taylor expansion with remainder, to justify the local linear model; (d) Cauchy–Schwarz; (e) convexity and the notion of $L$-smoothness for convergence statements; (f) basic numerical linear algebra to understand why forming normal equations is expensive. See the linked concepts for each.`,
 
     mathematical_formulation: `**Setup.** $f:\\mathbb{R}^d\\to\\mathbb{R}$ differentiable, $L$-smooth, possibly convex.
 
@@ -83,9 +83,9 @@ g_t=\\frac{1}{|B_t|}\\sum_{z\\in B_t}\\nabla_\\theta\\ell(\\theta_t;z),\\qquad \
 $$
 
 **Assumptions used in analysis.**
-- (A1) Lower bounded: $f^\\*=\\inf_\\theta f(\\theta)>-\\infty$.
+- (A1) Lower bounded: $f^{\\star}=\\inf_\\theta f(\\theta)>-\\infty$.
 - (A2) $L$-smooth: $\\lVert\\nabla f(x)-\\nabla f(y)\\rVert\\le L\\lVert x-y\\rVert$.
-- (A3) For convex rates: $f$ convex and $\\lVert\\theta^\\*-\\theta_0\\rVert\\le R$.
+- (A3) For convex rates: $f$ convex and $\\lVert\\theta^{\\star}-\\theta_0\\rVert\\le R$.
 - (A4) For stochastic rates: $\\mathbb{E}\\lVert g_t-\\nabla f(\\theta_t)\\rVert^2\\le\\sigma^2$ (bounded variance) or interpolation/strong-growth conditions.
 
 **Notation dictionary.** See section 8; all symbols are defined there before use.`,
@@ -99,7 +99,7 @@ $$
 | $g_t$ | (possibly stochastic) gradient estimate | vector |
 | $L$ | Lipschitz constant of $\\nabla f$; curvature upper bound | scalar |
 | $\\mu$ | strong-convexity parameter ($\\mu I\\preceq\\nabla^2f$) | scalar |
-| $D_0=\\lVert\\theta_0-\\theta^\\*\\rVert$ | initial distance to optimum | scalar |
+| $D_0=\\lVert\\theta_0-\\theta^{\\star}\\rVert$ | initial distance to optimum | scalar |
 | $z$ | a data sample | random variable |
 | $\\ell(\\theta;z)$ | per-sample loss | scalar |
 | $t$ | iteration index | integer |
@@ -131,34 +131,34 @@ The right-hand side decreases iff $0<\\eta<2/L$; the coefficient is maximized at
 
 **Step 5 — telescope.** Sum over $t=0,\\dots,T-1$ with $\\eta\\le 1/L$:
 $$
-\\sum_{t=0}^{T-1}\\lVert\\nabla f(\\theta_t)\\rVert^2\\le\\frac{L}{\\eta}\\bigl(f(\\theta_0)-f^\\*\\bigr),
+\\sum_{t=0}^{T-1}\\lVert\\nabla f(\\theta_t)\\rVert^2\\le\\frac{2}{\\eta}\\bigl(f(\\theta_0)-f^{\\star}\\bigr),
 $$
 hence $\\min_{t<T}\\lVert\\nabla f(\\theta_t)\\rVert=O(1/\\sqrt{T})$. This is a *stationarity* guarantee, not necessarily global optimality when $f$ is nonconvex.
 
-**Step 6 — convex and strongly convex refinements.** For convex $f$ with $\\lVert\\theta_0-\\theta^\\*\\rVert\\le D_0$, standard arguments yield $f(\\bar\\theta_T)-f^\\*\\le D_0^2/(2\\eta T)=O(1/T)$ for the averaged iterate. For $\\mu$-strongly convex $f$, $f(\\theta_T)-f^\\*\\le(1-\\mu/L)^T(f(\\theta_0)-f^\\*)$: linear convergence with condition number $\\kappa=L/\\mu$.`,
+**Step 6 — convex and strongly convex refinements.** For convex $f$ with $\\lVert\\theta_0-\\theta^{\\star}\\rVert\\le D_0$, standard arguments yield $f(\\bar\\theta_T)-f^{\\star}\\le D_0^2/(2\\eta T)=O(1/T)$ for the averaged iterate. For $\\mu$-strongly convex $f$, $f(\\theta_T)-f^{\\star}\\le(1-\\mu/L)^T(f(\\theta_0)-f^{\\star})$: linear convergence with condition number $\\kappa=L/\\mu$.`,
 
     proofs: `**Lemma (descent lemma).** If $f$ is $L$-smooth then for all $x,y$,
 $$f(y)\\le f(x)+\\nabla f(x)^\\top(y-x)+\\tfrac L2\\lVert y-x\\rVert^2.$$
 *Proof.* Define $g(t)=f(x+t(y-x))$. Then $g'(t)=\\nabla f(x+t(y-x))^\\top(y-x)$ and
 $|g'(t)-g'(0)|\\le\\lVert\\nabla f(x+t(y-x))-\\nabla f(x)\\rVert\\lVert y-x\\rVert\\le Lt\\lVert y-x\\rVert^2$. Integrating from $0$ to $1$: $g(1)-g(0)\\le g'(0)+L\\lVert y-x\\rVert^2/2$. $\\square$
 
-**Theorem (stationarity).** Under A1–A2, constant $\\eta\\le 1/L$, $\\min_{t<T}\\lVert\\nabla f(\\theta_t)\\rVert\\le\\sqrt{2L(f(\\theta_0)-f^\\*)/T}$.
-*Proof.* Rearrange the descent inequality to $\\lVert\\nabla f(\\theta_t)\\rVert^2\\le \\frac{2L}{\\eta}[f(\\theta_t)-f(\\theta_{t+1})]$. Sum and telescope; divide by $T$. $\\square$
+**Theorem (stationarity).** Under A1–A2, constant $\\eta\\le 1/L$, $\\min_{t<T}\\lVert\\nabla f(\\theta_t)\\rVert\\le\\sqrt{2L(f(\\theta_0)-f^{\\star})/T}$.
+*Proof.* Rearrange the descent inequality to $\\lVert\\nabla f(\\theta_t)\\rVert^2\\le \\frac{2}{\\eta}[f(\\theta_t)-f(\\theta_{t+1})]$. Sum and telescope; divide by $T$. $\\square$
 
-**Proof intuition.** Every step spends part of the available loss decrease. The total budget $f(\\theta_0)-f^\\*$ is finite, so the average squared gradient must shrink like $1/T$.
+**Proof intuition.** Every step spends part of the available loss decrease. The total budget $f(\\theta_0)-f^{\\star}$ is finite, so the average squared gradient must shrink like $1/T$.
 
-**Strong-convexity sketch.** For $\\mu$-strongly convex $f$, $\\lVert\\theta_{t+1}-\\theta^\\*\\rVert^2\\le(1-\\mu/L)\\lVert\\theta_t-\\theta^\\*\\rVert^2$; the geometry is a ball contracting toward the unique optimum at a rate governed by $\\kappa=L/\\mu$.`,
+**Strong-convexity sketch.** For $\\mu$-strongly convex $f$, $\\lVert\\theta_{t+1}-\\theta^{\\star}\\rVert^2\\le(1-\\mu/L)\\lVert\\theta_t-\\theta^{\\star}\\rVert^2$; the geometry is a ball contracting toward the unique optimum at a rate governed by $\\kappa=L/\\mu$.`,
 
     geometric_interpretation: `Imagine the loss as a landscape. The gradient at a point is a vector perpendicular to the level set $f(\\theta)=c$ passing through that point, pointing uphill. Negative gradient is the normal to the contour pointing downhill. Taking a step of length $\\eta\\lVert\\nabla f\\rVert$ along this normal is the Euclidean-steepest way to leave the current contour.
 
-For a quadratic $f(\\theta)=\\tfrac12\\theta^\\top A\\theta-b^\\top\\theta$ with eigenvalues $\\lambda_{\\min},\\lambda_{\\max}$, the contours are ellipses. Gradient steps zig-zag because the gradient is normal to elongated ellipses rather than pointing at the center. Stable steps require $\\eta<2/\\lambda_{\\max}$; convergence speed is governed by $(\\lambda_{\\max}-\\lambda_{\\min})/(\\lambda_{\\max}+\\lambda_{\\min})$. Geometry, not just "slope", controls speed.`,
+For a quadratic $f(\\theta)=\\tfrac12\\theta^\\top A\\theta-b^\\top\\theta$ with eigenvalues $\\lambda_{\\min},\\lambda_{\\max}$, the contours are ellipses. Gradient steps zig-zag because the gradient is normal to elongated ellipses rather than pointing at the center. Stable steps require $\\eta<2/\\lambda_{\\max}$. At the optimal constant step $\\eta^{\\star}=2/(\\lambda_{\\max}+\\lambda_{\\min})$ the error contracts by $(\\kappa-1)/(\\kappa+1)$ per step, where $\\kappa=\\lambda_{\\max}/\\lambda_{\\min}$; other step sizes converge more slowly. Geometry, not just "slope", controls speed.`,
 
-    visual_explanation: `Use the interactive **Gradient Descent Playground** in the Practical Labs section. It plots contours of a user-selected surface (quadratic bowl, Rosenbrock, saddle) and the trajectory of the iterate. Toggle: (i) step size — watch divergence above $2/L$; (ii) momentum — watch the zig-zag damp; (iii) conditioning — stretch the ellipse and observe the slowdown. The plotted quantity $\\Delta_t=f(\\theta_t)-f(\\theta^\\*)$ should match the theoretical $O(1/t)$ envelope on convex surfaces. The visualizer displays the current $f$, $\\lVert\\nabla f\\rVert$, and $\\eta$ so you can connect geometry to the update equation.`,
+    visual_explanation: `Use the interactive **Gradient Descent Playground** in the Practical Labs section. It plots contours of a user-selected surface (quadratic bowl, Rosenbrock, saddle) and the trajectory of the iterate. Toggle: (i) step size — watch divergence above $2/L$; (ii) momentum — watch the zig-zag damp; (iii) conditioning — stretch the ellipse and observe the slowdown. The plotted quantity $\\Delta_t=f(\\theta_t)-f(\\theta^{\\star})$ should match the theoretical $O(1/t)$ envelope on convex surfaces. The visualizer displays the current $f$, $\\lVert\\nabla f\\rVert$, and $\\eta$ so you can connect geometry to the update equation.`,
 
     numerical_example: `Minimize $f(x,y)=\\tfrac12(x^2+10y^2)$; here $A=\\mathrm{diag}(1,10)$, $L=10$, $\\eta=0.05<2/L=0.2$.
 
 Start $\\theta_0=(10,10)$, $\\nabla f=(x,10y)=(10,100)$.
-- $t=1$: $\\theta_1=(10-0.05\\cdot10,\\,10-0.05\\cdot100)=(9.5,5)$. $f_0=505$, $f_1=45.125+125=170.125$.
+- $t=1$: $\\theta_1=(10-0.05\\cdot10,\\,10-0.05\\cdot100)=(9.5,5)$. $f_0=550$, $f_1=45.125+125=170.125$.
 - $t=2$: $\\nabla f=(9.5,50)$, $\\theta_2=(9.025,2.5)$, $f_2\\approx40.73+31.25=71.98$.
 - $t=3$: $\\theta_3=(8.57375,1.25)$, $f_3\\approx36.75+7.81=44.56$.
 
@@ -231,15 +231,15 @@ For large models use \`torch.optim.AdamW\` (section on AdamW) and wrap the loop 
 - optimizer state: $0$ for SGD, $8d$ for Adam (two moment estimates);
 - activations: depends on the forward graph, often $O(d)$ per layer times batch size.
 
-A full update touches parameters and gradients at least twice (read in the step, write back). On a GPU this is memory-bandwidth bound: with bandwidth $B$ bytes/s, the minimum step time is roughly $8d/B$ for SGD. For a 7B-parameter model in fp32 that is 28 GB of traffic per step just for weights+gradients. This is why mixed precision and fused optimizers matter.`,
+A full update touches parameters and gradients at least twice (read in the step, write back). On a GPU this is memory-bandwidth bound: with bandwidth $B$ bytes/s, the minimum step time is roughly $8d/B$ for SGD. For a 7B-parameter model in fp32, weights and gradients alone occupy $2\times 7\times10^9\times4$ bytes $=56$ GB, and a full update reads and writes most of that traffic per step. This is why mixed precision and fused optimizers matter.`,
 
     time_complexity: `Per iteration: $O(\\mathrm{cost}(f)+d)$ for a full-batch gradient (finite differences would be $O(d\\,\\mathrm{cost}(f))$). With $T$ iterations, $O(T(\\mathrm{cost}(f)+d))$. Minibatch of size $b$ costs $O(b\\,\\mathrm{cost}(\\ell))$ and gives an unbiased gradient with variance $O(1/b)$, so there is a trade-off between per-step cost and gradient quality. Convergence iterations: $O(1/\\varepsilon^2)$ to reach $\\lVert\\nabla f\\rVert\\le\\varepsilon$ in the nonconvex smooth case; $O(1/\\varepsilon)$ for convex function-value suboptimality; $O(\\log(1/\\varepsilon))$ when strongly convex.`,
 
-    space_complexity: `Parameters $O(d)$ plus gradient $O(d)$ plus any optimizer state. Vanilla SGD uses $O(d)$ additional memory; Adam uses $O(2d)$. Backpropagation storage is $O(\\text{activations})$, which can be reduced to $O(\\sqrt{L})$ with checkpointing at the cost of extra forward recomputation.`,
+    space_complexity: `Parameters $O(d)$ plus a gradient buffer $O(d)$, both required by any first-order method. SGD adds no optimizer state beyond that gradient buffer; Adam adds two moment buffers, $O(2d)$. Backpropagation storage is $O(\\mathrm{activations})$, which can be reduced to $O(\\sqrt{L})$ with checkpointing at the cost of extra forward recomputation.`,
 
-    experimental_demonstration: `Run the scratch implementation on $f(x,y)=0.5x^2+5y^2$ with $\\eta\\in\\{0.01,0.05,0.19,0.21\\}$ and record: number of steps to $\\lVert\\nabla f\\rVert<10^{-3}$, final error, and whether the trajectory diverged. Expected: $\\eta=0.01$ slow (~500 steps), $0.05$ ~60 steps, $0.19$ oscillates but converges, $0.21$ diverges. Then repeat on the Rosenbrock function $f=(1-x)^2+100(y-x^2)^2$; you will see that curvature variation produces a long curved valley and slow progress — motivating momentum and adaptive methods. Plot $\\log(f_t-f^\\*)$ vs $t$; the slope should match theory on the quadratic.`,
+    experimental_demonstration: `Run the scratch implementation on $f(x,y)=0.5x^2+5y^2$ with $\\eta\\in\\{0.01,0.05,0.19,0.21\\}$ and record: number of steps to $\\lVert\\nabla f\\rVert<10^{-3}$, final error, and whether the trajectory diverged. Expected (gradient norm $<10^{-3}$): $\\eta=0.01$ takes about 916 steps, $\\eta=0.05$ about 180, $\\eta=0.19$ oscillates but converges, $\\eta=0.21$ diverges. Then repeat on the Rosenbrock function $f=(1-x)^2+100(y-x^2)^2$; you will see that curvature variation produces a long curved valley and slow progress — motivating momentum and adaptive methods. Plot $\\log(f_t-f^{\\star})$ vs $t$; the slope should match theory on the quadratic.`,
 
-    benchmark_results: `Do not trust universal speed claims. On the quadratic above, gradient descent with $\\eta=1/L=0.1$ reaches $10^{-3}$ gradient norm in about 42 steps; Newton's method reaches machine precision in 1 step because the Hessian is constant. On logistic regression on a moderately conditioned dataset, gradient descent and L-BFGS are competitive; on ill-conditioned deep-network objectives, SGD+momentum and AdamW are the practical defaults. Always report the conditioning of your problem, the step-size rule, and the metric (gradient norm vs. function gap vs. test accuracy). There is no legitimate single number that ranks optimizers across all problems.`,
+    benchmark_results: `Do not trust universal speed claims. On the quadratic above, gradient descent with $\\eta=1/L=0.1$ reaches $10^{-3}$ gradient norm in about 88 steps; Newton's method reaches machine precision in 1 step because the Hessian is constant. On logistic regression on a moderately conditioned dataset, gradient descent and L-BFGS are competitive; on ill-conditioned deep-network objectives, SGD+momentum and AdamW are the practical defaults. Always report the conditioning of your problem, the step-size rule, and the metric (gradient norm vs. function gap vs. test accuracy). There is no legitimate single number that ranks optimizers across all problems.`,
 
     limitations: `- Requires differentiable objectives (or a surrogate); nonsmooth terms need subgradients or proximal steps.
 - A single global scalar step size ignores anisotropic curvature.
@@ -258,7 +258,7 @@ A full update touches parameters and gradients at least twice (read in the step,
 
     common_misconceptions: `- "Gradient descent always finds the global minimum." False: only guaranteed for convex $f$; nonconvex objectives have many stationary points.
 - "The gradient points to the minimum." It points to steepest *local* ascent in Euclidean geometry, not toward the global optimum.
-- "Smaller learning rate is always safer." It is safer but slower; the optimal constant step for smooth convex problems is $\\eta=1/L$.
+- "Smaller learning rate is always safer." It is safer but slower; $\\eta=1/L$ is the standard choice that guarantees the descent-lemma bound, not the optimal step. For a quadratic with eigenvalues in $[\\mu,L]$ the optimal constant step is $2/(L+\\mu)$.
 - "More iterations always improve test accuracy." Training loss may fall while generalization degrades; monitor validation metrics.
 - "Stochastic gradient is a worse gradient." It is unbiased; its noise is often beneficial for escaping sharp minima.
 - "Gradient descent is the same as backpropagation." Backprop computes the gradient; gradient descent uses it to update weights.`,
@@ -325,7 +325,7 @@ A full update touches parameters and gradients at least twice (read in the step,
 
     mastery_assessment: `To pass: (1) derive the update from a first-order Taylor model and Cauchy–Schwarz without notes; (2) prove the descent inequality and the $2/L$ bound; (3) implement GD from scratch and verify the quadratic example numerically; (4) explain divergence, saddle trapping and conditioning with concrete examples; (5) answer the interview questions above. Complete the linked assessment in the Assessments section, which mixes derivation, numerical and debugging items. Self-reporting a read is not mastery.`,
 
-    implementation_submission: `Push a repository containing: \`gd.py\` (scratch implementation), \`experiments.ipynb\` (the four step-size runs and Rosenbrock), a \`README.md\` with derivations and observed vs. theoretical rates, and a test file asserting convergence on the quadratic and divergence for $\\eta>2/L$. Include a plot of $\\log(f_t-f^\\*)$ and a short note on which assumptions held. Submit the repository URL and the exact command to reproduce your results.`,
+    implementation_submission: `Push a repository containing: \`gd.py\` (scratch implementation), \`experiments.ipynb\` (the four step-size runs and Rosenbrock), a \`README.md\` with derivations and observed vs. theoretical rates, and a test file asserting convergence on the quadratic and divergence for $\\eta>2/L$. Include a plot of $\\log(f_t-f^{\\star})$ and a short note on which assumptions held. Submit the repository URL and the exact command to reproduce your results.`,
 
     completion_criteria: `All of: every section of this page read and the derivation reproduced on paper; scratch implementation passing tests; three experiments with recorded numbers and plots; assessment score at least 80%; one failure case reproduced and explained; research question answered with a one-page note citing at least one paper. Only then may the concept be marked \`mastered\` in the task system.\``,
   },

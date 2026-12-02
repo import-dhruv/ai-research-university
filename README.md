@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Current state.** All **898 concept nodes have full 39-section learning pages**: 16 hand-reviewed flagship pages plus 882 pages authored by the executable content pipeline in `scripts/author_all_concepts.py`. The research library contains **1,987 real papers** in 69 reading sequences, and every paper has a **14-stage guided mastery path** (`/papers/[id]/study`) that walks the learner one section at a time: problem → prior work → first pass → notation → formulation → method → architecture → experiments → results → limitations → critique → reproduction plan → reproduce & ablate → teach & extend. Also included: 853 projects, 1,022 labs, 16 assessments, **16,212 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The audit confirms 0 outlined concept nodes and reports remaining gaps honestly.
+> **Current state (honest).** There are **900 concept nodes**: **19 hand-authored lessons**, **879 generated template pages**, and **2 outlined stubs**. The generated pages are explicitly labelled as templates and are **not** claimed to be complete, reviewed or accurate. Thirteen hand-authored reference lessons are indexed at `/reference`; the rest of the generated curriculum is a checklist to be rewritten. The research library contains **1,987 real papers** in 70 reading sequences, each with a 14-stage study path. Also included: 853 projects, 1,024 labs, 19 assessments, **16,216 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The previous claim that all 898 pages were complete was false; it has been removed.
 
 ## Run it
 
@@ -12,8 +12,8 @@ npm run dev        # http://localhost:3100
 npm run build      # production build
 npm run typecheck
 python3 scripts/author_all_concepts.py   # regenerate pipeline-authored pages (idempotent)
-python3 scripts/validate_content.py      # all 898 pages, 39 sections each
-python3 scripts/verify_code_examples.py  # all 898 from-scratch examples executed
+python3 scripts/validate_content.py      # generated pages: 39 sections; hand-authored: core sections
+python3 scripts/verify_code_examples.py  # 898 runnable from-scratch examples executed
 npm run verify-tasks
 npm run verify-papers
 python3 scripts/audit_content.py
@@ -25,8 +25,8 @@ No database or API keys are required. Progress, notes, experiments and research 
 
 | Feature | Status | Where |
 |---|---|---|
-| Hierarchical curriculum (domain → field → subfield → module → topic), 898 nodes | implemented | `/university`, `/domain/[slug]` |
-| 39-section concept learning pages with KaTeX, code and exercises | 898/898 pages (16 hand-reviewed + 882 pipeline-authored) | `/concept/[id]` |
+| Hierarchical curriculum (domain → field → subfield → module → topic), 900 nodes | implemented | `/university`, `/domain/[slug]` |
+| Concept learning pages with KaTeX, code and exercises | 19 hand-authored; 879 generated templates, clearly labelled | `/concept/[id]` |
 | Pipeline authoring for any new taxonomy node | implemented, all sections + runnable code + real citations | `scripts/author_all_concepts.py` |
 | 10,000 practical tasks: 11-step chains (implement → debug → experiment → ablation → benchmark → reproduce → visualize → failure → optimize → error analysis → novel variant) + capstones | implemented, filtered and paginated | `/tasks` → Full library → practical |
 | Dependency graph with locked tasks | implemented | `/tasks`, `/graph` |
@@ -43,11 +43,11 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Content quality audit with 14-dimension scoring and honest review flags | implemented | `/quality`, `CONTENT_OVERHAUL.md` |
 | Global search | implemented | `/search` |
 | Mobile responsive layout, shadcn design tokens and themed primitives | implemented | global shell, `components/ui/shadcn.tsx` |
-| 1,022 hands-on labs with search, level filters and pagination | implemented | `/labs` |
+| 1,024 hands-on labs with search, level filters and pagination | implemented | `/labs` |
 | 6,675 designed experiments in three separate sections (RL, interpretability, evals) with local progress | implemented | `/experiments` |
 | 524 derivation tasks (including 94 mathematical experiments) with guided step reveal | implemented | `/derivations` |
 | 132 real open-source repositories with contribution plans and status tracking | implemented | `/opensource` |
-| Visual Atlas rendering all 898 concept tiles and 1,987 paper tiles | implemented | `/atlas` |
+| Visual Atlas rendering all 900 concept tiles and 1,987 paper tiles | implemented | `/atlas` |
 
 ## Architecture
 
@@ -62,7 +62,7 @@ src/
     audit.ts           coverage computation used by /audit
   content/
     domains.ts         compact taxonomy spec -> full hierarchy
-    concepts/*.ts      one file per deep concept, all 39 sections
+    concepts/*.ts      one file per concept; hand-authored pages may omit inapplicable sections
     papers.ts, projects.ts, labs.ts, assessments.ts
     index.ts           merges deep + outlined concepts; generates tasks & search index
 scripts/
@@ -74,7 +74,7 @@ Content is data. Components render schemas; they do not contain curriculum prose
 
 ## Content pipeline
 
-See [`CONTENT_PIPELINE.md`](CONTENT_PIPELINE.md). In short: research agent → curriculum architect → technical writer → mathematics verifier → code verifier → assessment generator → QA gate → publish. A concept is promoted from `outlined` to `deep` only after all 39 sections, a verified code example, an assessment and references exist.
+See [`CONTENT_PIPELINE.md`](CONTENT_PIPELINE.md). In short: research agent → curriculum architect → technical writer → mathematics verifier → code verifier → assessment generator → QA gate → publish. A generated page is not presented as reviewed. Hand-authored pages must contain the core teaching sections and runnable code; generated pages still require all 39 sections and are marked as templates.
 
 ## Citation and accuracy policy
 

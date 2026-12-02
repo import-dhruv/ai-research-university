@@ -331,7 +331,7 @@ Wall-clock: TRPO additionally needs conjugate-gradient iterations ($O(d^2)$ memo
 
 Unlike TRPO, PPO needs no Fisher matrix ($O(d^2)$) and no conjugate-gradient workspace, so it scales to very large $d$ — a key reason it is used for RLHF on multi-billion-parameter language models, where only a forward pass to obtain token log-probs is affordable.
 
-Gradient backpropagation needs $O(b\\times\\text{activations})$ temporary memory; with activation checkpointing this can be reduced at the cost of extra forward passes.`,
+Gradient backpropagation needs $O(b\\times\\mathrm{activations})$ temporary memory; with activation checkpointing this can be reduced at the cost of extra forward passes.`,
 
     experimental_demonstration: `1. Plot the clipped surrogate as a function of $r$ for $A=\\pm2$ and verify the plateau at $r=1+\\varepsilon$ / $r=1-\\varepsilon$; confirm numerically that the gradient is exactly zero on the plateau (use the scratch finite-difference check).
 2. Run PPO on CartPole-v1 with $K\\in\\{1,4,10,20\\}$ and $\\varepsilon\\in\\{0.05,0.2,0.5\\}$: expect stable improvement at $\\varepsilon=0.2$, slow learning at 0.05, and instability/collapse at 0.5 with large $K$.

@@ -199,7 +199,7 @@ export default function GraphPage() {
             <div className="mt-4 flex gap-2"><Link href={`/concept/${sel.id}`} className="btn flex-1 justify-center">Open page →</Link>
               {!domain && <button className="btn" onClick={() => setDomain(sel.domainId)}>Drill down</button>}</div>
           </div> : <div className="card p-4 text-[12px] leading-6 text-muted">
-            {domain ? "Click a concept to inspect its prerequisites, related concepts and learning page. Use search to jump to any of the 898 concepts." : "Click a domain to see its concept dependency graph. Each domain page shows its fields and modules."}
+            {domain ? "Click a concept to inspect its prerequisites, related concepts and learning page. Use search to jump to any of the 900 concepts." : "Click a domain to see its concept dependency graph. Each domain page shows its fields and modules."}
           </div>}
 
           <div className="card p-4">

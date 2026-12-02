@@ -1,6 +1,19 @@
+## 2026-12-02 — response to the content critique
+
+- Removed the false claim that all 898 pages were complete. The site now reports **19 hand-authored lessons, 879 generated templates and 2 outlined stubs**.
+- Replaced three template pages with hand-authored lessons: **Rank–nullity theorem**, **Transformer Architecture** and **Quantifiers**. Each has topic-specific notation, a real proof or derivation, checked numerical examples and runnable code.
+- Corrected the Gradient Descent reference lesson: the worked example now starts at $f_0=550$, step counts are 916/180/88, the proof constant is $2/\eta$, the fp32 7B memory figure is 56 GB, the SGD memory statement is consistent, and the convergence-rate and optimal-step claims are qualified.
+- Fixed site-wide presentation defects: invalid `\*` KaTeX (now `^{\star}`), the corrupted `\text{activations}` rendering, the Chinese word 噪声 in English prose, "a invariant", and "normals equations".
+- Replaced the 14-dimension "quality score" with an explicit structural heuristic. The page now lists what it measures and what it cannot measure (scientific accuracy, mathematical correctness, clarity, experimental validity), and generated pages are flagged rather than given a misleading accuracy score.
+- Fixed contradictory labels: the Coverage Audit now says "presence, not correctness"; reference pages say "hand-authored", not "reviewed"; duplicate concepts link to a canonical page; wrong slug-derived titles (SGD, GANs, DDIM, TRPO, GAE, Padé, Jensen's) are corrected.
+- Added prerequisite cycle detection and missing-target reporting to the audit. The current graph has 0 cycles and 0 missing targets.
+- University counts now use concept nodes rather than a mismatched topic count, and pluralisation is fixed.
+- Validation now permits hand-authored pages to omit inapplicable sections (GPU memory, benchmarks) while still requiring the core teaching sections; generated pages still require all 39.
+- This is still not a complete curriculum. 879 generated templates remain, assessments cover only a minority of concepts, and no external peer review has been performed.
+
 ## 2026-12-02 — content quality overhaul (stage 1–4)
 
-- Added a 14-dimension quality audit at `/quality`, a `quality-gate` CI check, and quality badges/warnings on every concept page. The audit reports an average score of 51/100 and 593 concepts needing review — the previous "all complete" signal is no longer presented as verified.
+- Initial quality pass (superseded by the critique-response entry above): added `/quality`, a `quality-gate` CI check, and warnings on generated pages. Its 14-dimension score was withdrawn because a heuristic cannot measure accuracy.
 - Published 10 reference lessons at `/reference`: six reviewed concepts plus four new topic-specific studies (LLM-as-a-Judge, Agent Evaluation, Mechanistic Interpretability, FlashAttention) with real derivations, code, experiments and failure analysis.
 - Reworked the homepage around the research learning loop and moved counters to a secondary role. Added curated prerequisite pathways to the knowledge graph.
 - Honest status report in `CONTENT_OVERHAUL.md`; stages 5–10 remain open.

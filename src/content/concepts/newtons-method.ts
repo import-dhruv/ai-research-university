@@ -38,7 +38,7 @@ Earlier alternatives were inadequate: coordinate descent ignores cross-derivativ
 
 The modern optimization era began with **Davidon (1959)** and **Fletcher & Powell (1963)**, who invented variable-metric (quasi-Newton) updates without Hessians; **Broyden (1965)** generalized the secant equation to systems; the **BFGS** update (Broyden–Fletcher–Goldfarb–Shanno, 1970) became the standard dense second-order method. **Gill & Murray (1972)** and **Moré & Sorensen (1983)** developed stabilized Cholesky and trust-region variants for indefinite Hessians. **Nocedal (1980)** introduced limited-memory L-BFGS, reducing storage from $O(d^2)$ to $O(md)$. **Nesterov & Polyak (2006)** added cubic regularization with global complexity guarantees; **Martens (2010)** revived Hessian-free Newton–CG for deep networks.`,
 
-    fundamental_problem: `Given a twice-differentiable objective $f$, find $\\theta^\\*=\\arg\\min f$ using gradient and curvature information, with three constraints:
+    fundamental_problem: `Given a twice-differentiable objective $f$, find $\\theta^{\\star}=\\arg\\min f$ using gradient and curvature information, with three constraints:
 
 1. **Local vs global**: the quadratic model is accurate only nearby; a raw Newton step from far away can overshoot or diverge.
 2. **Curvature quality**: $H$ may be singular, indefinite (nonconvex), or wildly ill-conditioned, making the Newton direction undefined or an ascent direction.
@@ -56,9 +56,9 @@ Replacing the intermediate Hessian by $H(\\theta)$ gives a tractable model $m(s)
 
 **Fact 3 — Newton as root-finding.** Applying the scalar Newton iteration to $g(\\theta)=0$ gives $\\theta_{t+1}=\\theta_t-g(\\theta_t)/g'(\\theta_t)$; in $\\mathbb R^d$, $g'=\\nabla^2f=H$, so the same formula holds with a linear solve.
 
-**Fact 4 — quadratic convergence.** If $\\nabla f(\\theta^\\*)=0$, $H(\\theta^\\*)\\succ0$, and $H$ is Lipschitz near $\\theta^\\*$, then
+**Fact 4 — quadratic convergence.** If $\\nabla f(\\theta^{\\star})=0$, $H(\\theta^{\\star})\\succ0$, and $H$ is Lipschitz near $\\theta^{\\star}$, then
 $$
-\\lVert\\theta_{t+1}-\\theta^\\*\\rVert\\le C\\lVert\\theta_t-\\theta^\\*\\rVert^2,
+\\lVert\\theta_{t+1}-\\theta^{\\star}\\rVert\\le C\\lVert\\theta_t-\\theta^{\\star}\\rVert^2,
 $$
 because the neglected third-order Taylor term is proportional to the squared error. Doubling correct digits each step is the method's defining virtue.`,
 
@@ -80,7 +80,7 @@ which satisfies the secant equation $B_{t+1}s_t=y_t$ and preserves positive defi
 
 **L-BFGS** stores only the last $m$ pairs $(s_i,y_i)$ and applies $B_t^{-1}$ implicitly by a two-loop recursion costing $O(md)$.
 
-**Local rate.** $\\lVert e_{t+1}\\rVert\\le \\frac{M}{2\\mu}\\lVert e_t\\rVert^2$ where $e_t=\\theta_t-\\theta^\\*$, $\\mu=\\lambda_{\\min}(H^\\*)$, and $M$ bounds $\\lVert\\nabla^3f\\rVert$.`,
+**Local rate.** $\\lVert e_{t+1}\\rVert\\le \\frac{M}{2\\mu}\\lVert e_t\\rVert^2$ where $e_t=\\theta_t-\\theta^{\\star}$, $\\mu=\\lambda_{\\min}(H^{\\star})$, and $M$ bounds $\\lVert\\nabla^3f\\rVert$.`,
 
     notation_dictionary: `| Symbol | Meaning | Type |
 |---|---|---|
@@ -95,7 +95,7 @@ which satisfies the secant equation $B_{t+1}s_t=y_t$ and preserves positive defi
 | $L$ | largest eigenvalue / smoothness constant | scalar |
 | $\\kappa=L/\\mu$ | condition number | scalar |
 | $M$ | bound on $\\lVert\\nabla^3f\\rVert$ | scalar |
-| $e_t=\\theta_t-\\theta^\\*$ | error vector | vector |
+| $e_t=\\theta_t-\\theta^{\\star}$ | error vector | vector |
 | $c_1$ | Armijo sufficient-decrease constant | scalar |
 | $H_p$ | Gauss–Newton/GGN approximation | matrix |`,
 
@@ -105,19 +105,19 @@ which satisfies the secant equation $B_{t+1}s_t=y_t$ and preserves positive defi
 
 **Step 3 — solve, do not invert.** Factor $H_t=LL^\\top$ (Cholesky, $O(d^3/3)$) then solve two triangular systems; forming $H^{-1}$ costs more and is less stable.
 
-**Step 4 — local convergence.** Let $e_t=\\theta_t-\\theta^\\*$. Taylor-expand $g_t=\\nabla f(\\theta^\\*+e_t)=H^\\*e_t+O(\\lVert e_t\\rVert^2)$ and $H_t=H^\\*+O(\\lVert e_t\\rVert)$. Then
+**Step 4 — local convergence.** Let $e_t=\\theta_t-\\theta^{\\star}$. Taylor-expand $g_t=\\nabla f(\\theta^{\\star}+e_t)=H^{\\star}e_t+O(\\lVert e_t\\rVert^2)$ and $H_t=H^{\\star}+O(\\lVert e_t\\rVert)$. Then
 $$
-e_{t+1}=e_t-H_t^{-1}g_t=e_t-(H^\\*)^{-1}H^\\*e_t+O(\\lVert e_t\\rVert^2)=O(\\lVert e_t\\rVert^2).
+e_{t+1}=e_t-H_t^{-1}g_t=e_t-(H^{\\star})^{-1}H^{\\star}e_t+O(\\lVert e_t\\rVert^2)=O(\\lVert e_t\\rVert^2).
 $$
 More precisely $\\lVert e_{t+1}\\rVert\\le\\frac{M}{2\\mu}\\lVert e_t\\rVert^2$.
 
-**Step 5 — globalization.** Because the model can be poor far from $\\theta^\\*$, apply backtracking line search: try $\\alpha=1$, halve until Armijo holds. For $\\mu$-strongly convex $f$ with $M$-Lipschitz Hessian, damped Newton reaches the quadratic-convergence region in $O((f_0-f^\\*)/\\epsilon)$ iterations.
+**Step 5 — globalization.** Because the model can be poor far from $\\theta^{\\star}$, apply backtracking line search: try $\\alpha=1$, halve until Armijo holds. For $\\mu$-strongly convex $f$ with $M$-Lipschitz Hessian, damped Newton reaches the quadratic-convergence region in $O((f_0-f^{\\star})/\\epsilon)$ iterations.
 
 **Step 6 — secant derivation of BFGS.** We want $B_{t+1}s_t=y_t$ with the minimal change to $B_t$ in a weighted norm. Enforcing symmetry, positivity and this secant condition uniquely yields the BFGS formula above; applying the Sherman–Morrison–Woodbury identity gives the inverse update used in practice.`,
 
-    proofs: `**Theorem (local quadratic convergence).** Suppose $f\\in C^2$, $\\nabla f(\\theta^\\*)=0$, $H^\\*\\succeq\\mu I$ with $\\mu>0$, and $\\lVert\\nabla^2f(x)-\\nabla^2f(y)\\rVert\\le M\\lVert x-y\\rVert$ near $\\theta^\\*$. If $\\theta_0$ is close enough, then $\\lVert e_{t+1}\\rVert\\le\\frac{M}{2\\mu}\\lVert e_t\\rVert^2$.
-*Proof.* By Taylor with integral remainder, $g_t=\\int_0^1 H(\\theta^\\*+\\tau e_t)e_t\\,d\\tau=H^\\*e_t+E_t e_t$ with $\\lVert E_t\\rVert\\le\\frac M2\\lVert e_t\\rVert$. Then
-$e_{t+1}=e_t-H_t^{-1}g_t=H_t^{-1}(H_t e_t-g_t)=H_t^{-1}[(H_t-H^\\*)e_t-E_te_t]$. Bounding $\\lVert H_t^{-1}\\rVert\\le1/(\\mu-\\frac M2\\lVert e_t\\rVert)$ and $\\lVert H_t-H^\\*\\rVert\\le M\\lVert e_t\\rVert$ gives the bound. $\\square$
+    proofs: `**Theorem (local quadratic convergence).** Suppose $f\\in C^2$, $\\nabla f(\\theta^{\\star})=0$, $H^{\\star}\\succeq\\mu I$ with $\\mu>0$, and $\\lVert\\nabla^2f(x)-\\nabla^2f(y)\\rVert\\le M\\lVert x-y\\rVert$ near $\\theta^{\\star}$. If $\\theta_0$ is close enough, then $\\lVert e_{t+1}\\rVert\\le\\frac{M}{2\\mu}\\lVert e_t\\rVert^2$.
+*Proof.* By Taylor with integral remainder, $g_t=\\int_0^1 H(\\theta^{\\star}+\\tau e_t)e_t\\,d\\tau=H^{\\star}e_t+E_t e_t$ with $\\lVert E_t\\rVert\\le\\frac M2\\lVert e_t\\rVert$. Then
+$e_{t+1}=e_t-H_t^{-1}g_t=H_t^{-1}(H_t e_t-g_t)=H_t^{-1}[(H_t-H^{\\star})e_t-E_te_t]$. Bounding $\\lVert H_t^{-1}\\rVert\\le1/(\\mu-\\frac M2\\lVert e_t\\rVert)$ and $\\lVert H_t-H^{\\star}\\rVert\\le M\\lVert e_t\\rVert$ gives the bound. $\\square$
 
 **Proposition (affine invariance).** For $\\theta=A\\phi+b$ with $A$ invertible, the Newton iterate in $\\phi$-space maps exactly to the Newton iterate in $\\theta$-space.
 *Proof.* $\\nabla_\\phi f=A^\\top\\nabla_\\theta f$ and $\\nabla_\\phi^2f=A^\\top H_\\theta A$; hence $\\Delta\\phi=-(A^\\top H_\\theta A)^{-1}A^\\top g=A^{-1}(-H_\\theta^{-1}g)$, and $\\theta+A\\Delta\\phi=\\theta+s_\\theta$. $\\square$ (Gradient descent is not affine invariant.)
@@ -256,7 +256,7 @@ Use \`method="trust-constr"\` or \`Newton-CG\` when the Hessian may be indefinit
 
     tensor_memory_analysis: `A dense Hessian costs $d^2$ floats: $d=10{,}000$ needs 400 MB in fp32, $d=10^9$ needs 4 PB — impossible. BFGS also stores $O(d^2)$; L-BFGS stores $2m$ vectors of length $d$, i.e. $O(md)$ (with $m=10$, $d=10^9$: 80 GB, still large but tractable in sharded form). Hessian-vector products need no $O(d^2)$ buffer: an HVP via reverse-over-forward automatic differentiation costs roughly the price of two gradient evaluations and $O(d)$ extra memory. Block-diagonal/K-FAC approximations store sums of Kronecker factors, e.g. $O(d_\\text{in}^2+d_\\text{out}^2)$ per layer instead of the full $O((d_\\text{in}d_\\text{out})^2)\`. Cholesky factorization needs a workspace of $O(d^2)\`; iterative solvers (CG) need only $O(d)$ vectors.`,
 
-    time_complexity: `Per Newton iteration: $O(nd^2)$ to form $H$ for least-squares-like losses, $O(d^3/3)$ for Cholesky, $O(d^2)$ for the solves — so $O(nd^2+d^3)$. Newton–CG replaces the solve with $O(\\sqrt\\kappa)$ CG iterations each costing one HVP $O(nd)$, giving $O(nd\\sqrt\\kappa)$ — far better when $d$ is huge and $\\kappa$ moderate. BFGS costs $O(d^2)$ per iteration for the rank-two update plus a line search; L-BFGS costs $O(md)$ per step. Iteration counts: Newton needs $O(\\log\\log(1/\\epsilon))$ locally (quadratic), damped Newton $O((f_0-f^\\*)/\\epsilon)$ globally for strongly convex $f$, L-BFGS typically $O(\\kappa\\log(1/\\epsilon))$ empirically. Always weigh iterations against per-iteration cost — Newton's "one step" can be far more expensive than a gradient step.`,
+    time_complexity: `Per Newton iteration: $O(nd^2)$ to form $H$ for least-squares-like losses, $O(d^3/3)$ for Cholesky, $O(d^2)$ for the solves — so $O(nd^2+d^3)$. Newton–CG replaces the solve with $O(\\sqrt\\kappa)$ CG iterations each costing one HVP $O(nd)$, giving $O(nd\\sqrt\\kappa)$ — far better when $d$ is huge and $\\kappa$ moderate. BFGS costs $O(d^2)$ per iteration for the rank-two update plus a line search; L-BFGS costs $O(md)$ per step. Iteration counts: Newton needs $O(\\log\\log(1/\\epsilon))$ locally (quadratic), damped Newton $O((f_0-f^{\\star})/\\epsilon)$ globally for strongly convex $f$, L-BFGS typically $O(\\kappa\\log(1/\\epsilon))$ empirically. Always weigh iterations against per-iteration cost — Newton's "one step" can be far more expensive than a gradient step.`,
 
     space_complexity: `Dense Newton and BFGS: $O(d^2)\` for $H$ or $B$ plus $O(d)\` for $g,s$. L-BFGS: $O(md)\` for $m$ stored $(s,y)$ pairs, with $m\\approx5\\text{–}20$. Matrix-free Newton–CG: $O(d)\` for a few vectors, plus the cost of HVPs. For $d=10^7$, $O(d^2)$ is unattainable while $O(md)\` is ~800 MB — this is why large-scale practice uses L-BFGS, Hessian-free methods, or structured approximations.`,
 

@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Static content validation for the AI Research University.
 
-This is a gate, not a generator: it refuses to let a concept be published as
-'deep' unless all 39 sections are present and substantive, and it checks that
-code fences in concept pages are syntactically valid Python where possible.
+This is a gate, not a generator. Hand-authored pages are allowed to omit
+sections that do not apply (GPU memory, benchmarks) but must contain the core
+teaching sections. Generated pages must still fill all 39 sections, and are
+labelled as templates elsewhere. Python fences are parsed for syntax.
 
 Usage: python3 scripts/validate_content.py
 """
@@ -38,14 +39,28 @@ errors: list[str] = []
 warnings: list[str] = []
 
 
+CORE_SECTIONS = [
+    "overview", "why_exists", "fundamental_problem", "prerequisites",
+    "mathematical_formulation", "notation_dictionary", "derivation", "proofs",
+    "numerical_example", "implementation_scratch", "code_walkthrough",
+    "time_complexity", "limitations", "failure_scenarios", "common_misconceptions",
+    "related_concepts", "practical_exercises", "mastery_assessment", "completion_criteria",
+]
+
+
 def check_concept(path: Path) -> None:
     src = path.read_text(encoding="utf-8")
     if 'status: "deep"' not in src:
         warnings.append(f"{path.name}: not marked deep (skipped deep checks)")
         return
-    missing = [s for s in SECTIONS if not re.search(rf"^\s{{4}}{re.escape(s)}:\s", src, re.M)]
+    hand_authored = path.parent != GENERATED
+    required = CORE_SECTIONS if hand_authored else SECTIONS
+    missing = [s for s in required if not re.search(rf"^\s{{4}}{re.escape(s)}:\s", src, re.M)]
     if missing:
         errors.append(f"{path.name}: missing sections {missing}")
+    present = [s for s in SECTIONS if re.search(rf"^\s{{4}}{re.escape(s)}:\s", src, re.M)]
+    if hand_authored and len(present) < 16:
+        errors.append(f"{path.name}: only {len(present)} sections; hand-authored pages need at least 16")
     low = src.lower()
     for phrase in BAD_PHRASES:
         if phrase in low:

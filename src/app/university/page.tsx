@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { domains, countTopics, concepts, papers, projects, labs } from "@/content";
+import { domains, canonicalConcepts as concepts, papers, projects, labs } from "@/content";
+import { HAND_AUTHORED_IDS } from "@/lib/quality";
 import { DomainIcon } from "@/components/Shell";
 import { PageHeader } from "@/components/ui";
 
@@ -12,28 +13,30 @@ const PRINCIPLES = [
 ];
 
 export default function UniversityPage() {
-  const deep = concepts.filter((c) => c.status === "deep").length;
-  return (
+    return (
     <div>
       <PageHeader eyebrow="The university" title="A curriculum for independent AI research engineers"
         description="Twelve connected disciplines, a granular concept graph, a task sequencer, a research workspace and an honest coverage audit. Nothing here is marked complete without evidence." />
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {domains.map((d) => (
+        {domains.map((d) => {
+          const domainConcepts = concepts.filter((c) => c.domainId === d.id);
+          return (
           <Link key={d.id} href={`/domain/${d.id}`} className="card-hover group p-5">
             <div className="flex items-start justify-between">
               <div className="flex h-9 w-9 items-center justify-center rounded-lg" style={{ background: `${d.color}18`, color: d.color }}>
                 <DomainIcon name={d.icon} className="h-[18px] w-[18px]" />
               </div>
-              <span className="font-mono text-[11px] text-muted">{countTopics(d)} topics</span>
+              <span className="font-mono text-[11px] text-muted">{domainConcepts.length} concept nodes</span>
             </div>
             <h2 className="mt-4 text-[15px] font-semibold text-slate-100 group-hover:text-black">{d.title}</h2>
             <p className="mt-2 text-xs leading-5 text-muted">{d.description}</p>
             <div className="mt-4 flex items-center gap-3 font-mono text-[10px] text-slate-500">
-              <span>{d.fields.length} fields</span><span>·</span><span>{concepts.filter((c) => c.domainId === d.id).length} concepts</span><span>→</span>
+              <span>{d.fields.length} field{d.fields.length === 1 ? "" : "s"}</span><span>·</span><span>{domainConcepts.filter((c) => HAND_AUTHORED_IDS.has(c.id)).length} hand-authored</span><span>→</span>
             </div>
           </Link>
-        ))}
+          );
+        })}
       </div>
 
       <section className="mt-10">
@@ -52,7 +55,7 @@ export default function UniversityPage() {
       <section className="card mt-10 p-6">
         <div className="label mb-3">Current content state — measured, not claimed</div>
         <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-          {[["Concept nodes", concepts.length], ["Deep 39-section pages", deep], ["Projects", projects.length], ["Paper analyses", papers.length], ["Hands-on labs", labs.length]].map(([k, v]) => (
+          {[["Concept nodes", concepts.length], ["Hand-authored lessons", concepts.filter((c) => HAND_AUTHORED_IDS.has(c.id)).length], ["Projects", projects.length], ["Paper analyses", papers.length], ["Hands-on labs", labs.length]].map(([k, v]) => (
             <div key={String(k)}><div className="text-xl font-semibold text-slate-100">{v}</div><div className="text-[11px] text-muted">{k}</div></div>
           ))}
         </div>

@@ -16,6 +16,9 @@ import { qLearning } from "@/content/concepts/q-learning";
 import { ppo } from "@/content/concepts/ppo";
 import { convolution } from "@/content/concepts/convolution";
 import { diffusionModels } from "@/content/concepts/diffusion-models";
+import { rankNullityTheorem } from "@/content/concepts/rank-nullity-theorem";
+import { transformerArchitecture } from "@/content/concepts/transformer-architecture";
+import { quantifiers } from "@/content/concepts/quantifiers";
 import { generatedConcepts } from "@/content/concepts/generated";
 import { papers as basePapers } from "@/content/papers";
 import { extraPapers } from "@/content/papers_extra";
@@ -58,7 +61,12 @@ export const deepConcepts: Concept[] = [
   gradientDescent, svdPca, bayesTheorem, klDivergence, taylorExpansion, newtonsMethod,
   backpropagation, selfAttention, softmaxCrossEntropy, adamW, rmsnorm,
   bellmanEquations, qLearning, ppo, convolution, diffusionModels,
-  ...generatedConcepts,
+  rankNullityTheorem, transformerArchitecture, quantifiers,
+  ...generatedConcepts.filter((c) => ![
+    "linear-algebra--rank-nullity-theorem",
+    "transformer-architecture",
+    "mathematics--quantifiers",
+  ].includes(c.id)),
 ];
 
 /** Taxonomy nodes become addressable concept stubs. They are honest "outlined"
@@ -150,6 +158,57 @@ function outlinedConcepts(): Concept[] {
 }
 
 export const concepts: Concept[] = [...deepConcepts, ...outlinedConcepts()];
+
+/** True duplicate pages with the same title and domain. The alias stays
+ * addressable for old links, but the canonical page is the one to study. */
+const HAND_AUTHORED_TITLE_IDS = new Set([
+  "gradient-descent", "svd-pca", "bayes-theorem", "kl-divergence", "taylor-expansion", "newtons-method",
+  "backpropagation", "self-attention", "softmax-cross-entropy", "adam-w", "rmsnorm", "bellman-equations",
+  "q-learning", "ppo", "convolution", "diffusion-models", "linear-algebra--rank-nullity-theorem",
+  "transformer-architecture", "mathematics--quantifiers",
+]);
+
+const CANONICAL_ALIASES: Record<string, string> = {
+  "deep-learning--automatic-differentiation": "automatic-differentiation",
+  "calculus--hessian": "hessian",
+  "calculus--jacobian": "jacobian",
+  "probability-statistics--markov-chain-monte-carlo": "markov-chain-monte-carlo",
+  "reinforcement-learning--markov-decision-processes": "markov-decision-processes",
+  "optimization--momentum": "momentum",
+  "gaussian-distributions": "gaussian-distribution",
+};
+
+/** Titles generated from slugs lose capitalization and accents. Fix the ones
+ * that are visibly wrong; ids stay stable so existing links keep working. */
+const TITLE_FIXES: Record<string, string> = {
+  "Sgd": "SGD",
+  "Gans": "GANs",
+  "Ddim": "DDIM",
+  "Trpo": "TRPO",
+  "Gae": "GAE",
+  "Pad Approximants": "Padé Approximants",
+  "Jensens Inequality": "Jensen's Inequality",
+};
+
+for (const c of concepts) {
+  const target = CANONICAL_ALIASES[c.id];
+  if (target) c.canonicalId = target;
+  const fixed = TITLE_FIXES[c.title];
+  if (fixed) c.title = fixed;
+  // Generated prose sometimes inserts the title in lowercase mid-sentence.
+  // Fix multi-word proper names only; common single words such as "attention"
+  // must stay lowercase when they are not at the start of a sentence.
+  if (!HAND_AUTHORED_TITLE_IDS.has(c.id) && c.title.includes(" ")) {
+    const lower = c.title.toLowerCase();
+    for (const [key, value] of Object.entries(c.sections)) {
+      if (typeof value === "string" && value.includes(lower)) {
+        c.sections[key as keyof typeof c.sections] = value.split(lower).join(c.title);
+      }
+    }
+  }
+}
+
+export const canonicalConcepts: Concept[] = concepts.filter((c) => !c.canonicalId);
 
 export const allLabs: Lab[] = generateLabs(concepts, baseLabs);
 export const conceptById: Record<string, Concept> = Object.fromEntries(concepts.map((c) => [c.id, c]));

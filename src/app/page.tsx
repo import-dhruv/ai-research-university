@@ -6,6 +6,7 @@ import { ArrowRight, BookOpen, CheckCircle2, Clock3, Target } from "lucide-react
 import { useStore } from "@/lib/store";
 import { concepts, domains, projects, papers, tasks, practicalTasks, labs, deepConcepts, biographies } from "@/content";
 import { Bar, PageHeader, Stat } from "@/components/ui";
+import { HAND_AUTHORED_IDS } from "@/lib/quality";
 import { buildPlan, domainProgress, retentionDue, isUnlocked, stateLabel } from "@/lib/planner";
 import { DomainIcon } from "@/components/Shell";
 
@@ -38,7 +39,7 @@ export default function Dashboard() {
         aside={<Link href="/tasks" className="btn-primary">Open my tasks <ArrowRight size={15} /></Link>} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Concept nodes" value={concepts.length} hint={`${deepConcepts.length} with full 39-section pages`} />
+        <Stat label="Concept nodes" value={concepts.length} hint={`${concepts.filter((c) => HAND_AUTHORED_IDS.has(c.id)).length} hand-authored · ${deepConcepts.length - concepts.filter((c) => HAND_AUTHORED_IDS.has(c.id)).length} templates`} />
         <Stat label="Projects" value={projects.length} hint="levels 1–5, real deliverables" />
         <Stat label="Papers analyzed" value={papers.length} hint="structured reading sequences" />
         <Stat label="Tasks mastered" value={done} hint={`of ${tasks.length.toLocaleString()} · ${practicalTasks.length.toLocaleString()} practical`} />
@@ -55,7 +56,7 @@ export default function Dashboard() {
             </div>
           ))}
         </div>
-        <p className="mt-4 max-w-3xl text-[12px] leading-6 text-muted-foreground">Start with a reviewed reference lesson — a topic actually taught, derived and implemented — before exploring the broader generated curriculum, which is labelled with quality scores and review status.</p>
+        <p className="mt-4 max-w-3xl text-[12px] leading-6 text-muted-foreground">Start with a hand-authored reference lesson — a topic actually taught, derived and implemented — before exploring the broader generated curriculum, which is labelled with quality scores and review status.</p>
         <Link href="/reference" className="btn mt-4">Open 10 reference lessons →</Link>
       </section>
 

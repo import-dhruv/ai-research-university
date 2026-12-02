@@ -86,13 +86,33 @@ check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) &&
 // Reference lessons and quality audit
 await page.goto(`${base}/reference`, { waitUntil: "networkidle0" });
 const refText = await page.evaluate(() => document.body.innerText);
-check("reference lessons render", /Ten lessons that teach the subject itself/.test(refText) && refText.includes("LLM-as-a-Judge"), "");
+check("reference lessons render", /Thirteen lessons that teach their own subject/.test(refText) && refText.includes("LLM-as-a-Judge") && refText.includes("Rank–nullity theorem") && refText.includes("Quantifiers"), "");
 await page.goto(`${base}/reference/llm-as-a-judge`, { waitUntil: "networkidle0" });
 const refDetail = await page.evaluate(() => document.body.innerText);
 check("reference lesson is topic specific", /Position-swap debiasing/i.test(refDetail) && /swap agreement/i.test(refDetail), "");
 await page.goto(`${base}/quality`, { waitUntil: "networkidle0" });
 const qualityText = await page.evaluate(() => document.body.innerText);
-check("quality audit reports honest scores", /Measured quality, not page counts/.test(qualityText) && /needs review/i.test(qualityText), "");
+check("quality audit separates authorship from score", /What is hand-authored/.test(qualityText) && /generated templates/i.test(qualityText) && /not measure correctness/i.test(qualityText), "");
+
+// Hand-authored concept correctness and rendering
+await page.goto(`${base}/concept/linear-algebra--rank-nullity-theorem`, { waitUntil: "networkidle0" });
+const rankNullityText = await page.evaluate(() => document.body.innerText);
+const rankNullityErrors = await page.$$eval(".katex-error", (els) => els.length);
+check("rank-nullity teaches the actual theorem", rankNullityText.includes("basis of the kernel") && rankNullityText.includes("dim") && rankNullityText.includes("nullity"), "");
+check("rank-nullity formulas render without KaTeX errors", rankNullityErrors === 0, `${rankNullityErrors} errors`);
+await page.goto(`${base}/concept/transformer-architecture`, { waitUntil: "networkidle0" });
+const transformerText = await page.evaluate(() => document.body.innerText);
+const transformerErrors = await page.$$eval(".katex-error", (els) => els.length);
+check("transformer page teaches the block", /multi-head self-attention/i.test(transformerText) && /causal mask/i.test(transformerText) && /LayerNorm/i.test(transformerText), "");
+check("transformer formulas render without KaTeX errors", transformerErrors === 0, `${transformerErrors} errors`);
+await page.goto(`${base}/concept/mathematics--quantifiers`, { waitUntil: "networkidle0" });
+const quantifierText = await page.evaluate(() => document.body.innerText);
+check("quantifiers page teaches quantifier order", /there exists a raven that is not black/i.test(quantifierText) && /quantifier order/i.test(quantifierText), "");
+await page.goto(`${base}/concept/gradient-descent`, { waitUntil: "networkidle0" });
+const gdText = await page.evaluate(() => document.body.innerText);
+const gdErrors = await page.$$eval(".katex-error", (els) => els.length);
+check("gradient descent corrected worked example", gdText.includes("550") && gdText.includes("916") && gdText.includes("56"), "");
+check("gradient descent formulas render without KaTeX errors", gdErrors === 0, `${gdErrors} errors`);
 
 // Derivation laboratory
 await page.goto(`${base}/derivations`, { waitUntil: "networkidle0" });
@@ -108,7 +128,7 @@ const atlasCounts = await page.evaluate(() => ({
   concepts: document.querySelectorAll('[data-atlas-item="concept"]').length,
   papers: document.querySelectorAll('[data-atlas-item="paper"]').length,
 }));
-check("atlas renders every concept and paper", atlasCounts.concepts === 898 && atlasCounts.papers === 1987, JSON.stringify(atlasCounts));
+check("atlas renders every concept and paper", atlasCounts.concepts === 900 && atlasCounts.papers === 1987, JSON.stringify(atlasCounts));
 
 // Open source contribution section
 await page.goto(`${base}/opensource`, { waitUntil: "networkidle0" });
@@ -128,7 +148,7 @@ for (const track of ["rl", "interpretability", "evals"]) {
 // Practical laboratory scale
 await page.goto(`${base}/labs`, { waitUntil: "networkidle0" });
 const labsText = await page.evaluate(() => document.body.innerText);
-check("labs library exceeds 1000", /1022 hands-on labs/.test(labsText) && labsText.includes("Show interactive visualizers"), "");
+check("labs library exceeds 1000", /1024 hands-on labs/.test(labsText) && labsText.includes("Show interactive visualizers"), "");
 
 // Expanded reading library
 await page.goto(`${base}/reading`, { waitUntil: "networkidle0" });

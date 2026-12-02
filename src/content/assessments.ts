@@ -122,10 +122,10 @@ For $0<\\eta\\le 1/L$ the coefficient is at least $\\eta/2$, so $\\lVert g_t\\rV
 
 ## Telescope
 
-Summing over $t=0,\\dots,T-1$ and using $f(\\theta_T)\\ge f^\\*$,
+Summing over $t=0,\\dots,T-1$ and using $f(\\theta_T)\\ge f^{\\star}$,
 
 $$
-\\sum_{t=0}^{T-1}\\lVert g_t\\rVert^2\\le \\frac{2\\bigl(f(\\theta_0)-f(\\theta_T)\\bigr)}{\\eta}\\le \\frac{2\\bigl(f(\\theta_0)-f^\\*\\bigr)}{\\eta}\\le 2L\\bigl(f(\\theta_0)-f^\\*\\bigr).
+\\sum_{t=0}^{T-1}\\lVert g_t\\rVert^2\\le \\frac{2\\bigl(f(\\theta_0)-f(\\theta_T)\\bigr)}{\\eta}\\le \\frac{2\\bigl(f(\\theta_0)-f^{\\star}\\bigr)}{\\eta}\\le 2L\\bigl(f(\\theta_0)-f^{\\star}\\bigr).
 $$
 
 Dividing by $T$ bounds the average, hence the minimum, by the square root of the right-hand side.`,
@@ -2467,4 +2467,89 @@ The common claim that 50 steps is sufficient is falsified if FID at 50 steps is 
       r: ["Clear research question", "Crossed factors and sample size", "Falsification and Pareto reporting"],
     },
   ]),
+  assessment("linear-algebra--rank-nullity-theorem", [
+    {
+      t: "proof", d: "foundational", pts: 30,
+      p: "State the rank-nullity theorem for a linear map T: V -> W with V finite-dimensional. Prove it by extending a basis of ker T to a basis of V.",
+      s: `## Statement
+$\\dim V=\\dim\\ker T+\\dim\\operatorname{im}T$.
+
+## Proof
+Let $k=\\dim\\ker T$ with basis $v_1,\\dots,v_k$. Extend to a basis $v_1,\\dots,v_k,u_1,\\dots,u_{n-k}$ of $V$. For any $v=\\sum a_i v_i+\\sum b_j u_j$, linearity and $T(v_i)=0$ give $T(v)=\\sum b_j T(u_j)$, so the $T(u_j)$ span $\\operatorname{im}T$. If $\\sum c_j T(u_j)=0$, then $\\sum c_j u_j\\in\\ker T$, so it is a combination of the $v_i$; independence of the full basis forces every $c_j=0$. Hence the $T(u_j)$ form a basis of the image, and $\\dim\\operatorname{im}T=n-k$.`,
+      r: ["Correct statement", "Kernel basis extended to V", "Spanning and independence both proved", "Dimension count concluded"],
+    },
+    {
+      t: "numerical", d: "foundational", pts: 25,
+      p: "For A = [[1,2,3],[2,4,6]], compute rank(A), nullity(A), and a basis of ker(A). Verify rank + nullity = 3.",
+      s: `The second row is twice the first, so $\\operatorname{rank}A=1$. The domain has 3 columns, so nullity $=3-1=2$. The kernel is the solution set of $x_1+2x_2+3x_3=0$, spanned by $(-2,1,0)^\\top$ and $(-3,0,1)^\\top$. Check: $1+2=3$.`,
+      r: ["Rank 1", "Nullity 2", "Two independent kernel vectors", "Identity verified"],
+    },
+    {
+      t: "conceptual", d: "intermediate", pts: 20,
+      p: "Why does rank-nullity use the number of columns rather than the number of rows for an m x n matrix? Give a 2 x 3 example where the two would differ.",
+      s: `The theorem counts the dimension of the domain, which is the number of columns $n$. For $A=\\begin{pmatrix}1&0&0\\\\0&0&0\\end{pmatrix}$, rank is 1 and nullity is 2, so rank + nullity = 3 (columns). The number of rows is 2, so using rows would give the wrong identity.`,
+      r: ["Identifies domain with columns", "Correct example", "Explains the mismatch"],
+    },
+    {
+      t: "code", d: "intermediate", pts: 25,
+      p: "Write a function that computes numerical rank and nullity from the singular values of A, and a function that returns a basis of the nullspace. State one numerical pitfall.",
+      s: `Compute the SVD $A=U\\Sigma V^\\top$. Count singular values above a tolerance as the rank $r$; nullity is $n-r$. The last $n-r$ columns of $V$ span the kernel. Pitfall: the tolerance must scale with the largest singular value; a fixed absolute threshold misclassifies nearly rank-deficient matrices.`,
+      r: ["Uses singular values", "Nullity = n - rank", "Nullspace from right singular vectors", "Names a tolerance pitfall"],
+    },
+  ]),
+
+  assessment("transformer-architecture", [
+    {
+      t: "derivation", d: "intermediate", pts: 30,
+      p: "Write the equations for one pre-norm Transformer block: multi-head self-attention, residual connections, LayerNorm and the position-wise FFN. Give the shape of every learned matrix.",
+      s: `With $X\\in\\mathbb{R}^{n\\times d}$, per head $Q_i=XW_{Q_i}$, $K_i=XW_{K_i}$, $V_i=XW_{V_i}$ for $W\\in\\mathbb{R}^{d\\times d_k}$. Then $\\operatorname{head}_i=\\operatorname{softmax}(Q_iK_i^\\top/\\sqrt{d_k}+M)V_i$, and $\\operatorname{MHA}(X)=\\operatorname{Concat}(\\operatorname{head}_1,\\dots,\\operatorname{head}_h)W_O$ with $W_O\\in\\mathbb{R}^{d\\times d}$. The pre-norm block is $X'=X+\\operatorname{MHA}(\\operatorname{LN}_1(X))$ and $X''=X'+\\operatorname{FFN}(\\operatorname{LN}_2(X'))$, with $\\operatorname{FFN}(Z)=\\sigma(ZW_1+b_1)W_2+b_2$, $W_1\\in\\mathbb{R}^{d\\times d_{ff}}$, $W_2\\in\\mathbb{R}^{d_{ff}\\times d}$.`,
+      r: ["Correct Q,K,V shapes", "Scaling and softmax", "Multi-head concatenation and W_O", "Residual and pre-norm placement", "FFN shapes"],
+    },
+    {
+      t: "numerical", d: "intermediate", pts: 25,
+      p: "Let X = I_2, W_Q = W_K = W_V = I_2, one head, and apply a causal mask. Compute the attention output for both tokens. Use d_k = 2.",
+      s: `$QK^\\top=X X^\\top=I_2$, scaled by $1/\\sqrt2$ gives scores $\\operatorname{diag}(0.707,0.707)$. With the causal mask, row 1 attends only to token 1, so $y_1=(1,0)$. Row 2 has logits $(0,0.707)$, so weights $(0.330,0.670)$ and $y_2=(0.330,0.670)$.`,
+      r: ["Correct scaled scores", "Causal row 1 unchanged", "Softmax weights for row 2", "Correct convex combination"],
+    },
+    {
+      t: "proof", d: "advanced", pts: 25,
+      p: "Prove that unmasked single-head attention is permutation-equivariant, and explain why positional information is therefore necessary.",
+      s: `For a permutation matrix $P$, $Q'=PXW_Q=PQ$, and similarly $K'=PK$, $V'=PV$. Then $Q'K'^\\top=P(QK^\\top)P^\\top$, and softmax commutes with the permutation, so the attention matrix becomes $PAP^\\top$. Thus $f(PX)=PAP^\\top PV=PAP^\\top P V=PAV=Pf(X)$. The output is only permuted, so the operator cannot distinguish token orders; positional encodings must break the symmetry.`,
+      r: ["Correct substitution", "Permutation through softmax", "Final equivariance identity", "Explains the need for positions"],
+    },
+    {
+      t: "conceptual", d: "advanced", pts: 20,
+      p: "Give the time and memory complexity of standard attention and explain how FlashAttention changes the constants without changing the result.",
+      s: `Standard attention computes an $n\\times n$ score matrix: $O(n^2d)$ time and $O(n^2)$ memory per head. FlashAttention tiles the computation, keeps running maxima and denominators in SRAM, and never materializes the full matrix in HBM. The arithmetic is the same exact softmax, so the output is unchanged up to floating-point order; the HBM traffic drops from $O(n^2)$ to $O(n^2d^2/M)$.`,
+      r: ["O(n^2 d) time", "O(n^2) memory", "Tiling and online softmax", "Exactness preserved"],
+    },
+  ]),
+
+  assessment("mathematics--quantifiers", [
+    {
+      t: "conceptual", d: "foundational", pts: 25,
+      p: "Negate the statement: for every epsilon > 0 there exists delta > 0 such that for all x, |x-a| < delta implies |f(x)-L| < epsilon. Apply the quantifier negation rules step by step.",
+      s: `The negation is: there exists $\\varepsilon>0$ such that for every $\\delta>0$ there exists $x$ with $|x-a|<\\delta$ and $|f(x)-L|\\ge\\varepsilon$. Each $\\neg\\forall$ becomes $\\exists\\neg$, each $\\neg\\exists$ becomes $\\forall\\neg$, and the implication is negated as $P\\land\\neg Q$.`,
+      r: ["Correct quantifier flips", "Implication negated correctly", "No illegal quantifier swap"],
+    },
+    {
+      t: "numerical", d: "foundational", pts: 25,
+      p: "On S = {1,2,3}, decide the truth of (a) forall x exists y (x<y) and (b) exists y forall x (x<y). Justify with witnesses or counterexamples.",
+      s: `(a) False: for $x=3$ there is no $y\\in S$ with $3<y$. (b) False: no single $y\\le3$ is greater than every $x\\in S$ (in particular, not greater than 3). On $\\mathbb{N}$ or $\\mathbb{R}$, (a) is true by taking $y=x+1$, while (b) remains false.`,
+      r: ["(a) false with x=3", "(b) false with no universal y", "Domain dependence noted"],
+    },
+    {
+      t: "proof", d: "intermediate", pts: 25,
+      p: "Prove that exists y forall x P(x,y) implies forall x exists y P(x,y), and give a counterexample to the converse.",
+      s: `Assume $y_0$ satisfies $P(x,y_0)$ for every $x$. Given any $x$, choose $y=y_0$; then $P(x,y)$ holds, so $\\forall x\\exists y\\,P(x,y)$. Converse counterexample: over $\\mathbb{R}$, $P(x,y)$ means $x<y$. For every $x$, $y=x+1$ works, but no single real $y$ is greater than every real $x$.`,
+      r: ["Correct implication proof", "Witness may depend on x in converse", "Valid counterexample"],
+    },
+    {
+      t: "code", d: "intermediate", pts: 25,
+      p: "Implement finite-domain forall and exists with Python's all/any. Use them to verify one quantifier negation rule on a small set, and explain why this is not a proof for infinite domains.",
+      s: `\`forall(S,P) = all(P(x) for x in S)\` and \`exists(S,P) = any(P(x) for x in S)\`. On a finite set, test \`not forall(S,P) == exists(S, lambda x: not P(x))\`. This checks the rule by exhaustion, but for an infinite domain the loop never terminates; a proof must argue about an arbitrary element.`,
+      r: ["all/any implementation", "Negation check on finite set", "Explains finite vs infinite"],
+    },
+  ]),
+
 ];

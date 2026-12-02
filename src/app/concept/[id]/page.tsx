@@ -30,17 +30,23 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
       ]} />
       <PageHeader eyebrow={`${c.field} · ${c.subfield} · ${c.module}`} title={c.title} description={<Markdown>{c.summary}</Markdown>}
         aside={<div className="flex flex-wrap items-center justify-end gap-2">
-          <span className={`chip ${c.status === "deep" ? "border-accent/40 text-accent" : "border-warn/40 text-warn"}`}>{c.status === "deep" ? `deep · ${filled}/39 sections` : "outlined · content pipeline pending"}</span>
+          <span className={`chip ${c.status === "deep" ? "border-accent/40 text-accent" : "border-warn/40 text-warn"}`}>{c.status === "deep" ? `${filled} authored sections` : "outlined · content pipeline pending"}</span>
           <span className="chip">{c.difficulty}</span><span className="chip">{c.estMinutes} min</span>
-          <span className={`chip ${quality.verdict === "reference" ? "border-accent/40 text-accent" : quality.verdict === "draft" ? "border-warn/40 text-warn" : "border-danger/40 text-danger"}`}>quality {quality.score}/100 · {quality.verdict}</span>
+          <span className={`chip ${quality.verdict === "hand_authored" ? "border-accent/40 text-accent" : quality.verdict === "outlined" ? "border-danger/40 text-danger" : "border-warn/40 text-warn"}`}>
+            {quality.verdict === "hand_authored" ? `hand-authored · structural ${quality.score}/100` : quality.verdict === "generated_template" ? "generated template · not reviewed" : "outlined"}
+          </span>
         </div>} />
 
       <div className="mb-6"><Bar value={(filled / 39) * 100} color={c.status === "deep" ? "#ffffff" : "#b8b8b8"} /></div>
 
-      {quality.verdict !== "reference" && <div className="card mb-5 border-warn/40 p-4 text-[12px] leading-6">
-        <b className="text-foreground">Quality warning:</b> this page is a generated draft, not a reviewed lesson. It scores {quality.score}/100 and still needs topic-specific rewriting, derivation and code verification.
+      {c.canonicalId && <div className="card mb-5 border-accent/40 p-4 text-[12px] leading-6">
+        <b className="text-foreground">Duplicate entry.</b> This page covers the same concept as <Link href={`/concept/${c.canonicalId}`} className="text-accent2 underline">{conceptById[c.canonicalId]?.title ?? c.canonicalId}</Link>. Use the canonical page; this alias remains for old links.
+      </div>}
+
+      {quality.verdict === "generated_template" && <div className="card mb-5 border-warn/40 p-4 text-[12px] leading-6">
+        <b className="text-foreground">Generated template — not a reviewed lesson.</b> This page shares boilerplate with other generated pages, so its prose may not be specific to {c.title}. The structural heuristic reports {quality.score}/100, but that number is not an accuracy score and should not be read as one.
         {quality.flags.length > 0 && <span className="block text-muted-foreground">{quality.flags.join(" · ")}</span>}
-        <Link href="/reference" className="mt-2 inline-block text-accent2">Study a reviewed reference lesson instead →</Link>
+        <Link href="/reference" className="mt-2 inline-block text-accent2">Study a hand-authored reference lesson instead →</Link>
       </div>}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_270px]">
@@ -65,7 +71,7 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
             <section className="card p-6">
               <h2 className="text-base font-semibold text-warn">This concept node is outlined, not yet authored</h2>
               <p className="mt-3 text-sm leading-6 text-muted">
-                The taxonomy, dependencies and task are real and usable. The 39-section learning page has not been written and reviewed, so it is not presented as if it were.
+                The taxonomy, dependencies and task are real and usable. The learning page has not been written and reviewed, so it is not presented as if it were.
                 You can still work through its position in the curriculum, the linked papers and the exercises below. To help promote it, use the Research Workspace to record a fundamental problem, assumptions, a derivation, code, and failure cases — then submit them through the content pipeline.
               </p>
               <div className="mt-5 grid gap-3 md:grid-cols-2">

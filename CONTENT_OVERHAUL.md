@@ -1,61 +1,49 @@
-# Content quality overhaul — progress report
+# Content quality overhaul — honest status
 
-Date: 2026-12-02. This is an honest, staged status report. The overhaul is **not complete**.
+Date: 2026-12-02. This is a staged status report, not a completion claim.
 
-## Stage 1 — Audit: done
+## Current measured state
 
-`src/lib/quality.ts` screens every concept for:
-- topic specificity and generic filler markers,
-- derivation depth,
-- implementation relevance (flags unrelated NumPy sums),
-- source coverage,
-- prerequisite coverage.
-
-The live report is at `/quality`. Current results:
-
-| Metric | Result |
+| Metric | Value |
 |---|---|
-| Concepts screened | 898 |
-| Average heuristic score | 51/100 |
-| `needs_review` | 593 |
-| `draft` | 304 |
-| `reference` (passes all gates) | 1 |
-| Most common flag | incomplete prerequisites (882) |
-| Second most common flag | implementation not clearly about the concept (593) |
+| Concept nodes | 900 |
+| Hand-authored lessons | 19 |
+| Generated template pages | 879 |
+| Outlined stubs | 2 |
+| Average structural score (hand-authored only) | 77/100 |
+| Reference lessons | 13 (9 hand-authored concepts + 4 full studies) |
+| Prerequisite cycles | 0 |
+| Missing prerequisite targets | 0 |
+| Papers / projects / labs / tasks | 1,987 / 853 / 1,024 / 16,216 |
 
-**Conclusion:** the earlier claim that all 898 pages were complete was misleading. Generated pages are now shown with a quality badge and an explicit "generated draft — not a reviewed lesson" warning.
+The structural score is a lexical and formatting heuristic. It does **not** measure scientific accuracy, mathematical correctness, clarity or experimental validity. Those require human review. The `/quality` page lists the measured and unmeasured dimensions separately.
 
-## Stage 2 — Quality standard: done
+## What changed in response to the critique
 
-`QUALITY_DIMENSIONS` in `src/lib/quality.ts` defines the 14 scoring dimensions. Publication threshold is 85/100 with no blocking defect. `npm run quality-gate` runs in CI.
+1. **Template pages are no longer presented as complete.** The false "898 full pages" claim was removed. Every generated page carries a template warning and a link to a hand-authored lesson.
+2. **Three cited template pages were rewritten by hand:** Rank–nullity theorem, Transformer Architecture and Quantifiers. They now state their own subject, prove it, and implement it. The rank–nullity page no longer states a constrained-optimization problem; the Transformer page no longer uses the autoregressive factorization as its definition.
+3. **Gradient Descent errors were corrected:** $f_0=550$; step counts 916/180/88; proof constant $2/\eta$; 7B fp32 weights+gradients = 56 GB; SGD memory statement made consistent; the $2/(L+\mu)$ optimal step and the optimal-step convergence caveat added; the doubtful Courant–Friedrichs–Lewy attribution removed.
+4. **Presentation defects fixed:** invalid `\*` KaTeX, the `\text{activations}` tab corruption, 噪声, "a invariant", "normals equations", and slug-derived titles such as SGD/GANs/DDIM/TRPO/GAE/Padé/Jensen's.
+5. **Metrics are no longer contradictory:** the Coverage Audit says "presence, not correctness"; the reference index says "hand-authored", not "reviewed"; the quality page distinguishes authorship from score; duplicate concepts link to a canonical page.
+6. **Prerequisite graph now has cycle detection and missing-target reporting.** Current graph: 0 cycles, 0 missing targets.
+7. **Validation policy matches the teaching policy:** generated pages must fill all 39 sections; hand-authored pages must include the core teaching sections and may omit inapplicable ones (GPU memory, benchmarks).
 
-## Stage 3 — Reference lessons: partially done
+## What is still not done
 
-Ten reference lessons are published at `/reference`:
-- six hand-reviewed concepts: gradient descent, SVD/PCA, Bayes, backpropagation, self-attention, PPO;
-- four new topic-specific studies: LLM-as-a-Judge, Agent Evaluation, Mechanistic Interpretability, FlashAttention.
-
-Each new study has its own structure — not the 39-section template — with intuition, terminology, real derivation, executable code, a controlled experiment, failure analysis and a mastery challenge.
-
-## Stage 4 — Validation: done for reference lessons
-
-Reference code examples are small, self-contained and asserted. Paper references were checked against the live library and broken IDs replaced.
-
-## Stages 5–10 — not done
-
-- 882 generated concept pages still need topic-specific rewriting.
-- Assessments cover only 16 concepts.
-- The prerequisite graph is still partly inferred; 511 concepts lack declared dependencies.
-- Many paper URLs remain intentionally empty rather than guessed.
-- Projects and labs need compute budgets, environment setup and troubleshooting.
-- Human review of scientific claims has not been performed at scale.
+- 879 generated pages still need topic-specific rewriting. They are labelled, not fixed.
+- Assessments cover only a minority of concepts; most generated pages cannot meet an 80% mastery gate.
+- The prerequisite graph is acyclic but not pedagogically curated for every domain.
+- Paper URLs that could not be verified remain empty rather than guessed.
+- Projects and labs still need compute budgets, environment setup and troubleshooting at scale.
+- No external peer review of the hand-authored lessons has been performed.
+- The `estMinutes` values are approximate and, for research-level lessons, likely still optimistic.
 
 ## Priorities
 
-P0: rewrite the 593 `needs_review` concepts, starting with evaluation, interpretability and GPU topics.
-P0: add real assessments for every concept.
-P1: curate prerequisite chains; detect cycles.
-P1: upgrade projects with CPU/small-GPU/Colab configurations.
+P0: rewrite generated pages in evaluation, interpretability and GPU topics; add assessments.
+P0: verify every numerical claim in the 19 hand-authored lessons against a runnable check.
+P1: curate prerequisite chains domain by domain and add a "core 100" path.
+P1: give each project CPU / small-GPU / Colab configurations.
 P2: expand interactive experiments and research notebooks.
 
-Never report completion without evidence. This file must be updated as stages finish.
+Never report completion without evidence. Update this file as stages finish.

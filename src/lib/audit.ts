@@ -1,4 +1,5 @@
 import type { Concept, Project, Paper, Assessment, Task, Lab } from "@/lib/types";
+import { HAND_AUTHORED_IDS } from "@/lib/quality";
 
 export interface AuditIssue {
   id: string;
@@ -53,11 +54,14 @@ export function runAudit(data: {
   const linkedFromTasks = new Set(tasks.flatMap((t) => t.relatedConcepts));
 
   for (const c of concepts) {
+    // Critical means "a page presented as a hand-authored lesson is missing
+    // something essential". Generated templates are already labelled gaps.
+    const presentedAsLesson = HAND_AUTHORED_IDS.has(c.id);
     if (!c.sections.implementation_scratch) {
-      issues.push({ id: `impl-${c.id}`, severity: c.status === "deep" ? "critical" : "warning", category: "Missing implementation", message: `No from-scratch implementation for ${c.title}`, target: c.id, href: `/concept/${c.id}` });
+      issues.push({ id: `impl-${c.id}`, severity: presentedAsLesson ? "critical" : "warning", category: "Missing implementation", message: `No from-scratch implementation for ${c.title}`, target: c.id, href: `/concept/${c.id}` });
     }
     if (!assessed.has(c.id)) {
-      issues.push({ id: `assess-${c.id}`, severity: c.status === "deep" ? "critical" : "warning", category: "Missing assessment", message: `No mastery assessment for ${c.title}`, target: c.id, href: `/concept/${c.id}` });
+      issues.push({ id: `assess-${c.id}`, severity: presentedAsLesson ? "critical" : "warning", category: "Missing assessment", message: `No mastery assessment for ${c.title}`, target: c.id, href: `/concept/${c.id}` });
     }
     if (!c.prerequisites.length) {
       issues.push({ id: `prereq-${c.id}`, severity: "info", category: "Missing prerequisites", message: `No prerequisite links declared for ${c.title}`, target: c.id, href: `/concept/${c.id}` });

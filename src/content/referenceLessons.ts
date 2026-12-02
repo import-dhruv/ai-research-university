@@ -20,7 +20,8 @@ export interface ReferenceLesson {
 
 /** Six of the ten reference lessons are the hand-reviewed concepts already in the platform. */
 export const REFERENCE_CONCEPT_SLUGS = [
-  "gradient-descent", "svd-pca", "bayes-theorem", "backpropagation", "self-attention", "ppo",
+  "mathematics--quantifiers", "linear-algebra--rank-nullity-theorem", "gradient-descent", "svd-pca", "bayes-theorem",
+  "backpropagation", "self-attention", "transformer-architecture", "ppo",
 ];
 
 export const referenceLessons: ReferenceLesson[] = [

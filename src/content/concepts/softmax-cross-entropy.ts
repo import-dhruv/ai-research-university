@@ -52,11 +52,11 @@ The subtle difficulties are numerical, not conceptual: $\\exp(z)$ overflows for 
 
 **Fact 2 (likelihood).** If the model says class $k$ with probability $p_k$, the probability of observing the data is $\\prod_n p_{y_n}$. Minimising $-\\log$ of that product is minimising $\\sum_n L_n$ with $L_n=-\\log p_{y_n}$.
 
-**Fact 3 (information theory).** For true distribution $p^\\*$ and model $q$,
+**Fact 3 (information theory).** For true distribution $p^{\\star}$ and model $q$,
 $$
-H(p^\\*,q)=\\underbrace{-\\sum_i p^\\*_i\\log p^\\*_i}_{H(p^\\*)}+\\underbrace{\\sum_i p^\\*_i\\log\\frac{p^\\*_i}{q_i}}_{D_{\\mathrm{KL}}(p^\\*\\Vert q)} .
+H(p^{\\star},q)=\\underbrace{-\\sum_i p^{\\star}_i\\log p^{\\star}_i}_{H(p^{\\star})}+\\underbrace{\\sum_i p^{\\star}_i\\log\\frac{p^{\\star}_i}{q_i}}_{D_{\\mathrm{KL}}(p^{\\star}\\Vert q)} .
 $$
-Since $H(p^\\*)$ is constant, minimising cross-entropy is exactly minimising KL divergence to the truth; the minimum is zero iff $q=p^\\*$.`,
+Since $H(p^{\\star})$ is constant, minimising cross-entropy is exactly minimising KL divergence to the truth; the minimum is zero iff $q=p^{\\star}$.`,
 
     prerequisites: `Required: (a) logarithms and exponent rules; (b) probability distributions and expectations; (c) maximum-likelihood estimation; (d) entropy and KL divergence at the level of the identity above; (e) the chain rule and softmax Jacobian from backpropagation; (f) basic numerical floating-point limits. See the linked concepts for each.`,
 
@@ -116,11 +116,11 @@ Therefore $\\partial L/\\partial z_i=p_i-\\delta_{ik}$, i.e. $p-y$.
 
 **Step 6 — backprop to the preceding layer.** For $Z=HW+b$, the chain rule gives $\\nabla_W L=H^\\top(P-Y)$, so the effective error signal entering the network is exactly $P-Y$.`,
 
-    proofs: `**Lemma 1 (cross-entropy decomposition).** $H(p^\\*,q)=H(p^\\*)+D_{\\mathrm{KL}}(p^\\*\\Vert q)$.
-*Proof.* $-\\sum_i p_i^\\*\\log q_i=-\\sum_i p_i^\\*\\log p_i^\\*+\\sum_i p_i^\\*\\log(p_i^\\*/q_i)$. $\\square$
+    proofs: `**Lemma 1 (cross-entropy decomposition).** $H(p^{\\star},q)=H(p^{\\star})+D_{\\mathrm{KL}}(p^{\\star}\\Vert q)$.
+*Proof.* $-\\sum_i p_i^{\\star}\\log q_i=-\\sum_i p_i^{\\star}\\log p_i^{\\star}+\\sum_i p_i^{\\star}\\log(p_i^{\\star}/q_i)$. $\\square$
 
-**Lemma 2 (propriety / Gibbs inequality).** For any model $q$, $\\mathbb{E}_{i\\sim p^\\*}[-\\log q_i]\\ge H(p^\\*)$ with equality iff $q=p^\\*$.
-*Proof.* The expectation equals $H(p^\\*)+D_{\\mathrm{KL}}(p^\\*\\Vert q)$, and $D_{\\mathrm{KL}}\\ge0$ with equality iff the distributions coincide (by Jensen's inequality applied to $-\\log$, since $\\sum_i p_i^\\*(q_i/p_i^\\*)=1$). $\\square$ Hence reporting the true distribution is the unique optimal strategy — this is what "proper scoring rule" means.
+**Lemma 2 (propriety / Gibbs inequality).** For any model $q$, $\\mathbb{E}_{i\\sim p^{\\star}}[-\\log q_i]\\ge H(p^{\\star})$ with equality iff $q=p^{\\star}$.
+*Proof.* The expectation equals $H(p^{\\star})+D_{\\mathrm{KL}}(p^{\\star}\\Vert q)$, and $D_{\\mathrm{KL}}\\ge0$ with equality iff the distributions coincide (by Jensen's inequality applied to $-\\log$, since $\\sum_i p_i^{\\star}(q_i/p_i^{\\star})=1$). $\\square$ Hence reporting the true distribution is the unique optimal strategy — this is what "proper scoring rule" means.
 
 **Lemma 3 (gradient identity).** For $p=\\mathrm{softmax}(z)$ and $L=-\\sum_i y_i\\log p_i$ with $\\sum_i y_i=1$, $\\nabla_z L=p-y$.
 *Proof.* As in Step 3; it uses only $\\partial p_i/\\partial z_j=p_i(\\delta_{ij}-p_j)$ and $\\sum_i y_i=1$. $\\square$
