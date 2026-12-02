@@ -40,6 +40,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Research notebook (Markdown + LaTeX), experiment tracker, idea DB, paper workspace, portfolio | implemented, persisted | `/workspace` |
 | Interactive visualizers (descent, attention, backprop, Q-learning, distributions, GPU memory) | implemented | `/labs`, embedded in concepts |
 | Coverage audit with missing implementation/assessment detection | implemented, live | `/audit`, `scripts/audit_content.py` |
+| Content quality audit with 14-dimension scoring and honest review flags | implemented | `/quality`, `CONTENT_OVERHAUL.md` |
 | Global search | implemented | `/search` |
 | Mobile responsive layout, shadcn design tokens and themed primitives | implemented | global shell, `components/ui/shadcn.tsx` |
 | 1,022 hands-on labs with search, level filters and pagination | implemented | `/labs` |

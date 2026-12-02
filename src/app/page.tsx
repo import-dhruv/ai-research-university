@@ -44,6 +44,21 @@ export default function Dashboard() {
         <Stat label="Tasks mastered" value={done} hint={`of ${tasks.length.toLocaleString()} · ${practicalTasks.length.toLocaleString()} practical`} />
       </div>
 
+      <section className="card mt-6 p-5">
+        <div className="label mb-2">The research learning loop</div>
+        <h2 className="text-base font-semibold text-foreground">What you will actually be able to do</h2>
+        <div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {["Understand", "Derive", "Visualize", "Implement", "Experiment", "Break", "Reproduce", "Extend", "Demonstrate"].map((s, i) => (
+            <div key={s} className="rounded-md border border-border bg-secondary/40 p-3">
+              <div className="font-mono text-[10px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</div>
+              <div className="mt-1 text-[12px] font-medium text-foreground">{s}</div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 max-w-3xl text-[12px] leading-6 text-muted-foreground">Start with a reviewed reference lesson — a topic actually taught, derived and implemented — before exploring the broader generated curriculum, which is labelled with quality scores and review status.</p>
+        <Link href="/reference" className="btn mt-4">Open 10 reference lessons →</Link>
+      </section>
+
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
         <section className="card p-5">
           <div className="flex items-center justify-between">

@@ -15,6 +15,7 @@ const NAV: { group: string; items: { label: string; href: string; icon: React.El
   { group: "Overview", items: [
     { label: "Dashboard", href: "/", icon: LayoutDashboard },
     { label: "University", href: "/university", icon: University },
+    { label: "Reference Lessons", href: "/reference", icon: BookOpen },
   ]},
   { group: "Curriculum", items: [
     { label: "Mathematics", href: "/domain/mathematics", icon: Sigma },
@@ -42,6 +43,7 @@ const NAV: { group: string; items: { label: string; href: string; icon: React.El
     { label: "Research Workspace", href: "/workspace", icon: FlaskConical },
     { label: "Knowledge Graph", href: "/graph", icon: Network },
     { label: "Coverage Audit", href: "/audit", icon: TriangleAlert },
+    { label: "Content Quality", href: "/quality", icon: ClipboardCheck },
   ]},
   { group: "Personal", items: [
     { label: "Research Heroes", href: "/biographies", icon: Heart },

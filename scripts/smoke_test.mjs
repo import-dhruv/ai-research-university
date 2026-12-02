@@ -83,6 +83,17 @@ await new Promise((r) => setTimeout(r, 400));
 const graphDomain = await page.evaluate(() => document.body.innerText);
 check("graph drills into a domain", /concepts · \d+ edges/.test(graphDomain) && graphDomain.includes("All domains"), "");
 
+// Reference lessons and quality audit
+await page.goto(`${base}/reference`, { waitUntil: "networkidle0" });
+const refText = await page.evaluate(() => document.body.innerText);
+check("reference lessons render", /Ten lessons that teach the subject itself/.test(refText) && refText.includes("LLM-as-a-Judge"), "");
+await page.goto(`${base}/reference/llm-as-a-judge`, { waitUntil: "networkidle0" });
+const refDetail = await page.evaluate(() => document.body.innerText);
+check("reference lesson is topic specific", /Position-swap debiasing/i.test(refDetail) && /swap agreement/i.test(refDetail), "");
+await page.goto(`${base}/quality`, { waitUntil: "networkidle0" });
+const qualityText = await page.evaluate(() => document.body.innerText);
+check("quality audit reports honest scores", /Measured quality, not page counts/.test(qualityText) && /needs review/i.test(qualityText), "");
+
 // Derivation laboratory
 await page.goto(`${base}/derivations`, { waitUntil: "networkidle0" });
 const derivationText = await page.evaluate(() => document.body.innerText);

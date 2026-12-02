@@ -126,6 +126,16 @@ export default function GraphPage() {
         </div>}
       </div>
 
+      <div className="card mb-5 p-5">
+        <div className="label mb-2">Curated learning pathways</div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div><div className="text-[13px] font-semibold text-foreground">Linear algebra → efficient adaptation</div>
+            <p className="mt-1 text-[11px] leading-5 text-muted-foreground">Matrix operations → eigenvalues → SVD → PCA → low-rank approximation → LoRA → model compression.</p></div>
+          <div><div className="text-[13px] font-semibold text-foreground">Probability → trustworthy evaluation</div>
+            <p className="mt-1 text-[11px] leading-5 text-muted-foreground">Random variables → conditional probability → estimation → hypothesis testing → experimental design → LLM evaluation → calibration and robustness.</p></div>
+        </div>
+      </div>
+
       <div className="grid gap-5 lg:grid-cols-[1fr_290px]">
         <div className="card overflow-hidden">
           <svg viewBox="0 0 800 600" className="w-full bg-white">

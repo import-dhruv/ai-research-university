@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CONCEPT_SECTIONS, SECTION_LABELS, type SectionKey } from "@/lib/types";
 import { concepts, conceptById, paperById, assessmentByConcept, domains, resolveConceptId } from "@/content";
+import { scoreConcept } from "@/lib/quality";
 import { Breadcrumbs, PageHeader, Bar } from "@/components/ui";
 import { Markdown } from "@/components/Markdown";
 import { ConceptControls } from "@/components/ConceptControls";
@@ -18,6 +19,7 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
   const d = domains.find((x) => x.id === c.domainId);
   const filled = CONCEPT_SECTIONS.filter((k) => c.sections[k]?.trim()).length;
   const hasAssessment = !!assessmentByConcept[c.id];
+  const quality = scoreConcept(c);
 
   return (
     <div>
@@ -30,9 +32,16 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
         aside={<div className="flex flex-wrap items-center justify-end gap-2">
           <span className={`chip ${c.status === "deep" ? "border-accent/40 text-accent" : "border-warn/40 text-warn"}`}>{c.status === "deep" ? `deep · ${filled}/39 sections` : "outlined · content pipeline pending"}</span>
           <span className="chip">{c.difficulty}</span><span className="chip">{c.estMinutes} min</span>
+          <span className={`chip ${quality.verdict === "reference" ? "border-accent/40 text-accent" : quality.verdict === "draft" ? "border-warn/40 text-warn" : "border-danger/40 text-danger"}`}>quality {quality.score}/100 · {quality.verdict}</span>
         </div>} />
 
       <div className="mb-6"><Bar value={(filled / 39) * 100} color={c.status === "deep" ? "#ffffff" : "#b8b8b8"} /></div>
+
+      {quality.verdict !== "reference" && <div className="card mb-5 border-warn/40 p-4 text-[12px] leading-6">
+        <b className="text-foreground">Quality warning:</b> this page is a generated draft, not a reviewed lesson. It scores {quality.score}/100 and still needs topic-specific rewriting, derivation and code verification.
+        {quality.flags.length > 0 && <span className="block text-muted-foreground">{quality.flags.join(" · ")}</span>}
+        <Link href="/reference" className="mt-2 inline-block text-accent2">Study a reviewed reference lesson instead →</Link>
+      </div>}
 
       <div className="grid gap-6 lg:grid-cols-[1fr_270px]">
         <div className="min-w-0 space-y-8">

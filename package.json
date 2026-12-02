@@ -14,7 +14,8 @@
     "verify-tasks": "esbuild scripts/task_integrity_check.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-task-check.cjs --alias:@=./src && node /tmp/airu-task-check.cjs",
     "verify-papers": "esbuild scripts/paper_check.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-paper-check.cjs --alias:@=./src && node /tmp/airu-paper-check.cjs",
     "verify-bios": "esbuild scripts/bio_check.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-bio-check.cjs --alias:@=./src && node /tmp/airu-bio-check.cjs",
-    "verify-derivations": "esbuild scripts/verify_derivations.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-deriv-check.cjs --alias:@=./src && node /tmp/airu-deriv-check.cjs"
+    "verify-derivations": "esbuild scripts/verify_derivations.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-deriv-check.cjs --alias:@=./src && node /tmp/airu-deriv-check.cjs",
+    "quality-gate": "esbuild scripts/quality_gate.ts --bundle --platform=node --format=cjs --outfile=/tmp/airu-quality.cjs --alias:@=./src && node /tmp/airu-quality.cjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",

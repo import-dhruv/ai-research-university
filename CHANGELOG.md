@@ -1,3 +1,10 @@
+## 2026-12-02 — content quality overhaul (stage 1–4)
+
+- Added a 14-dimension quality audit at `/quality`, a `quality-gate` CI check, and quality badges/warnings on every concept page. The audit reports an average score of 51/100 and 593 concepts needing review — the previous "all complete" signal is no longer presented as verified.
+- Published 10 reference lessons at `/reference`: six reviewed concepts plus four new topic-specific studies (LLM-as-a-Judge, Agent Evaluation, Mechanistic Interpretability, FlashAttention) with real derivations, code, experiments and failure analysis.
+- Reworked the homepage around the research learning loop and moved counters to a secondary role. Added curated prerequisite pathways to the knowledge graph.
+- Honest status report in `CONTENT_OVERHAUL.md`; stages 5–10 remain open.
+
 # Changelog
 
 All notable changes to the platform and its content are recorded here. Fast-moving fields (LLM inference, post-training, interpretability) are reviewed quarterly; older material is reviewed annually or when a primary source is superseded.
