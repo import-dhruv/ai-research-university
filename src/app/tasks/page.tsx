@@ -123,7 +123,7 @@ function TaskRow({ task, expanded, onToggle }: { task: Task; expanded: boolean; 
       </button>
       {expanded && (
         <div className="border-t border-line px-4 py-4 text-[12px] leading-6 text-slate-300">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div><div className="label mb-1">Instructions</div><p>{task.instructions}</p>
               <div className="label mb-1 mt-4">Learning outcomes</div><ul className="list-disc pl-5 text-muted">{task.outcomes.map((o, i) => <li key={i}>{o}</li>)}</ul></div>
             <div><div className="label mb-1">Deliverable</div><p>{task.deliverable}</p>

@@ -19,7 +19,7 @@ export default function ReadingPage() {
     <div>
       <PageHeader eyebrow="Reading library" title="Structured reading sequences"
         description="Work through one sequence at a time. Each paper produces a structured analysis in the Research Workspace, a reproduction task in Experiments, and a paper-reading milestone in My Tasks." />
-      <div className="grid gap-5 lg:grid-cols-[260px_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[260px_1fr]">
         <div className="card h-fit p-3">
           <div className="label px-2 py-2">Sequences</div>
           {sequences.map((s, i) => {

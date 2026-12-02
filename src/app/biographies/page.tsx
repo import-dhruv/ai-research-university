@@ -24,7 +24,7 @@ export default function BiographiesPage() {
         <span className="ml-auto font-mono text-[11px] text-muted">{list.length} biographies</span>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {list.map((b) => (
           <div key={b.id} className="card-hover flex flex-col p-5">
             <div className="flex items-start justify-between gap-2">

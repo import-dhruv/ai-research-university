@@ -62,13 +62,13 @@ export default function AtlasPage() {
 
       <div className="card mb-5 mt-6 flex flex-wrap items-center gap-2 p-4">
         <div className="flex gap-1">{(["both", "concepts", "papers"] as View[]).map((v) => <Button key={v} size="sm" variant={view === v ? "accent" : "outline"} onClick={() => setView(v)}>{v}</Button>)}</div>
-        <select className="input w-auto" value={domain} onChange={(e) => setDomain(e.target.value)}><option value="all">All domains</option>{domains.map((d) => <option key={d.id} value={d.id}>{d.short}</option>)}</select>
-        <select className="input w-auto" value={sequence} onChange={(e) => setSequence(e.target.value)}><option value="all">All sequences</option>{sequences.map((s) => <option key={s}>{s}</option>)}</select>
+        <select className="input max-w-full sm:w-auto" value={domain} onChange={(e) => setDomain(e.target.value)}><option value="all">All domains</option>{domains.map((d) => <option key={d.id} value={d.id}>{d.short}</option>)}</select>
+        <select className="input max-w-full sm:w-auto" value={sequence} onChange={(e) => setSequence(e.target.value)}><option value="all">All sequences</option>{sequences.map((s) => <option key={s}>{s}</option>)}</select>
         <input className="input max-w-xs" placeholder="Find a concept or paper…" value={q} onChange={(e) => setQ(e.target.value)} />
         <span className="ml-auto font-mono text-[11px] text-muted-foreground">{showConcepts ? visibleConcepts.length : 0} concepts · {showPapers ? visiblePapers.length : 0} papers shown</span>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_290px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_290px]">
         <div className="space-y-8">
           {showConcepts && <section>
             <h2 className="mb-3 text-sm font-semibold text-foreground">Concept atlas — {visibleConcepts.length} nodes</h2>

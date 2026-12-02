@@ -25,7 +25,7 @@ export default function AuditPage() {
 
       <section className="card mt-6 p-5">
         <h2 className="mb-4 text-sm font-semibold text-slate-100">Measured coverage</h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {[
             ["From-scratch section present (not verified)", report.coverage.conceptsWithImplementation / report.totals.concepts],
             ["Concepts with mastery assessment", report.coverage.conceptsWithAssessment / report.totals.concepts],

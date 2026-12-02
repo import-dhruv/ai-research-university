@@ -22,7 +22,7 @@ export default function SpecializationsPage() {
     <div>
       <PageHeader eyebrow="Expandable research tracks" title="Advanced research specializations"
         description="Each track has prerequisites, core literature, implementation milestones and open research problems. Tracks are data-driven and expandable without restructuring the platform." />
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {TRACKS.map(([title, id, milestones, problem]) => {
           const relatedPapers = papers.filter((p) => p.domains.includes(id) || milestones.some((m) => p.title.toLowerCase().includes(m.toLowerCase().slice(0, 8)))).slice(0, 4);
           const relatedConcepts = concepts.filter((c) => milestones.some((m) => c.title.toLowerCase().includes(m.toLowerCase().slice(0, 9)))).slice(0, 5);

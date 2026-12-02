@@ -248,6 +248,22 @@ await new Promise((r) => setTimeout(r, 250));
 const mobile = await page.evaluate(() => document.body.innerText);
 check("mobile navigation opens", mobile.includes("Coverage Audit"), "");
 
+// Mobile layout: no page may scroll sideways.
+await page.setViewport({ width: 375, height: 812, isMobile: true, hasTouch: true });
+for (const path of ["/", "/start", "/reference", "/quality", "/audit", "/atlas", "/graph", "/concept/gradient-descent", "/concept/transformer-architecture", "/reference/llm-as-a-judge", "/tasks", "/labs", "/progress"]) {
+  await page.goto(base + path, { waitUntil: "networkidle0" });
+  const widths = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, view: document.documentElement.clientWidth }));
+  check(`mobile layout fits: ${path}`, widths.scroll <= widths.view + 2, `${widths.scroll} > ${widths.view}`);
+}
+
+// Narrow phones (320px) are where long titles, selects and equations break.
+await page.setViewport({ width: 320, height: 800, isMobile: true, hasTouch: true });
+for (const path of ["/", "/atlas", "/concept/gradient-descent", "/start"]) {
+  await page.goto(base + path, { waitUntil: "networkidle0" });
+  const widths = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, view: document.documentElement.clientWidth }));
+  check(`narrow phone layout fits: ${path}`, widths.scroll <= widths.view + 2, `${widths.scroll} > ${widths.view}`);
+}
+
 check("no client-side runtime errors", errors.length === 0, errors.slice(0, 3).join(" | "));
 await browser.close();
 const failed = results.filter((r) => !r.ok).length;

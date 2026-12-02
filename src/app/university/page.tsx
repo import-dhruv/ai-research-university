@@ -18,7 +18,7 @@ export default function UniversityPage() {
       <PageHeader eyebrow="The university" title="A curriculum for independent AI research engineers"
         description="Twelve connected disciplines, a granular concept graph, a task sequencer, a research workspace and an honest coverage audit. Nothing here is marked complete without evidence." />
 
-      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {domains.map((d) => {
           const domainConcepts = concepts.filter((c) => c.domainId === d.id);
           return (
@@ -41,7 +41,7 @@ export default function UniversityPage() {
 
       <section className="mt-10">
         <div className="label mb-3">Operating principles</div>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-5">
           {PRINCIPLES.map(([t, d], i) => (
             <div key={t} className="card p-4">
               <div className="font-mono text-[10px] text-accent">0{i + 1}</div>

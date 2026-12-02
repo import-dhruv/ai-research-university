@@ -27,7 +27,7 @@ export default function LabPage() {
       <PageHeader eyebrow={`Level ${l.level} · ${l.domainId}`} title={l.title} description={l.objective}
         aside={<StateMenu taskId={`lab-${l.id}`} />} />
       {viz && <div className="mb-6"><Visualizer kind={viz} /></div>}
-      <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_320px]">
         <div className="space-y-5">
           <section className="card p-5"><h2 className="mb-3 text-sm font-semibold text-slate-100">Mathematical basis</h2><Markdown>{l.math}</Markdown></section>
           <section className="card p-5"><h2 className="mb-3 text-sm font-semibold text-slate-100">Instructions</h2>

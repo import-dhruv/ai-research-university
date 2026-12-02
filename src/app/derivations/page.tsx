@@ -39,7 +39,7 @@ export default function DerivationsPage() {
         <span className="ml-auto font-mono text-[11px] text-muted-foreground">{list.length} found</span>
       </div>
       <div className="mb-5"><Bar value={done / DERIVATIONS.length * 100} /></div>
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {list.slice(0, limit).map((d) => {
           const s = hydrated ? state.taskStates[`derivation-${d.id}`] : undefined;
           return <Link key={d.id} href={`/derivations/${d.id}`} className="card-hover p-4">

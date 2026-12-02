@@ -58,7 +58,7 @@ function Notebook({ state, upsert, remove }: Props) {
   const list = state.notes;
   const current = list.find((n) => n.id === sel) ?? list[0];
   const blank: Note = { id: uid("note"), title: "Untitled note", body: "## Hypothesis\n\n\n## Derivation\n\n$$ ... $$\n\n## Observation\n\n", tags: [], created: new Date().toISOString(), updated: new Date().toISOString() };
-  return <div className="grid gap-5 lg:grid-cols-[250px_1fr]">
+  return <div className="grid grid-cols-1 gap-5 lg:grid-cols-[250px_1fr]">
     <div className="card h-fit p-3">
       <button className="btn mb-3 w-full justify-center" onClick={() => { upsert("notes", blank); setSel(blank.id); }}><Plus size={14} /> New note</button>
       {list.map((n) => <button key={n.id} onClick={() => setSel(n.id)} className={`mb-1 block w-full rounded-lg px-2.5 py-2 text-left ${current?.id === n.id ? "bg-accent/10 text-accent" : "text-slate-400 hover:bg-panel2"}`}><div className="truncate text-[12px]">{n.title}</div><div className="font-mono text-[9px] text-muted">{new Date(n.updated).toLocaleDateString()}</div></button>)}
@@ -89,7 +89,7 @@ function Experiments({ state, upsert, remove }: Props) {
   const [sel, setSel] = useState<string | null>(null);
   const current = state.experiments.find((e) => e.id === sel) ?? state.experiments[0];
   const blank: Experiment = { id: uid("exp"), name: "Untitled experiment", hypothesis: "", config: "", dataset: "", hyperparameters: "", metrics: "", hardware: "", duration: "", results: "", checkpoint: "", reproducibility: "", status: "planned", created: new Date().toISOString() };
-  return <div className="grid gap-5 lg:grid-cols-[250px_1fr]">
+  return <div className="grid grid-cols-1 gap-5 lg:grid-cols-[250px_1fr]">
     <div className="card h-fit p-3"><button className="btn mb-3 w-full justify-center" onClick={() => { upsert("experiments", blank); setSel(blank.id); }}><Plus size={14} /> New experiment</button>
       {state.experiments.map((e) => <button key={e.id} onClick={() => setSel(e.id)} className={`mb-1 block w-full rounded-lg px-2.5 py-2 text-left ${current?.id === e.id ? "bg-accent/10 text-accent" : "text-slate-400 hover:bg-panel2"}`}><div className="truncate text-[12px]">{e.name}</div><div className="font-mono text-[9px] text-muted">{e.status}</div></button>)}
       {!state.experiments.length && <p className="p-2 text-[11px] text-muted">No experiments yet.</p>}
@@ -98,7 +98,7 @@ function Experiments({ state, upsert, remove }: Props) {
       <div className="flex flex-wrap gap-2"><input className="input flex-1" value={current.name} onChange={(e) => upsert("experiments", { ...current, name: e.target.value })} />
         <select className="input w-auto py-2 text-[12px]" value={current.status} onChange={(e) => upsert("experiments", { ...current, status: e.target.value as Experiment["status"] })}>{["planned", "running", "complete", "failed"].map((s) => <option key={s}>{s}</option>)}</select>
         <button className="btn-danger" onClick={() => remove("experiments", current.id)}><Trash2 size={14} /></button></div>
-      <div className="mt-4 grid gap-3 md:grid-cols-2">{EXP_FIELDS.map(([k, label, area]) => <label key={k} className="block text-[10px] font-semibold uppercase tracking-wider text-muted">{label}
+      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">{EXP_FIELDS.map(([k, label, area]) => <label key={k} className="block text-[10px] font-semibold uppercase tracking-wider text-muted">{label}
         {area ? <textarea className="input mt-1 min-h-[72px] font-mono text-[11px] normal-case tracking-normal" value={String(current[k])} onChange={(e) => upsert("experiments", { ...current, [k]: e.target.value })} />
           : <input className="input mt-1 text-[12px] normal-case tracking-normal" value={String(current[k])} onChange={(e) => upsert("experiments", { ...current, [k]: e.target.value })} />}
       </label>)}</div>
@@ -110,7 +110,7 @@ function PaperWorkspace({ state, upsert, remove }: Props) {
   const [sel, setSel] = useState<string | null>(null);
   const current = state.paperNotes.find((p) => p.id === sel);
   const queuePaper = (pid: string) => { const item: PaperNote = { id: uid("pn"), paperId: pid, status: "queued", summary: "", critique: "", related: "", citations: "", notes: "", updated: new Date().toISOString() }; upsert("paperNotes", item); setSel(item.id); };
-  return <div className="grid gap-5 lg:grid-cols-[270px_1fr]">
+  return <div className="grid grid-cols-1 gap-5 lg:grid-cols-[270px_1fr]">
     <div className="card h-fit p-3">
       <select className="input mb-3 text-[11px]" defaultValue="" onChange={(e) => { if (e.target.value) queuePaper(e.target.value); e.target.value = ""; }}><option value="">+ Queue a paper…</option>{papers.map((p) => <option key={p.id} value={p.id}>{p.title.slice(0, 52)}</option>)}</select>
       {state.paperNotes.map((p) => <button key={p.id} onClick={() => setSel(p.id)} className={`mb-1 block w-full rounded-lg px-2.5 py-2 text-left ${current?.id === p.id ? "bg-accent/10 text-accent" : "text-slate-400 hover:bg-panel2"}`}><div className="line-clamp-2 text-[11px]">{papers.find((x) => x.id === p.paperId)?.title ?? p.paperId}</div><div className="font-mono text-[9px] text-muted">{p.status}</div></button>)}
@@ -132,7 +132,7 @@ function Ideas({ state, upsert, remove }: Props) {
   const current = state.ideas.find((i) => i.id === sel) ?? state.ideas[0];
   const blank: Idea = { id: uid("idea"), title: "Untitled research idea", problem: "", existing: "", gap: "", hypothesis: "", experiments: "", contribution: "", difficulty: "medium", status: "idea", created: new Date().toISOString() };
   const fields: [keyof Idea, string][] = [["problem", "Research problem"], ["existing", "Existing approaches"], ["gap", "Identified gap"], ["hypothesis", "Proposed hypothesis (falsifiable)"], ["experiments", "Potential experiments"], ["contribution", "Expected contribution"]];
-  return <div className="grid gap-5 lg:grid-cols-[250px_1fr]">
+  return <div className="grid grid-cols-1 gap-5 lg:grid-cols-[250px_1fr]">
     <div className="card h-fit p-3"><button className="btn mb-3 w-full justify-center" onClick={() => { upsert("ideas", blank); setSel(blank.id); }}><Plus size={14} /> New idea</button>
       {state.ideas.map((i) => <button key={i.id} onClick={() => setSel(i.id)} className={`mb-1 block w-full rounded-lg px-2.5 py-2 text-left ${current?.id === i.id ? "bg-accent/10 text-accent" : "text-slate-400 hover:bg-panel2"}`}><div className="truncate text-[12px]">{i.title}</div><div className="font-mono text-[9px] text-muted">{i.status}</div></button>)}
     </div>
@@ -150,13 +150,13 @@ function Portfolio({ state, upsert, remove }: Props) {
   const current = state.portfolio.find((p) => p.id === sel) ?? state.portfolio[0];
   const blank: PortfolioItem = { id: uid("port"), title: "Untitled project", repo: "", docs: "", architecture: "", experiments: "", benchmarks: "", results: "", demo: "", report: "", updated: new Date().toISOString() };
   const fields: [keyof PortfolioItem, string][] = [["repo", "GitHub repository URL"], ["docs", "Documentation URL"], ["architecture", "Architecture description"], ["experiments", "Experiments summary"], ["benchmarks", "Benchmarks"], ["results", "Results"], ["demo", "Demo URL"], ["report", "Research report URL"]];
-  return <div className="grid gap-5 lg:grid-cols-[250px_1fr]">
+  return <div className="grid grid-cols-1 gap-5 lg:grid-cols-[250px_1fr]">
     <div className="card h-fit p-3"><button className="btn mb-3 w-full justify-center" onClick={() => { upsert("portfolio", blank); setSel(blank.id); }}><Plus size={14} /> Add project</button>
       {state.portfolio.map((p) => <button key={p.id} onClick={() => setSel(p.id)} className={`mb-1 block w-full rounded-lg px-2.5 py-2 text-left ${current?.id === p.id ? "bg-accent/10 text-accent" : "text-slate-400 hover:bg-panel2"}`}><div className="truncate text-[12px]">{p.title}</div></button>)}
     </div>
     <div className="card p-5">{current ? <>
       <div className="flex gap-2"><input className="input flex-1" value={current.title} onChange={(e) => upsert("portfolio", { ...current, title: e.target.value, updated: new Date().toISOString() })} /><button className="btn-danger" onClick={() => remove("portfolio", current.id)}><Trash2 size={14} /></button></div>
-      <div className="mt-4 grid gap-3 md:grid-cols-2">{fields.map(([k, label]) => <label key={k} className="block text-[10px] font-semibold uppercase tracking-wider text-muted">{label}<input className="input mt-1 text-[12px] normal-case tracking-normal" value={String(current[k])} onChange={(e) => upsert("portfolio", { ...current, [k]: e.target.value, updated: new Date().toISOString() })} /></label>)}</div>
+      <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">{fields.map(([k, label]) => <label key={k} className="block text-[10px] font-semibold uppercase tracking-wider text-muted">{label}<input className="input mt-1 text-[12px] normal-case tracking-normal" value={String(current[k])} onChange={(e) => upsert("portfolio", { ...current, [k]: e.target.value, updated: new Date().toISOString() })} /></label>)}</div>
     </> : <div className="py-16 text-center text-sm text-muted">Add a project when you have runnable code and evidence.</div>}</div>
   </div>;
 }

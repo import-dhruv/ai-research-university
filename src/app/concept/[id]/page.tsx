@@ -49,7 +49,7 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
         <Link href="/reference" className="mt-2 inline-block text-accent2">Study a hand-authored reference lesson instead →</Link>
       </div>}
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_270px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_270px]">
         <div className="min-w-0 space-y-8">
           <ConceptControls conceptId={c.id} hasAssessment={hasAssessment} />
 
@@ -83,7 +83,7 @@ export default function ConceptPage({ params }: { params: { id: string } }) {
                 The taxonomy, dependencies and task are real and usable. The learning page has not been written and reviewed, so it is not presented as if it were.
                 You can still work through its position in the curriculum, the linked papers and the exercises below. To help promote it, use the Research Workspace to record a fundamental problem, assumptions, a derivation, code, and failure cases — then submit them through the content pipeline.
               </p>
-              <div className="mt-5 grid gap-3 md:grid-cols-2">
+              <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2">
                 {[
                   ["Fundamental problem", "What problem does this concept solve, and why did earlier approaches fail?"],
                   ["Mathematical core", "Write the formulation, assumptions and a derivation."],

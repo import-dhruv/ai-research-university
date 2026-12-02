@@ -31,10 +31,10 @@ export default function PaperPage({ params }: { params: { id: string } }) {
         <span className="chip">reproduction difficulty: {a.reproductionDifficulty}</span>
         {p.domains.map((d) => <Link key={d} href={`/domain/${d}`} className="chip hover:border-accent/50">{d}</Link>)}
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {groups.map(([title, body]) => <section key={title} className="card p-5"><h2 className="mb-2 text-[13px] font-semibold text-slate-100">{title}</h2><p className="text-[12px] leading-6 text-slate-300">{body}</p></section>)}
       </div>
-      <div className="mt-5 grid gap-4 md:grid-cols-3">
+      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
         {([["13. Implementation tasks", a.implementationTasks], ["14. Follow-up work", a.followUps], ["15. Open research questions", a.openQuestions]] as [string, string[]][]).map(([title, items]) => (
           <section key={String(title)} className="card p-5"><h2 className="mb-3 text-[13px] font-semibold text-slate-100">{title}</h2><ul className="space-y-2 text-[12px] leading-6 text-slate-300">{items.map((x, i) => <li key={i} className="flex gap-2"><span className="font-mono text-accent">{i + 1}.</span>{x}</li>)}</ul></section>
         ))}

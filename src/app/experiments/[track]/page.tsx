@@ -67,7 +67,7 @@ export default function ExperimentTrackPage() {
               <Badge variant="outline" className="shrink-0">{isOpen ? "−" : "+"}</Badge>
             </button>
             {isOpen && <div className="border-t border-border p-4 text-[12px] leading-6 text-slate-300">
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
                   <div className="label">Hypothesis</div><p>{e.hypothesis}</p>
                   <div className="label mt-4">Setup</div><p>{e.setup}</p>

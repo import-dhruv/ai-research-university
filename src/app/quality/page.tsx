@@ -52,7 +52,7 @@ export default function QualityPage() {
 
       <div className="card mt-5 p-5">
         <h2 className="mb-3 text-sm font-semibold text-foreground">What is measured — and what is not</h2>
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
             <div className="label mb-2">Measured by the heuristic</div>
             <div className="flex flex-wrap gap-1.5">{QUALITY_DIMENSIONS.map((d, i) => <Badge key={d} variant="secondary" className="normal-case">{i + 1}. {d}</Badge>)}</div>

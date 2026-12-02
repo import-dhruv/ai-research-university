@@ -36,7 +36,7 @@ export default function ProjectPage({ params }: { params: { id: string } }) {
 
       {p.prerequisites.length > 0 && <div className="card mb-5 p-4"><div className="label mb-2">Prerequisites</div><div className="flex flex-wrap gap-2">{p.prerequisites.map((x, i) => <Link key={i} href={`/search?q=${encodeURIComponent(x)}`} className="chip hover:border-accent/50">{x}</Link>)}</div></div>}
 
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {groups.map(([title, items]) => (
           <section key={title} className="card p-5">
             <h2 className="mb-3 text-[13px] font-semibold text-slate-100">{title}</h2>

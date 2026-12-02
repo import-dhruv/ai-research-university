@@ -48,7 +48,7 @@ export default function Dashboard() {
       <section className="card mt-6 p-5">
         <div className="label mb-2">The research learning loop</div>
         <h2 className="text-base font-semibold text-foreground">What you will actually be able to do</h2>
-        <div className="mt-4 grid gap-2 sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {["Understand", "Derive", "Visualize", "Implement", "Experiment", "Break", "Reproduce", "Extend", "Demonstrate"].map((s, i) => (
             <div key={s} className="rounded-md border border-border bg-secondary/40 p-3">
               <div className="font-mono text-[10px] text-muted-foreground">{String(i + 1).padStart(2, "0")}</div>
@@ -60,7 +60,7 @@ export default function Dashboard() {
         <Link href="/reference" className="btn mt-4">Open 10 reference lessons →</Link>
       </section>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[1.55fr_1fr]">
         <section className="card p-5">
           <div className="flex items-center justify-between">
             <div><div className="label">Today&apos;s session</div><h2 className="mt-1 text-lg font-semibold text-slate-100">{today?.minutes ?? 0} min · {today?.tasks.length ?? 0} tasks</h2></div>
@@ -97,7 +97,7 @@ export default function Dashboard() {
         </section>
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="card p-5">
           <div className="mb-4 flex items-center gap-2"><Target size={16} className="text-accent" /><h2 className="text-sm font-semibold text-slate-100">Domain progress</h2></div>
           <div className="space-y-3">

@@ -1,3 +1,10 @@
+## 2026-12-02 — mobile responsiveness
+
+- Fixed horizontal scrolling on small screens. The dashboard's "Continue from where you stopped" grid had a 528px min-content floor; single-column grids now use `minmax(0, 1fr)`.
+- KaTeX display equations are now scrollable inside their own block, and long titles/URLs in lesson prose wrap. The KaTeX rule had been purged by Tailwind because the class only appears at runtime.
+- Atlas filter selects now shrink on narrow phones.
+- Added mobile smoke checks at 375px on 13 pages and 320px on 4 pages; the suite now checks that `document.scrollWidth` never exceeds the viewport.
+
 ## 2026-12-02 — response to the content critique
 
 - Removed the false claim that all 898 pages were complete. The site now reports **19 hand-authored lessons, 879 generated templates and 2 outlined stubs**.

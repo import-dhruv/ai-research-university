@@ -20,7 +20,7 @@ export default function ExperimentsHub() {
         <Stat label="Evaluation" value={evals.toLocaleString()} hint="audits × models × controls" />
         <Stat label="Cross-field variants" value={cross.toLocaleString()} hint="combined tracks" />
       </div>
-      <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         {EXPERIMENT_TRACKS.map((track) => {
           const Icon = ICONS[track];
           const n = EXPERIMENTS.filter((e) => e.track === track).length;

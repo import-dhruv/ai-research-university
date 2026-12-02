@@ -54,7 +54,7 @@ export default function DomainPage({ params }: { params: { slug: string } }) {
               {(f.children ?? []).map((s) => (
                 <div key={s.id}>
                   <div className="mb-2 flex items-center gap-1.5 text-[13px] font-medium text-accent2"><ChevronRight size={13} />{s.title}</div>
-                  <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
                     {(s.children ?? []).map((m) => (
                       <div key={m.id} className="rounded-lg border border-line bg-panel2/50 p-3">
                         <div className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-muted">{m.title}</div>

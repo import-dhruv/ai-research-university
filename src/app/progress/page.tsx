@@ -48,7 +48,7 @@ export default function ProgressPage() {
         <Stat label="Planned this week" value={plan.reduce((n, d) => n + d.tasks.length, 0)} hint={`${plan.reduce((n, d) => n + d.minutes, 0)} min`} />
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="card p-5">
           <h2 className="mb-4 text-sm font-semibold text-slate-100">Schedule preferences</h2>
           <label className="mb-4 block text-[11px] text-muted">Available minutes per study day
@@ -76,7 +76,7 @@ export default function ProgressPage() {
         </section>
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="card p-5">
           <h2 className="mb-3 text-sm font-semibold text-slate-100">Domain coverage</h2>
           {domains.map((d) => { const p = progress[d.id]; const pct = p?.total ? p.mastered / p.total * 100 : 0;

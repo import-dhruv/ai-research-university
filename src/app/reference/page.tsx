@@ -14,7 +14,7 @@ export default function ReferencePage() {
         <Stat label="With executable code" value={13} hint="small and asserted" />
         <Stat label="With failure analysis" value={13} hint="specific to the topic" />
       </div>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
         {REFERENCE_CONCEPT_SLUGS.map((slug) => {
           const c = conceptById[slug];
           return c ? <Link key={slug} href={`/concept/${slug}`} className="card-hover p-5">

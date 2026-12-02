@@ -176,7 +176,22 @@ canvas { animation: fade-in 0.6s ease-out both; }
   .prose-tech th { @apply border-b border-border px-3 py-2 text-left text-xs uppercase tracking-wider text-muted-foreground; }
   .prose-tech td { @apply border-b border-border/60 px-3 py-2 align-top; }
   .prose-tech blockquote { @apply my-4 border-l-2 border-primary/60 pl-4 italic text-muted-foreground; }
-  .katex-display { @apply overflow-x-auto overflow-y-hidden py-2; }
+}
+
+/* KaTeX adds these classes at runtime, so a rule inside @layer components is
+   purged by Tailwind's content scan. Keep it outside the layer so long
+   equations scroll inside their own block instead of widening the page. */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Long titles, URLs and identifiers in lesson prose must wrap on small screens. */
+.prose-tech {
+  overflow-wrap: anywhere;
 }
 
 .grid-bg {

@@ -64,7 +64,7 @@ export default function PaperStudyPage() {
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_260px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_260px]">
         <div className="space-y-5">
           <section className="card p-5 md:p-6">
             <div className="flex items-center gap-2"><span className="chip">{stage?.minutes ?? 0} min</span><span className="chip">{completed.includes(stage?.id ?? "") ? "complete" : "in progress"}</span></div>

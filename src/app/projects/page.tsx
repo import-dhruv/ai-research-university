@@ -33,7 +33,7 @@ export default function ProjectsPage() {
         <span className="ml-auto self-center font-mono text-[11px] text-muted">{list.length} found</span>
       </div>
 
-      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
         {list.slice(0, limit).map((p) => (
           <div key={p.id} className="card-hover flex flex-col p-4">
             <div className="flex items-start justify-between gap-2">

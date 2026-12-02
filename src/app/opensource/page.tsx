@@ -61,7 +61,7 @@ export default function OpenSourcePage() {
               </div>
             </button>
             {expanded && <div className="border-t border-border p-4 text-[12px] leading-6 text-slate-300">
-              <div className="grid gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div><div className="label">Contribution paths</div><ul className="list-disc space-y-1 pl-5">{r.contributions.map((c, i) => <li key={i}>{c}</li>)}</ul>
                   <div className="label mt-4">Skills trained</div><p className="text-muted-foreground">{r.skills.join(" · ")}</p></div>
                 <div><div className="label">First week</div><ol className="list-decimal space-y-1 pl-5">{r.firstSteps.map((s, i) => <li key={i}>{s}</li>)}</ol>

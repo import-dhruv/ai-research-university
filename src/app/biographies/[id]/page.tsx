@@ -16,7 +16,7 @@ export default function BiographyPage({ params }: { params: { id: string } }) {
         description={`${b.years} · ${b.affiliation} — ${b.headline}`}
         aside={<StateMenu taskId={`bio-${b.id}`} />} />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_280px]">
         <div className="space-y-5">
           <section className="card p-5 md:p-6">
             <h2 className="mb-4 text-base font-semibold text-slate-100">The story</h2>
@@ -28,7 +28,7 @@ export default function BiographyPage({ params }: { params: { id: string } }) {
             <ul className="space-y-2">{b.contribution.map((c, i) => <li key={i} className="flex gap-3 text-[13px] leading-6 text-slate-300"><span className="font-mono text-accent">{String(i + 1).padStart(2, "0")}</span>{c}</li>)}</ul>
           </section>
 
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <section className="card border-warn/20 p-5">
               <h2 className="mb-2 text-sm font-semibold text-warn">The obstacle</h2>
               <p className="text-[13px] leading-6 text-slate-300">{b.struggle}</p>

@@ -29,7 +29,7 @@ export default function DerivationPage() {
         description={d.statement}
         aside={<div className="flex flex-wrap justify-end gap-2"><Button asChild variant="outline" size="sm"><Link href="/derivations"><ArrowLeft size={13} /> All derivations</Link></Button><StateMenu taskId={taskId} /><AdvanceButton taskId={taskId} /></div>} />
 
-      <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_280px]">
         <div className="space-y-5">
           <Card className="p-5 md:p-6">
             <h2 className="mb-3 text-sm font-semibold text-foreground">Assumptions</h2>
