@@ -12,6 +12,7 @@ Date: 2026-12-02. This is a staged status report, not a completion claim.
 | Outlined stubs | 2 |
 | Average structural score (hand-authored only) | 77/100 |
 | Reference lessons | 13 (9 hand-authored concepts + 4 full studies) |
+| Assessments | 19 |
 | Prerequisite cycles | 0 |
 | Missing prerequisite targets | 0 |
 | Papers / projects / labs / tasks | 1,987 / 853 / 1,024 / 16,216 |
@@ -26,13 +27,14 @@ The structural score is a lexical and formatting heuristic. It does **not** meas
 4. **Presentation defects fixed:** invalid `\*` KaTeX, the `\text{activations}` tab corruption, 噪声, "a invariant", "normals equations", and slug-derived titles such as SGD/GANs/DDIM/TRPO/GAE/Padé/Jensen's.
 5. **Metrics are no longer contradictory:** the Coverage Audit says "presence, not correctness"; the reference index says "hand-authored", not "reviewed"; the quality page distinguishes authorship from score; duplicate concepts link to a canonical page.
 6. **Prerequisite graph now has cycle detection and missing-target reporting.** Current graph: 0 cycles, 0 missing targets.
-7. **Validation policy matches the teaching policy:** generated pages must fill all 39 sections; hand-authored pages must include the core teaching sections and may omit inapplicable ones (GPU memory, benchmarks).
+7. **A curated core path now exists at `/start`:** 19 hand-authored lessons in four stages, with prerequisites, time estimates and a concrete "after this lesson" outcome. Templates are excluded and labelled.
+8. **Validation policy matches the teaching policy:** generated pages must fill all 39 sections; hand-authored pages must include the core teaching sections and may omit inapplicable ones (GPU memory, benchmarks).
 
 ## What is still not done
 
 - 879 generated pages still need topic-specific rewriting. They are labelled, not fixed.
-- Assessments cover only a minority of concepts; most generated pages cannot meet an 80% mastery gate.
-- The prerequisite graph is acyclic but not pedagogically curated for every domain.
+- Assessments cover only 19 of 900 concepts; most generated pages cannot meet a mastery gate, and their generic rubric is not a real assessment.
+- The prerequisite graph is acyclic but not pedagogically curated for every domain. The `/start` core path curates the 19 authored lessons only.
 - Paper URLs that could not be verified remain empty rather than guessed.
 - Projects and labs still need compute budgets, environment setup and troubleshooting at scale.
 - No external peer review of the hand-authored lessons has been performed.
@@ -42,7 +44,7 @@ The structural score is a lexical and formatting heuristic. It does **not** meas
 
 P0: rewrite generated pages in evaluation, interpretability and GPU topics; add assessments.
 P0: verify every numerical claim in the 19 hand-authored lessons against a runnable check.
-P1: curate prerequisite chains domain by domain and add a "core 100" path.
+P1: extend the curated `/start` path with per-domain sequences once more lessons are authored.
 P1: give each project CPU / small-GPU / Colab configurations.
 P2: expand interactive experiments and research notebooks.
 

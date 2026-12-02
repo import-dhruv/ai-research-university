@@ -36,7 +36,7 @@ export default function Dashboard() {
     <div>
       <PageHeader eyebrow="Research operating system" title="Good day. What will you derive today?"
         description="A sequenced path from first principles to independent research. Progress is stored locally in this browser; no account is required to begin."
-        aside={<Link href="/tasks" className="btn-primary">Open my tasks <ArrowRight size={15} /></Link>} />
+        aside={<div className="flex gap-2"><Link href="/start" className="btn">Start the core path <ArrowRight size={15} /></Link><Link href="/tasks" className="btn-primary">Open my tasks <ArrowRight size={15} /></Link></div>} />
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Concept nodes" value={concepts.length} hint={`${concepts.filter((c) => HAND_AUTHORED_IDS.has(c.id)).length} hand-authored · ${deepConcepts.length - concepts.filter((c) => HAND_AUTHORED_IDS.has(c.id)).length} templates`} />

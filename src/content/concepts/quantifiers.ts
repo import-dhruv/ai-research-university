@@ -277,7 +277,16 @@ No research citation is invented for a textbook topic.`,
 3. On $S=\\{1,2,3,4\\}$, decide whether $\\forall x\\exists y\\,(x<y)$ is true. Then change $S$ to $\\mathbb{N}$ and to $\\mathbb{R}$.
 4. Prove $\\neg\\exists x\\,P(x)\\equiv\\forall x\\,\\neg P(x)$ using the finite expansion and De Morgan's law.
 5. Write the $\\varepsilon$–$\\delta$ definition of continuity and negate it step by step.
-6. Give a predicate on a finite set where $\\forall x\\exists y\\,P(x,y)$ is true but $\\exists y\\forall x\\,P(x,y)$ is false, and print the witness function.`,
+6. Give a predicate on a finite set where $\\forall x\\exists y\\,P(x,y)$ is true but $\\exists y\\forall x\\,P(x,y)$ is false, and print the witness function.
+
+**Answer sketches.** These are checks, not a substitute for writing the argument.
+
+1. $\\neg(\\forall x\\in\\mathbb{R}\\,\\exists y\\in\\mathbb{R}\\,(x+y=0))\\equiv\\exists x\\in\\mathbb{R}\\,\\forall y\\in\\mathbb{R}\\,(x+y\\neq0)$. The original is true (take $y=-x$), so this negation is false.
+2. $\\forall s\\,\\exists v\\,\\mathrm{Supervises}(v,s)$ says each student has some supervisor, possibly different. $\\exists v\\,\\forall s\\,\\mathrm{Supervises}(v,s)$ says one person supervises every student. The second implies the first; the first does not imply the second.
+3. On $\\{1,2,3,4\\}$, $\\forall x\\exists y\\,(x<y)$ is false at $x=4$. On $\\mathbb{N}$ or $\\mathbb{R}$ it is true with $y=x+1$. $\\exists y\\forall x\\,(x<y)$ is false on all three domains.
+4. On a finite domain, $\\neg\\exists x\\,P(x)\\equiv\\neg(P(a_1)\\lor\\cdots\\lor P(a_n))\\equiv\\neg P(a_1)\\land\\cdots\\land\\neg P(a_n)\\equiv\\forall x\\,\\neg P(x)$ by De Morgan.
+5. Negating $\\forall\\varepsilon>0\\,\\exists\\delta>0\\,\\forall x\\,(|x-a|<\\delta\\to|f(x)-f(a)|<\\varepsilon)$ gives $\\exists\\varepsilon>0\\,\\forall\\delta>0\\,\\exists x\\,(|x-a|<\\delta\\land|f(x)-f(a)|\\ge\\varepsilon)$.
+6. Let $S=\\{1,2\\}$ and $P(x,y)$ mean $x\\neq y$. Then each $x$ has the other element as a witness, but no single $y$ differs from both $1$ and $2$. The witness function is $f(1)=2$, $f(2)=1$.`,
 
     debugging_challenges: `- Your code says $\\forall x\\exists y\\,P(x,y)$ is true but $\\exists y\\forall x\\,P(x,y)$ is false. That is possible; check whether you accidentally reused the same $y$ across $x$.
 - Your negation of “all students passed” is “no student passed.” Apply the rule: $\\neg\\forall\\to\\exists\\neg$, so it should be “some student did not pass.”

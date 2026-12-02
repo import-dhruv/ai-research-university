@@ -94,6 +94,12 @@ await page.goto(`${base}/quality`, { waitUntil: "networkidle0" });
 const qualityText = await page.evaluate(() => document.body.innerText);
 check("quality audit separates authorship from score", /What is hand-authored/.test(qualityText) && /generated templates/i.test(qualityText) && /not measure correctness/i.test(qualityText), "");
 
+// Core path
+await page.goto(`${base}/start`, { waitUntil: "networkidle0" });
+const startText = await page.evaluate(() => document.body.innerText);
+check("core path orders hand-authored lessons", /nineteen lessons that teach their subject/i.test(startText) && startText.includes("Rank–nullity theorem") && startText.includes("Transformer Architecture") && /Stage 4 of 4/i.test(startText), "");
+check("core path excludes templates explicitly", /generated templates/i.test(startText) && /not a lesson/i.test(startText), "");
+
 // Hand-authored concept correctness and rendering
 await page.goto(`${base}/concept/linear-algebra--rank-nullity-theorem`, { waitUntil: "networkidle0" });
 const rankNullityText = await page.evaluate(() => document.body.innerText);

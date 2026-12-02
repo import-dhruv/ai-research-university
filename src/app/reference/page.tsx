@@ -32,6 +32,9 @@ export default function ReferencePage() {
         </Link>)}
       </div>
       <div className="card mt-6 p-5 text-[12px] leading-6 text-muted-foreground">
+        <b className="text-foreground">New here?</b> The <Link href="/start" className="text-accent2 underline">core path</Link> orders nine of these concept lessons so each one uses only earlier material, and says what you should be able to do after each.
+      </div>
+      <div className="card mt-4 p-5 text-[12px] leading-6 text-muted-foreground">
         <b className="text-foreground">What “hand-authored” means here.</b> The prose, notation and code were written for this concept, and the numerical examples were checked by hand or by an assertion. It does not mean the page has passed external peer review. The quality audit measures structural specificity only; it cannot certify scientific accuracy. If you find an error, it is a real defect and should be reported.
       </div>
     </div>

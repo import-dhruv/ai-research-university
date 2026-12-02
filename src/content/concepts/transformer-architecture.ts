@@ -346,7 +346,17 @@ A full forward pass through $L$ layers is $O(L(n^2d+nd^2))$. Autoregressive gene
 4. Implement pre-norm and post-norm blocks. Train both on a tiny sequence task and compare gradient norms in the first few steps.
 5. Prove that unmasked attention is permutation-equivariant, then show empirically that adding positional encodings breaks the symmetry.
 6. Measure attention time for $n=128,256,512,1024$ and fit the growth exponent. Explain where the $O(n^2)$ term becomes visible.
-7. Break causality deliberately by flipping the mask sign; show that the last-token perturbation changes earlier outputs.`,
+7. Break causality deliberately by flipping the mask sign; show that the last-token perturbation changes earlier outputs.
+
+**What a correct answer looks like.** Items 4, 6 and 7 are measurements, so the expected result is stated rather than a single number.
+
+1. With $X=I_2$ and identity projections, scaled scores are $\\operatorname{diag}(1/\\sqrt2,1/\\sqrt2)$. Row 1 attends only to token 1, so $y_1=(1,0)$. Row 2 has logits $(0,1/\\sqrt2)$, so weights $(0.330,0.670)$ and $y_2=(0.330,0.670)$.
+2. Each head produces $(n,d_k)$; concatenation gives $(n,h d_k)=(n,d)$, and $W_O\\in\\mathbb{R}^{d\\times d}$ preserves the shape.
+3. Attention weights are $4d^2$; the FFN with $d_{ff}=4d$ is $8d^2$; so $12d^2$ plus $O(d)$ biases. At $d=512$ that is about $3.15$ million weights per block.
+4. Pre-norm blocks usually show larger and more stable gradient norms early; post-norm blocks often need learning-rate warmup. Report the actual curves, not the expectation.
+5. For a permutation matrix $P$, $Q'=PQ$, $K'=PK$, $V'=PV$, so $Q'K'^\\top=P(QK^\\top)P^\\top$ and softmax gives $PAP^\\top$. Hence $f(PX)=P f(X)$: the operator cannot distinguish order, so positions must be injected.
+6. Plot time against $n$ on log–log axes. Once the $n^2d$ term dominates, the slope approaches 2; at small $n$ the linear and launch-overhead terms flatten it.
+7. Flipping the mask sign lets each position attend to the future. Perturbing the last token then changes earlier outputs, which is the empirical signature of leakage.`,
 
     debugging_challenges: `- The model trains but validation loss is barely above a unigram baseline. Check the causal mask: if future tokens leak, the training loss is artificially low and generation is inconsistent.
 - Attention logits grow to hundreds and the softmax is one-hot. Check the $1/\\sqrt{d_k}$ scale and whether QK normalization is needed.

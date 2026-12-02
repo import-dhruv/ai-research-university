@@ -2,7 +2,7 @@
 
 A working, content-driven application for first-principles AI engineering education and research practice.
 
-> **Current state (honest).** There are **900 concept nodes**: **19 hand-authored lessons**, **879 generated template pages**, and **2 outlined stubs**. The generated pages are explicitly labelled as templates and are **not** claimed to be complete, reviewed or accurate. Thirteen hand-authored reference lessons are indexed at `/reference`; the rest of the generated curriculum is a checklist to be rewritten. The research library contains **1,987 real papers** in 70 reading sequences, each with a 14-stage study path. Also included: 853 projects, 1,024 labs, 19 assessments, **16,216 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The previous claim that all 898 pages were complete was false; it has been removed.
+> **Current state (honest).** There are **900 concept nodes**: **19 hand-authored lessons**, **879 generated template pages**, and **2 outlined stubs**. The generated pages are explicitly labelled as templates and are **not** claimed to be complete, reviewed or accurate. Thirteen hand-authored reference lessons are indexed at `/reference`, and `/start` orders 19 hand-authored lessons into a four-stage core path. The rest of the generated curriculum is a checklist to be rewritten. The research library contains **1,987 real papers** in 70 reading sequences, each with a 14-stage study path. Also included: 853 projects, 1,024 labs, 19 assessments, **16,216 tasks of which 10,000 are practical research-engineering tasks**, a dependency-aware sequencer, spaced repetition and a research workspace. The previous claim that all 898 pages were complete was false; it has been removed.
 
 ## Run it
 
@@ -26,6 +26,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Feature | Status | Where |
 |---|---|---|
 | Hierarchical curriculum (domain → field → subfield → module → topic), 900 nodes | implemented | `/university`, `/domain/[slug]` |
+| Curated core path through the 19 hand-authored lessons | implemented | `/start` |
 | Concept learning pages with KaTeX, code and exercises | 19 hand-authored; 879 generated templates, clearly labelled | `/concept/[id]` |
 | Pipeline authoring for any new taxonomy node | implemented, all sections + runnable code + real citations | `scripts/author_all_concepts.py` |
 | 10,000 practical tasks: 11-step chains (implement → debug → experiment → ablation → benchmark → reproduce → visualize → failure → optimize → error analysis → novel variant) + capstones | implemented, filtered and paginated | `/tasks` → Full library → practical |

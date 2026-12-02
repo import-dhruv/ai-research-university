@@ -310,7 +310,16 @@ No citation is invented to make the page look more research-oriented.`,
 3. Prove that a linear map $T:V\\to W$ with $\\dim V=\\dim W$ is injective if and only if it is surjective.
 4. Give an example of a $3\\times3$ matrix with rank 2 and nullity 1, and another with rank 1 and nullity 2.
 5. Explain why a $4\\times 6$ matrix must have nullity at least 2.
-6. Implement \`rank_nullity\` and test it on the matrices above. Then add noise of size $10^{-6}$ and explain why the numerical rank may change.`,
+6. Implement \`rank_nullity\` and test it on the matrices above. Then add noise of size $10^{-6}$ and explain why the numerical rank may change.
+
+**Answer sketches.**
+
+1. $A$ has $\\operatorname{rank}1$: the second row is twice the first. A column-space basis is $\\{(1,2)^\\top\\}$. The kernel is $x_1+2x_2+3x_3=0$, with basis $(-2,1,0)^\\top,(-3,0,1)^\\top$. Then $1+2=3$.
+2. $B$ has third row $=$ first $+$ second, so $\\operatorname{rank}B=2$ and nullity $=1$. A kernel vector is $(2,3,-1)^\\top$: each row gives $2+0-2=0$ or $0+3-3=0$.
+3. If $T$ is injective then $\\ker T=\\{0\\}$, so nullity $0$ and rank $=\\dim V=\\dim W$, hence $T$ is surjective. Conversely, if $T$ is surjective then rank $=\\dim W=\\dim V$, so nullity $0$ and $T$ is injective.
+4. $\\operatorname{diag}(1,1,0)$ has rank 2, nullity 1. $\\operatorname{diag}(1,0,0)$ has rank 1, nullity 2.
+5. A $4\\times6$ matrix has rank at most 4, so nullity $=6-\\operatorname{rank}\\ge2$.
+6. Adding $10^{-6}$ noise typically makes small singular values nonzero. With an absolute tolerance of $10^{-9}$ the numerical rank rises and the numerical nullity falls; the correct tolerance scales with $\\sigma_{\\max}$ and the expected noise level.`,
 
     debugging_challenges: `- Your code reports rank 2 for a matrix whose second row is exactly twice the first. Check whether you are counting singular values with a tolerance that is too small relative to the matrix scale.
 - Your nullspace matrix has the right shape but $A N$ is not zero. Check whether you transposed the right singular vectors correctly; the nullspace is spanned by the *last* rows of $V^\\top$, i.e. the last columns of $V$.
