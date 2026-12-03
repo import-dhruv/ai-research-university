@@ -1,3 +1,10 @@
+## 2026-12-03 — derivations from first principles
+
+- Replaced all 20 generated flagship derivation entries with **16 hand-authored derivations**: descent lemma, two-layer backpropagation, attention gradients, Bellman optimality, KL non-negativity, Bayes, Euler–Lagrange, Newton, Adam bias correction, VAE ELBO, DDPM objective, RoPE, PPO clipping, DPO, roofline and FlashAttention. Each states its assumptions, names the crux step, derives line by line, gives checkable numbers and identifies the failing assumption.
+- The remaining 508 entries are now explicitly labelled **guided outlines**. Their steps use domain-specific first-principles primitives and real verification methods instead of the same seven generic instructions, and they are not presented as worked solutions.
+- Derivation steps, assumptions, results and verifications now render Markdown/KaTeX instead of raw text. Added a "first-principles method" panel and an authored/outline filter to `/derivations`.
+- Added smoke checks for 16 deep derivations (topic specificity, zero KaTeX errors) and mobile layout checks on derivation pages.
+
 ## 2026-12-02 — mobile responsiveness
 
 - Fixed horizontal scrolling on small screens. The dashboard's "Continue from where you stopped" grid had a 528px min-content floor; single-column grids now use `minmax(0, 1fr)`.

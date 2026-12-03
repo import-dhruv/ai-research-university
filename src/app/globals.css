@@ -194,6 +194,18 @@ canvas { animation: fade-in 0.6s ease-out both; }
   overflow-wrap: anywhere;
 }
 
+/* Inline equations cannot wrap internally. On small screens give a long one
+   its own scrollable box so it cannot widen the whole page. */
+@media (max-width: 640px) {
+  .prose-tech .katex:not(.katex-display *) {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+  }
+}
+
 .grid-bg {
   background-image: linear-gradient(hsl(var(--border) / .4) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--border) / .4) 1px, transparent 1px);
   background-size: 38px 38px;

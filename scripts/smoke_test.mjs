@@ -141,10 +141,27 @@ check("gradient descent formulas render without KaTeX errors", gdErrors === 0, `
 // Derivation laboratory
 await page.goto(`${base}/derivations`, { waitUntil: "networkidle0" });
 const derivationText = await page.evaluate(() => document.body.innerText);
-check("derivation library renders", /524 derivations to work through/.test(derivationText) && derivationText.includes("Experimental"), "");
+check("derivation library renders", /524 derivations to work through/.test(derivationText) && /Hand-authored/i.test(derivationText) && /First-principles method/i.test(derivationText), "");
 await page.goto(`${base}/derivations/der-optimization-0`, { waitUntil: "networkidle0" });
 const derivationDetail = await page.evaluate(() => document.body.innerText);
-check("derivation detail has steps and verification", /derivation steps/i.test(derivationDetail) && /numerical verification/i.test(derivationDetail), "");
+check("derivation detail has steps and verification", /derivation steps/i.test(derivationDetail) && /numerical verification/i.test(derivationDetail) && /guided outline/i.test(derivationDetail), "");
+for (const [id, needle] of [
+  ["der-flag-0", "Cauchy–Schwarz"],
+  ["der-flag-1", "outer product"],
+  ["der-flag-2", "softmax Jacobian"],
+  ["der-flag-3", "fixed point"],
+  ["der-flag-4", "Jensen"],
+  ["der-flag-10", "DDPM"],
+  ["der-flag-14", "arithmetic intensity"],
+  ["der-flag-15", "online softmax"],
+]) {
+  await page.goto(`${base}/derivations/${id}`, { waitUntil: "networkidle0" });
+  const text = await page.evaluate(() => document.body.innerText);
+  const errs = await page.$$eval(".katex-error", (els) => els.length);
+  const crux = await page.evaluate(() => document.body.innerText.includes("THE CRUX STEP"));
+  check(`deep derivation ${id} is topic-specific`, new RegExp(needle, "i").test(text) && crux && /hand-authored/i.test(text), "");
+  check(`deep derivation ${id} renders math`, errs === 0, `${errs} KaTeX errors`);
+}
 
 // Visual Atlas: every concept and paper rendered
 await page.goto(`${base}/atlas`, { waitUntil: "networkidle0" });
@@ -258,7 +275,7 @@ for (const path of ["/", "/start", "/reference", "/quality", "/audit", "/atlas",
 
 // Narrow phones (320px) are where long titles, selects and equations break.
 await page.setViewport({ width: 320, height: 800, isMobile: true, hasTouch: true });
-for (const path of ["/", "/atlas", "/concept/gradient-descent", "/start"]) {
+for (const path of ["/", "/atlas", "/derivations", "/derivations/der-flag-0", "/derivations/der-flag-10", "/concept/gradient-descent", "/start"]) {
   await page.goto(base + path, { waitUntil: "networkidle0" });
   const widths = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, view: document.documentElement.clientWidth }));
   check(`narrow phone layout fits: ${path}`, widths.scroll <= widths.view + 2, `${widths.scroll} > ${widths.view}`);

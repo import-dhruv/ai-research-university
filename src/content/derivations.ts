@@ -1,4 +1,5 @@
 import type { Difficulty, Task } from "@/lib/types";
+import { deepDerivations } from "@/content/deepDerivations";
 
 export interface Derivation {
   id: string;
@@ -16,6 +17,10 @@ export interface Derivation {
   conceptId?: string;
   papers: string[];
   tags: string[];
+  /** True only when the steps were written for this specific derivation. */
+  authored?: boolean;
+  /** The single step that makes the result work, shown before the steps. */
+  crux?: string;
 }
 
 type Pool = { method: string; check: string; failure: string; paper: string };
@@ -97,6 +102,101 @@ const SEEDS: Record<string, string[]> = {
   ],
 };
 
+/** Real starting points for a generated derivation. They are not the answer;
+ *  they are the first-principles move the learner must apply to the topic. */
+const PRIMITIVES: Record<string, [string, string, string]> = {
+  mathematics: [
+    "Start from the definition of the object (limit, norm, sum or function class) and write what must be shown in quantifiers.",
+    "Use the smallest true identity that contains the claim: triangle inequality, Cauchy–Schwarz, or a finite expansion. Prove it rather than citing it.",
+    "Test the result at equality and at a boundary case; if the inequality becomes equality, identify the exact configuration that forces it.",
+  ],
+  "linear-algebra": [
+    "Represent the map by its action on a basis; this turns a statement about matrices into a statement about vectors.",
+    "Decompose the space into the kernel and its complement, or into eigen/SVD directions, and track each component separately.",
+    "Check the rank and nullity, and test a singular or nearly singular matrix to see which step depended on invertibility.",
+  ],
+  calculus: [
+    "Approximate the function locally by its first- or second-order Taylor model and write the remainder explicitly.",
+    "Differentiate the local model rather than the original function; solve the resulting algebraic condition.",
+    "Bound the remainder on the interval and check the result against a small finite-difference computation.",
+  ],
+  "probability-statistics": [
+    "Condition on the smallest useful event and apply the law of total expectation or total probability.",
+    "Write the joint distribution two ways; independence or conditional structure is where the factorisation becomes valid.",
+    "Enumerate a two- or three-point distribution by hand and confirm that the probabilities and expectations sum correctly.",
+  ],
+  optimization: [
+    "Write the first-order model f(x+s)=f(x)+∇f(x)ᵀs+O(‖s‖²) and state the smoothness bound on the remainder.",
+    "Minimise the local model exactly; the resulting step is the candidate whose decrease you will bound.",
+    "Telescope the per-step decrease over t steps to obtain a rate, then check the step-size condition under which the bound holds.",
+  ],
+  "information-theory": [
+    "Write the quantity as an expectation under a named distribution; the distribution determines which Jensen direction is valid.",
+    "Apply log-concavity or Gibbs' inequality to that expectation, keeping track of the support condition.",
+    "Compute the quantity for two Bernoulli distributions and verify non-negativity and asymmetry numerically.",
+  ],
+  "discrete-math": [
+    "State the invariant that must hold after each step of the construction or algorithm.",
+    "Prove the invariant by induction on the number of steps, using the smallest base case that is true.",
+    "Enumerate all cases on a graph or set of at most five elements to check that no step relies on an unstated assumption.",
+  ],
+  "computer-science": [
+    "Define the cost model: count the exact operations performed by each branch, not asymptotic shorthand.",
+    "Use a potential function or a recurrence to turn the per-operation count into a total bound.",
+    "Benchmark a small instance and compare the measured counts with the model; explain any constant-factor gap.",
+  ],
+  "machine-learning": [
+    "Write the risk as an expectation over the data-generating distribution and split it into irreducible and model-dependent terms.",
+    "Optimise the model term under the stated hypothesis class; record where capacity and noise enter separately.",
+    "Construct a synthetic dataset with known Bayes risk and check that the decomposition sums to the measured error.",
+  ],
+  "deep-learning": [
+    "Write the forward computation as a composition of elementary maps and give the shape of every intermediate.",
+    "Differentiate the scalar loss once, then propagate the adjoint through each elementary map using the chain rule.",
+    "Check the resulting gradient with central differences on one parameter and explain any mismatch.",
+  ],
+  "generative-ai": [
+    "Factorise the joint probability into conditionals; the ordering of the factors is the modelling assumption.",
+    "Express the training objective as a negative log-likelihood or a bound on it, and identify the normalising constant.",
+    "Evaluate the expression on a two-token toy sequence by hand and verify that probabilities sum to one.",
+  ],
+  "reinforcement-learning": [
+    "Define the return and condition on the first action and next state to split the infinite horizon.",
+    "Use the law of total expectation to obtain a recursion, then identify the fixed point the algorithm targets.",
+    "Solve a two-state MDP exactly and check that the recursion recovers the same value.",
+  ],
+  "computer-vision": [
+    "Write the convolution as an explicit sum over the kernel support with index and stride arithmetic.",
+    "Count output positions and shared parameters separately; locality and weight sharing are different assumptions.",
+    "Compute a 4×4 image with a 2×2 kernel by hand and compare with a library call.",
+  ],
+  "speech-audio": [
+    "Represent the signal as samples of a continuous waveform and state the sampling theorem condition.",
+    "Apply the DFT or STFT definition and track the window length, hop and frequency resolution.",
+    "Generate a 440 Hz sine wave, recover its peak bin and explain any leakage.",
+  ],
+  "ai-agents": [
+    "Model the decision as expected utility over outcomes, with an explicit transition model for tool calls.",
+    "Condition on the observed tool result and update the utility; this is where the agent's next action comes from.",
+    "Trace a three-step mock tool interaction and verify that the chosen action maximises the stated utility.",
+  ],
+  evaluation: [
+    "Define the estimator and its sampling distribution before looking at any measurements.",
+    "Derive the variance or interval from that distribution, naming the independence assumption it needs.",
+    "Bootstrap a small score vector and compare the empirical spread with the analytic estimate.",
+  ],
+  "gpu-infrastructure": [
+    "Count floating-point operations and HBM bytes separately for the kernel.",
+    "Apply the roofline bound: time is at least the larger of the compute-time and memory-time lower bounds.",
+    "Time a small kernel and locate it relative to the roofline; explain which resource is limiting.",
+  ],
+  "research-specializations": [
+    "State the causal claim as an intervention on one variable and define the control condition.",
+    "Show what must remain fixed for the intervention to be specific, and what an alternative explanation would predict.",
+    "Run the intervention on a controlled sample and compare against a null intervention with the same procedure.",
+  ],
+};
+
 const FLAGSHIPS: [string, string, string][] = [
   ["Derive the descent lemma and step-size bound", "optimization", "gradient-descent"],
   ["Derive backpropagation through two linear layers", "deep-learning", "backpropagation"],
@@ -122,40 +222,48 @@ const FLAGSHIPS: [string, string, string][] = [
 
 function build(id: string, domainId: string, title: string, i: number, type: "theory" | "experiment", conceptId?: string): Derivation {
   const pool = POOLS[domainId] ?? POOLS.mathematics;
+  const prim = PRIMITIVES[domainId] ?? PRIMITIVES.mathematics;
   const difficulty: Difficulty = i % 9 === 0 ? "research" : i % 4 === 0 ? "advanced" : "intermediate";
   const experimental = type === "experiment";
   return {
-    id, title, domainId, type, difficulty, estMinutes: 35 + (i % 10) * 12,
-    statement: `${experimental ? "Experimentally test" : "Derive"} **${title}** using ${pool.method}. State the claim precisely before beginning.`,
+    id, title, domainId, type, difficulty, estMinutes: 55 + (i % 10) * 12,
+    statement: `${experimental ? "Test" : "Derive"} **${title}** from its defining objects. Begin with ${prim[0]}`,
     assumptions: [
-      "All symbols are defined in the notation dictionary of the linked concept.",
-      `The standard assumptions of ${domainId.replace(/-/g, " ")} hold; name each one explicitly.`,
-      experimental ? "The measurement setup is fixed before any data is collected." : "No result is used before it is proved.",
+      `Every symbol in **${title}** is defined before it is used; write its type and domain.`,
+      `The standard assumptions of ${domainId.replace(/-/g, " ")} hold; state exactly which one each step needs.`,
+      experimental ? "The protocol, baseline and seeds are fixed before collecting data." : "No result is used before it has been established in these steps.",
     ],
     steps: [
-      "Write the claim in symbols and define every variable and its type.",
-      "List the assumptions and mark the exact step where each is used.",
-      experimental ? "Design a controlled run with a baseline and at least three seeds." : "Build the simplest local model that makes the claim tractable.",
-      experimental ? "Collect the measurement and quantify uncertainty." : "Carry out the algebra line by line; do not skip a step.",
-      "Check dimensions, signs and boundary cases.",
-      "Verify the result with a numerical example or controlled experiment.",
-      "State a failure condition: which assumption, if removed, breaks the conclusion?",
+      `Define the objects. Write **${title}** as a symbolic claim: name the input, the output and the quantity being computed or bounded. A title is not a formula.`,
+      `Start from the primitive: ${prim[0]}`,
+      `Apply it. State which object in **${title}** plays the role of each symbol in the primitive, and why the primitive is the right starting point.`,
+      `Carry out the core move: ${prim[1]}`,
+      experimental ? `Design the measurement: choose a baseline, at least three fixed seeds, and the quantity to report. ${pool.check}` : `Justify the critical line. Mark the exact assumption that makes it valid; if you cannot, the derivation is not finished.`,
+      `Check dimensions, signs, edge cases (zero, singleton, boundary) and whether the result still holds when the main assumption is removed.`,
+      `Verify independently: ${pool.check}. Report the numerical difference, not just "it matches".`,
+      `Name a failure condition: ${pool.failure}. Show the exact line where the argument breaks.`,
+      `Write the final statement of **${title}** with its hypotheses attached. A result without its conditions is not a result.`,
     ],
-    result: `The derivation must end with a precise statement of ${title} and the conditions under which it holds. Write the final equation or measured effect in a box.`,
-    verification: `Check against ${pool.check}. Report the numeric difference and explain it.`,
-    failure: `The derivation fails when ${pool.failure}. Show the exact line where the argument breaks.`,
+    result: `A precise statement of **${title}** in symbols, with every hypothesis listed. Write the final equation or measured effect explicitly; do not write the title back as the answer.`,
+    verification: `Check against ${pool.check}. Give the numbers and quantify the difference.`,
+    failure: `The derivation fails when ${pool.failure}. Point to the line where that assumption was used.`,
     conceptId,
     papers: [pool.paper],
-    tags: [domainId, type, difficulty],
+    tags: [domainId, type, difficulty, "guided-outline"],
+    authored: false,
   };
 }
 
-export const DERIVATIONS: Derivation[] = [
+const generated: Derivation[] = [
   ...Object.entries(SEEDS).flatMap(([domainId, topics]) => topics.map((title, i) =>
     build(`der-${domainId}-${i}`, domainId, title, i, i % 6 === 0 ? "experiment" : "theory"))),
   ...FLAGSHIPS.map(([title, domainId, conceptId], i) =>
     build(`der-flag-${i}`, domainId, title, i * 3 + 2, i >= 16 ? "experiment" : "theory", conceptId)),
 ];
+
+// Hand-authored derivations replace the generated entry with the same id.
+const deepById = new Map(deepDerivations.map((d) => [d.id, d]));
+export const DERIVATIONS: Derivation[] = generated.map((d) => deepById.get(d.id) ?? d);
 
 export const derivationTasks: Task[] = DERIVATIONS.map((d) => ({
   id: `derivation-${d.id}`,
