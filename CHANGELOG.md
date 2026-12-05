@@ -1,3 +1,11 @@
+## 2026-12-05 — domain research platform
+
+- Rebuilt `/domain/[slug]` from a taxonomy browser into a research hub: scientific problem, historical development, mathematical foundations, core framework, mechanisms, critical analysis, open frontier and investigation method for **all 18 domains**, with foundational literature from the verified paper library.
+- Added **18 topic-specific research documents** at `/domain/[slug]/research/[dossier]` and a `/research` library. Each adapts the 18-section research-document structure to its subject and contains a crux-level formulation, algorithmic and computational treatment, experimental methodology, comparative analysis, limitations, critical discussion, research questions and exercises.
+- Added an expandable document reader with a section map, an evidence-linked literature sidebar, and a research-question tracker that separates established, active and speculative claims.
+- Added `npm run verify-research`: all citations resolve to library papers, dossier references resolve to concepts/derivations, every domain is covered, sections meet minimum substance thresholds and placeholder text is rejected. Current state: 18 domains, 18 dossiers, 274 substantive sections, 60 verified citations, 55 research questions, 0 problems.
+- Preserved the existing concept taxonomy navigation, paper/lab/project derivations and internal links. KaTeX is rendered once on the server for research documents to avoid hydration mismatches.
+
 ## 2026-12-03 — derivations from first principles
 
 - Replaced all 20 generated flagship derivation entries with **16 hand-authored derivations**: descent lemma, two-layer backpropagation, attention gradients, Bellman optimality, KL non-negativity, Bayes, Euler–Lagrange, Newton, Adam bias correction, VAE ELBO, DDPM objective, RoPE, PPO clipping, DPO, roofline and FlashAttention. Each states its assumptions, names the crux step, derives line by line, gives checkable numbers and identifies the failing assumption.

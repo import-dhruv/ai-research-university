@@ -6,7 +6,7 @@ import { useState } from "react";
 import {
   Activity, AudioLines, Binary, Bot, BrainCircuit, CheckSquare2, ClipboardCheck, Code2, Cpu, Dices,
   Eye, FlaskConical, Gamepad2, GitBranch, Grid3x3, Layers, LayoutDashboard, LibraryBig, Menu,
-  Network, Search, Sigma, Sparkles, TrendingDown, TriangleAlert, University, X, BookOpen, Heart, Route,
+  Network, Search, Sigma, Sparkles, TrendingDown, TriangleAlert, University, X, BookOpen, Heart, Route, Microscope,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge, Button, Input, Separator } from "@/components/ui/shadcn";
@@ -16,6 +16,7 @@ const NAV: { group: string; items: { label: string; href: string; icon: React.El
     { label: "Dashboard", href: "/", icon: LayoutDashboard },
     { label: "Core Path", href: "/start", icon: Route },
     { label: "University", href: "/university", icon: University },
+    { label: "Research Library", href: "/research", icon: Microscope },
     { label: "Reference Lessons", href: "/reference", icon: BookOpen },
   ]},
   { group: "Curriculum", items: [

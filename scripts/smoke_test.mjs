@@ -163,6 +163,27 @@ for (const [id, needle] of [
   check(`deep derivation ${id} renders math`, errs === 0, `${errs} KaTeX errors`);
 }
 
+// Research platform
+await page.goto(`${base}/research`, { waitUntil: "networkidle0" });
+const researchLibraryText = await page.evaluate(() => document.body.innerText);
+check("research library lists all documents and domains", /Research documents and domain frontiers/i.test(researchLibraryText) && /18.*research documents/is.test(researchLibraryText) && researchLibraryText.includes("Mechanistic Interpretability and Causal Evidence"), "");
+for (const [domainId, needle] of [["machine-learning", "Generalization and Empirical Risk"], ["reinforcement-learning", "Sample Efficiency and Offline RL"], ["mathematics", "Logic and Proof as a Research Language"]]) {
+  await page.goto(`${base}/domain/${domainId}`, { waitUntil: "networkidle0" });
+  const hub = await page.evaluate(() => document.body.innerText);
+  check(`domain ${domainId} research hub`, /The scientific problem/i.test(hub) && /Critical research analysis/i.test(hub) && /Open research frontier/i.test(hub) && hub.includes(needle) && /Topic taxonomy/i.test(hub), "");
+}
+for (const [domainId, slug, needle] of [
+  ["machine-learning", "generalization-and-empirical-risk", "empirical risk"],
+  ["research-specializations", "mechanistic-interpretability-and-causal-evidence", "intervention"],
+  ["gpu-infrastructure", "io-aware-attention-and-serving", "roofline"],
+]) {
+  await page.goto(`${base}/domain/${domainId}/research/${slug}`, { waitUntil: "networkidle0" });
+  const doc = await page.evaluate(() => document.body.innerText);
+  const errs = await page.$$eval(".katex-error", (els) => els.length);
+  check(`research document ${slug} is substantive`, new RegExp(needle, "i").test(doc) && /Open research questions/i.test(doc) && /Document map/i.test(doc) && /Research literature/i.test(doc), "");
+  check(`research document ${slug} renders math`, errs === 0, `${errs} KaTeX errors`);
+}
+
 // Visual Atlas: every concept and paper rendered
 await page.goto(`${base}/atlas`, { waitUntil: "networkidle0" });
 const atlasCounts = await page.evaluate(() => ({
@@ -275,7 +296,7 @@ for (const path of ["/", "/start", "/reference", "/quality", "/audit", "/atlas",
 
 // Narrow phones (320px) are where long titles, selects and equations break.
 await page.setViewport({ width: 320, height: 800, isMobile: true, hasTouch: true });
-for (const path of ["/", "/atlas", "/derivations", "/derivations/der-flag-0", "/derivations/der-flag-10", "/concept/gradient-descent", "/start"]) {
+for (const path of ["/", "/atlas", "/research", "/domain/machine-learning", "/domain/machine-learning/research/generalization-and-empirical-risk", "/derivations", "/derivations/der-flag-0", "/derivations/der-flag-10", "/concept/gradient-descent", "/start"]) {
   await page.goto(base + path, { waitUntil: "networkidle0" });
   const widths = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, view: document.documentElement.clientWidth }));
   check(`narrow phone layout fits: ${path}`, widths.scroll <= widths.view + 2, `${widths.scroll} > ${widths.view}`);

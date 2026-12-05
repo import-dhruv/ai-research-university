@@ -14,6 +14,8 @@ Date: 2026-12-02. This is a staged status report, not a completion claim.
 | Reference lessons | 13 (9 hand-authored concepts + 4 full studies) |
 | Assessments | 19 |
 | Derivations | 524 (16 hand-authored, 508 guided outlines) |
+| Domain research frontiers | 18 (all domains) |
+| Topic research documents | 18 / 274 substantive sections / 60 verified citations |
 | Prerequisite cycles | 0 |
 | Missing prerequisite targets | 0 |
 | Papers / projects / labs / tasks | 1,987 / 853 / 1,024 / 16,216 |
@@ -38,7 +40,7 @@ The structural score is a lexical and formatting heuristic. It does **not** meas
 - The prerequisite graph is acyclic but not pedagogically curated for every domain. The `/start` core path curates the 19 authored lessons only.
 - Paper URLs that could not be verified remain empty rather than guessed.
 - Projects and labs still need compute budgets, environment setup and troubleshooting at scale.
-- No external peer review of the hand-authored lessons or derivations has been performed.
+- No external peer review of the hand-authored lessons, derivations or research documents has been performed.
 - The `estMinutes` values are approximate and, for research-level lessons, likely still optimistic.
 
 ## Priorities
@@ -47,6 +49,7 @@ P0: rewrite generated pages in evaluation, interpretability and GPU topics; add 
 P0: verify every numerical claim in the 19 hand-authored lessons and 16 deep derivations against a runnable check.
 P1: extend the curated `/start` path with per-domain sequences once more lessons are authored.
 P1: convert the remaining 508 guided derivations into worked derivations, starting with the 94 experimental ones.
+P1: deepen the 18 research documents into full surveys with more primary-source analyses and reproducible experiments.
 P1: give each project CPU / small-GPU / Colab configurations.
 P2: expand interactive experiments and research notebooks.
 
