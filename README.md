@@ -30,6 +30,7 @@ No database or API keys are required. Progress, notes, experiments and research 
 | Domain research platform: 18 domain frontiers and 18 topic research documents | implemented | `/research`, `/domain/[slug]` |
 | Derivation laboratory with 16 worked derivations and 508 guided outlines | implemented | `/derivations` |
 | Research integrity gate (citations, references, substance thresholds) | implemented | `npm run verify-research` |
+| Paper writing studio with verified citations and PDF/Markdown/LaTeX export | implemented on `feature/paper-writing-studio` | `/paper-writing` |
 | Concept learning pages with KaTeX, code and exercises | 19 hand-authored; 879 generated templates, clearly labelled | `/concept/[id]` |
 | Pipeline authoring for any new taxonomy node | implemented, all sections + runnable code + real citations | `scripts/author_all_concepts.py` |
 | 10,000 practical tasks: 11-step chains (implement → debug → experiment → ablation → benchmark → reproduce → visualize → failure → optimize → error analysis → novel variant) + capstones | implemented, filtered and paginated | `/tasks` → Full library → practical |

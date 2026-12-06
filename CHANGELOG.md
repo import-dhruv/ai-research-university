@@ -1,3 +1,10 @@
+## 2026-12-06 — paper writing studio (feature branch)
+
+- Added `/paper-writing`: a free, local-first research-paper workspace with five templates (empirical, theory, survey, replication, short paper), guided section prompts, LaTeX snippets, a methodological checklist and a live KaTeX preview.
+- Added a citation manager that searches the 1,987-paper library and inserts verified metadata only — authors, venue, year and link are never typed by hand.
+- Added result-table and chart builders, autosave to localStorage, and three exports: **PDF** (selectable text with readable math), **Markdown** and **LaTeX** source.
+- Smoke test now verifies template switching, verified citation insertion, a real `%PDF` download and draft persistence across reload (95/95 checks).
+
 ## 2026-12-05 — domain research platform
 
 - Rebuilt `/domain/[slug]` from a taxonomy browser into a research hub: scientific problem, historical development, mathematical foundations, core framework, mechanisms, critical analysis, open frontier and investigation method for **all 18 domains**, with foundational literature from the verified paper library.

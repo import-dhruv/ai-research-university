@@ -1,5 +1,6 @@
 // End-to-end smoke test: real browser, real interactions, real persistence.
 import puppeteer from "puppeteer-core";
+import fs from "node:fs";
 
 const base = process.env.SMOKE_BASE ?? "http://localhost:3100";
 const browser = await puppeteer.launch({
@@ -183,6 +184,43 @@ for (const [domainId, slug, needle] of [
   check(`research document ${slug} is substantive`, new RegExp(needle, "i").test(doc) && /Open research questions/i.test(doc) && /Document map/i.test(doc) && /Research literature/i.test(doc), "");
   check(`research document ${slug} renders math`, errs === 0, `${errs} KaTeX errors`);
 }
+
+// Paper Writing Studio (local-first drafting, verified citations, PDF export)
+const downloadDir = "/tmp/opencode/airu-downloads";
+fs.mkdirSync(downloadDir, { recursive: true });
+for (const f of fs.readdirSync(downloadDir)) fs.rmSync(`${downloadDir}/${f}`, { force: true });
+const cdp = await page.createCDPSession();
+await cdp.send("Page.setDownloadBehavior", { behavior: "allow", downloadPath: downloadDir });
+await page.goto(`${base}/paper-writing`, { waitUntil: "networkidle0" });
+const studioText = await page.evaluate(() => document.body.innerText);
+check("paper writing studio renders", /Write the paper, not the formatting/i.test(studioText) && /Download PDF/i.test(studioText) && /Reference manager/i.test(studioText) && /Empirical study/.test(studioText), "");
+await page.evaluate(() => { [...document.querySelectorAll("button")].find((b) => b.textContent === "Theory paper")?.click(); });
+const theoryText = await page.evaluate(() => document.body.innerText);
+check("paper template switching changes sections", theoryText.includes("Notation and assumptions") && theoryText.includes("Proofs"), "");
+await page.evaluate(() => {
+  const input = document.querySelector("input.input");
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  setter.call(input, "Test paper on gradient descent");
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+});
+await page.evaluate(() => {
+  const search = [...document.querySelectorAll("input")].find((x) => x.placeholder?.includes("library papers"));
+  const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+  setter.call(search, "Attention Is All You Need");
+  search.dispatchEvent(new Event("input", { bubbles: true }));
+});
+await new Promise((r) => setTimeout(r, 400));
+await page.evaluate(() => { [...document.querySelectorAll("button")].find((b) => b.textContent?.trim() === "add")?.click(); });
+const citationText = await page.evaluate(() => document.body.innerText);
+check("citation manager uses verified library metadata", citationText.includes("Ashish Vaswani") && citationText.includes("NeurIPS"), "");
+await page.evaluate(() => { [...document.querySelectorAll("button")].find((b) => b.textContent?.includes("Download PDF"))?.click(); });
+await new Promise((r) => setTimeout(r, 2500));
+const files = fs.readdirSync(downloadDir).filter((f) => f.endsWith(".pdf"));
+const pdfOk = files.length > 0 && fs.readFileSync(`${downloadDir}/${files[0]}`).subarray(0, 4).toString() === "%PDF";
+check("paper writing studio exports a real PDF", pdfOk, files.join(", "));
+await page.reload({ waitUntil: "networkidle0" });
+const persisted = await page.evaluate(() => (document.querySelector("input.input") ?? {}).value);
+check("draft persists locally across reload", String(persisted).includes("Test paper on gradient descent"), String(persisted));
 
 // Visual Atlas: every concept and paper rendered
 await page.goto(`${base}/atlas`, { waitUntil: "networkidle0" });
